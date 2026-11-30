@@ -243,6 +243,10 @@
       0%   { border-radius:24px 30px 22px 28px / 22px 26px 24px 18px; }
       100% { border-radius:30px 22px 28px 20px / 26px 20px 18px 25px; }
     }
+    #rgb-trail { position:fixed; inset:0; z-index:60; pointer-events:none; overflow:hidden; }
+    #rgb-trail i { position:absolute; left:0; top:0; border-radius:50%; opacity:0; will-change:transform, opacity;
+      -webkit-backdrop-filter:url(#rgbsplit); backdrop-filter:url(#rgbsplit);
+      -webkit-mask-image:radial-gradient(circle, #000 35%, transparent 70%); mask-image:radial-gradient(circle, #000 35%, transparent 70%); }
     @media (prefers-reduced-motion:reduce) { #ouch span { transform:none; transition:opacity .2s; animation:none; } }
     @keyframes blob {
       0%   { border-radius:46% 54% 51% 49% / 55% 45% 55% 45%; }
@@ -1350,7 +1354,7 @@
             <li class="pj"><img class="th" src="./img/work/yt-thesis.webp" alt="From Storyboard to USD Scene" width="160" height="90" loading="lazy" decoding="async"><a href="https://www.youtube.com/watch?v=DLdh2kUi4FA" target="_blank" rel="noopener">From Storyboard to USD Scene</a><span>Master thesis documentation video</span></li>
             <li class="pj"><img class="th" src="./img/work/yt-metahuman.webp" alt="Unreal MetaHuman to Houdini APEX rig" width="160" height="90" loading="lazy" decoding="async"><a href="https://www.youtube.com/watch?v=Cg0ggGPU59M" target="_blank" rel="noopener">Unreal MetaHuman to Houdini APEX rig</a><span>Three-minute setup guide: a MetaHuman from Unreal 5.6, rigged with APEX in Houdini 21</span></li>
             <li class="pj"><img class="th v" src="./img/work/yt-karma.webp" alt="How to improve Houdini Karma denoising" width="100" height="150" loading="lazy" decoding="async"><a href="https://www.youtube.com/shorts/cEjoSAzHs_8" target="_blank" rel="noopener">How to improve Houdini Karma denoising</a><span>Short tutorial: cleaner Karma renders with better denoising</span></li>
-            <li class="pj"><img class="th v" src="./img/work/yt-backface.webp" alt="How to texture the backface in Houdini" width="100" height="150" loading="lazy" decoding="async"><a href="https://www.youtube.com/@jmeIving" target="_blank" rel="noopener">How to texture the backface in Houdini</a><span>Short tutorial: a different texture on each side of one surface</span></li>
+            <li class="pj"><img class="th v" src="./img/work/yt-backface.webp" alt="How to texture the backface in Houdini" width="100" height="150" loading="lazy" decoding="async"><a href="https://www.youtube.com/shorts/7-zVOrT2x5I" target="_blank" rel="noopener">How to texture the backface in Houdini</a><span>Short tutorial: a different texture on each side of one surface</span></li>
           </ul></div></li>
         <li><span class="yr">2023</span><div class="who"><b>Recom Film</b><small>Internship · Post production</small>
           <ul>
@@ -3465,6 +3469,58 @@
         masonry.querySelectorAll('.lm-wrap').forEach(c => { const r = c.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) return;
           const d = Math.abs(r.top + r.height / 2 - mid) / (innerHeight * 0.45); c.style.setProperty('--col', Math.max(0, 1 - d * d).toFixed(3)); }); };
       addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(run); } }, { passive: true });
+    }
+  })();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rgbsplit" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feOffset in="r" dx="0.8" dy="0.2" result="r2"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feOffset in="b" dx="-0.8" dy="-0.2" result="b2"/>
+    <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+    <feBlend in="rg" in2="b2" mode="screen"/>
+  </filter>
+</svg>
+<div id="rgb-trail" aria-hidden="true"></div>
+<script>
+  /* a short chain of soft discs follows the cursor; each one shows the page under it split into red, green and blue.
+     Only while the cursor moves, only with a real mouse, and not for people who asked for less motion. */
+  (() => {
+    if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!CSS.supports('backdrop-filter', 'url(#rgbsplit)') && !CSS.supports('-webkit-backdrop-filter', 'url(#rgbsplit)')) return;
+    const box = document.getElementById('rgb-trail');
+    const N = 11, dots = [];
+    for (let i = 0; i < N; i++) {
+      const d = document.createElement('i');
+      const size = Math.round(96 - i * 5);
+      d.style.width = d.style.height = size + 'px';
+      box.appendChild(d);
+      dots.push({ el: d, x: -999, y: -999, size });
+    }
+    let mx = -999, my = -999, px = 0, py = 0, speed = 0, last = performance.now(), on = false, raf = 0;
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      mx = e.clientX; my = e.clientY;
+      if (!on) { dots.forEach(d => { d.x = mx; d.y = my; }); px = mx; py = my; on = true; }
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { on = false; });
+    function tick(now) {
+      raf = 0;
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const v = Math.hypot(mx - px, my - py) / Math.max(dt, 1e-3); px = mx; py = my;
+      speed += (Math.min(v, 2500) - speed) * 0.12;
+      const k = on ? Math.min(1, speed / 600) : 0;                        // strength follows the speed, gone when the mouse rests
+      let ax = mx, ay = my;
+      dots.forEach((d, i) => {
+        const f = i === 0 ? 0.42 : 0.26;                                 // a longer, lazier tail
+        d.x += (ax - d.x) * f; d.y += (ay - d.y) * f; ax = d.x; ay = d.y;
+        d.el.style.transform = `translate3d(${(d.x - d.size / 2).toFixed(1)}px, ${(d.y - d.size / 2).toFixed(1)}px, 0)`;
+        d.el.style.opacity = (k * Math.pow(1 - i / N, 1.3) * 0.6).toFixed(3);
+      });
+      if (speed > 4 || dots.some(d => Math.abs(d.x - mx) > 0.5)) raf = requestAnimationFrame(tick);
     }
   })();
 </script>

@@ -67,8 +67,8 @@ window.PROJECT = {
     }
   },
   "next": {
-    "href": "../DontPushMyButtons/",
-    "title": "Don't Push My Buttons"
+    "href": "../StoryboardToUSD/",
+    "title": "From Storyboard to USD Scene"
   },
   "back": "../../#all"
 };

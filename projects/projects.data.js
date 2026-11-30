@@ -56,7 +56,7 @@ const PROJECTS_DATA = {
       "Neglect", "Zoom", "ConferenceIntro",
     ],
     dataviz: [
-      "Neglect", "WebsiteShowoff", "Storm", "WheelofSuffering", "DontPushMyButtons",
+      "Neglect", "StoryboardToUSD", "WebsiteShowoff", "Storm", "WheelofSuffering", "DontPushMyButtons",
       "Echoes", "ConferenceIntro",
     ],
   },
@@ -283,6 +283,18 @@ const PROJECTS_DATA = {
         { src: "../projects/ConferenceIntro/img/Still_0.webp", depth: "../projects/ConferenceIntro/img/Still_0_depth.webp", alt: "Conference Lecture Intro" },
         { src: "../projects/ConferenceIntro/img/Still_1.webp", alt: "Conference Lecture Intro 2" },
         { src: "../projects/ConferenceIntro/img/Still_2.webp", alt: "Conference Lecture Intro 3" },
+      ],
+    },
+    {
+      href:     "../projects/StoryboardToUSD/",
+      category: "misc",
+      pill:     "Thesis",
+      title:    "From Storyboard to USD Scene",
+      desc:     "Master Thesis · Houdini Solaris",
+      images: [
+        { src: "../projects/StoryboardToUSD/img/Still_0.webp", alt: "From Storyboard to USD Scene" },
+        { src: "../projects/StoryboardToUSD/img/Still_6.webp", alt: "From Storyboard to USD Scene 2" },
+        { src: "../projects/StoryboardToUSD/img/Still_8.webp", alt: "From Storyboard to USD Scene 3" },
       ],
     },
   ],
