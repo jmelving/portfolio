@@ -40,6 +40,7 @@ window.PROJECT = {
           "work": [
             {
               "media": [
+                { "type": "image", "src": "./img/Face_1.webp", "title": "The documentation video", "sub": "Presenting the thesis", "desc": "" },
                 { "type": "image", "src": "./img/Still_4.webp", "title": "Reading the scene", "sub": "Vision-language model", "desc": "" },
                 { "type": "image", "src": "./img/Still_5.webp", "title": "Depth", "sub": "Depth Anything v2", "desc": "" },
                 { "type": "image", "src": "./img/Still_6.webp", "title": "Placing it in the camera", "sub": "Houdini Solaris", "desc": "" },
@@ -54,10 +55,10 @@ window.PROJECT = {
   ],
   "hero": {
     "slides": [
+      "./img/Face_0.webp",
       "./img/Still_0.webp",
       "./img/Still_1.webp",
-      "./img/Still_2.webp",
-      "./img/Still_3.webp"
+      "./img/Still_2.webp"
     ],
     "video": {
       "id": "DLdh2kUi4FA",

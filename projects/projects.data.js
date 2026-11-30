@@ -55,6 +55,10 @@ const PROJECTS_DATA = {
       "Vestige", "Storm", "Echoes", "DeltaT", "DontPushMyButtons", "WheelofSuffering",
       "Neglect", "Zoom", "ConferenceIntro",
     ],
+    stylized: [
+      "DontPushMyButtons", "DeltaT", "WellThatHappened", "PaintingGreys", "WithoutYou",
+      "NoNeedToRushLife", "Storm", "WebsiteShowoff", "ConferenceIntro", "StoryboardToUSD",
+    ],
     dataviz: [
       "Neglect", "StoryboardToUSD", "WebsiteShowoff", "Storm", "WheelofSuffering", "DontPushMyButtons",
       "Echoes", "ConferenceIntro",
@@ -292,8 +296,8 @@ const PROJECTS_DATA = {
       title:    "From Storyboard to USD Scene",
       desc:     "Master Thesis · Houdini Solaris",
       images: [
-        { src: "../projects/StoryboardToUSD/img/Still_0.webp", alt: "From Storyboard to USD Scene" },
-        { src: "../projects/StoryboardToUSD/img/Still_6.webp", alt: "From Storyboard to USD Scene 2" },
+        { src: "../projects/StoryboardToUSD/img/Thumbnail.webp", alt: "From Storyboard to USD Scene" },
+        { src: "../projects/StoryboardToUSD/img/Face_0.webp", alt: "From Storyboard to USD Scene 2" },
         { src: "../projects/StoryboardToUSD/img/Still_8.webp", alt: "From Storyboard to USD Scene 3" },
       ],
     },
