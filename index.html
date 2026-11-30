@@ -453,7 +453,7 @@
       box-shadow:0 30px 80px rgba(0,0,0,.55);
       will-change:transform;
     }
-    body.cv-on #cv-window { opacity:1; }
+    body.cv-on #cv-window { opacity:1; transition:opacity .45s ease .12s; }
     #cv-bar {
       position:fixed; top:0; right:0; left:40vw; z-index:20;
       display:flex; justify-content:space-between; align-items:center; gap:24px;
@@ -472,7 +472,7 @@
     body.cv-grab, body.cv-grab * { cursor:grab !important; }
     body.cv-drag, body.cv-drag * { cursor:grabbing !important; }
     body.cv-grab.cv-point, body.cv-grab.cv-point * { cursor:pointer !important; }   /* over one of the CV's links */
-    body.cv-on .tr, body.cv-on .nr, body.cv-on .fr, body.cv-on #hint { opacity:0 !important; pointer-events:none; transition:opacity .4s; }
+    body.cv-on .tr, body.cv-on .nr, body.cv-on .fr, body.cv-on #hint { opacity:0 !important; pointer-events:none; transition:opacity .16s ease-out !important; }
 
     /* ── CV: a quieter link beside "Get in touch", opens the CV right here ── */
     .tl .cv-link {
