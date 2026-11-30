@@ -147,5 +147,5 @@ window.PROJECT = {
     "href": "../DeltaT/",
     "title": "DELTA-T"
   },
-  "back": "../"
+  "back": "../../#all"
 };

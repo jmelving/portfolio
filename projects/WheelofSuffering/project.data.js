@@ -192,5 +192,5 @@ window.PROJECT = {
     "href": "../Vestige/",
     "title": "Vestige"
   },
-  "back": "../"
+  "back": "../../#all"
 };

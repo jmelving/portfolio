@@ -140,7 +140,7 @@ window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024p
 
   <header class="split hero">
     <div class="words ink-text fade-in">
-      <a class="back" href="${esc(P.back || '../')}">← Back</a>
+      <a class="back" href="${esc(P.back || '../../#all')}">← Back</a>
       ${P.meta ? `<p class="meta">${esc(P.meta)}</p>` : ''}
       <h1>${(P.heading || esc(P.title)).replace(/<br\s*\/?>/gi, ' ')}</h1>
       ${P.sub ? `<p class="sub">${esc(P.sub)}</p>` : ''}
@@ -156,7 +156,7 @@ window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024p
   ${(P.sections || []).map(section).join('')}
 
   <div class="split next">
-    <div class="words ink-text"><a class="back" href="${esc(P.back || '../')}">← All projects</a></div>
+    <div class="words ink-text"><a class="back" href="${esc(P.back || '../../#all')}">← All projects</a></div>
     <div class="work ink-text">${P.next ? `<a href="${esc(P.next.href)}"><span class="eyebrow">Next project</span><b>${esc(P.next.title)} →</b></a>` : ''}</div>
   </div>
   <footer class="ink-text">
@@ -416,7 +416,7 @@ window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024p
       portal.words = setTimeout(() => { if (!portal.t) document.body.classList.remove('portal'); }, 300 + PORTAL_CLOSE * 0.6);   // (after the film's step back, as the slit settles)
       portal.back = setTimeout(() => {
         if (portal.t || hero.getBoundingClientRect().bottom <= 0) return;
-        show.resume(STILLS); winShow.resume(STILLS);
+        show.resume(STILLS, LOOP); winShow.resume(STILLS, LOOP);
       }, 300 + PORTAL_CLOSE + 200);
       if (!hover) document.body.classList.remove('watch-hover');
     }).observe(modalEl, { attributes: true, attributeFilter: ['class'] });

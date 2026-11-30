@@ -216,5 +216,5 @@ window.PROJECT = {
     "href": "../WheelofSuffering/",
     "title": "Wheel of Suffering"
   },
-  "back": "../"
+  "back": "../../#all"
 };

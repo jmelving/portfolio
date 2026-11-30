@@ -340,6 +340,6 @@ for country, data in country_data.items():
   ],
 
   next: { href: "../Storm/", title: "STORM" },
-  back: "../"
+  back: "../../#all"
 };
 })();

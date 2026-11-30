@@ -241,5 +241,5 @@ window.PROJECT = {
     "href": "../DecadesAhead/",
     "title": "Decades Ahead"
   },
-  "back": "../"
+  "back": "../../#all"
 };

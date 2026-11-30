@@ -130,5 +130,5 @@ window.PROJECT = {
     "href": "../Echoes/",
     "title": "Echoes"
   },
-  "back": "../"
+  "back": "../../#all"
 };

@@ -122,8 +122,8 @@
     }
     @keyframes stamp {
       0%   { opacity:0;   transform:translate(-50%,-50%) rotate(var(--rot)) scale(.96); }
-      22%  { opacity:.85; transform:translate(-50%, calc(-50% - 10px)) rotate(var(--rot)) scale(1); }
-      70%  { opacity:.85; }
+      22%  { opacity:1; transform:translate(-50%, calc(-50% - 10px)) rotate(var(--rot)) scale(1); }
+      70%  { opacity:1; }
       100% { opacity:0; transform:translate(-50%, calc(-50% - 90px)) rotate(calc(var(--rot) * -1)) scale(.8); }
     }
 
@@ -980,6 +980,41 @@
     /* while the portal opens, the page steps back so only the reel is left */
     #page, #scroll-cue { transition:opacity .45s ease; }
     body.portal #page, body.portal #scroll-cue { opacity:0; pointer-events:none; }
+    .workx { display:none; }
+    body.v-d .workx { display:block; padding:10vh 0 16vh; }
+    .workx h2 { margin:0; font-size:clamp(44px, 5vw, 88px); font-weight:700; letter-spacing:-0.04em; line-height:1; }
+    .workx .count { margin-top:12px; font-size:14px; opacity:.55; }
+    .work-list { list-style:none; margin:5vh 0 0; padding:0; max-width:1100px; border-top:1px solid rgba(238,235,229,.14); }
+    .work-list > li { display:grid; grid-template-columns:minmax(7em, 16%) 1fr; gap:24px; padding:30px 0; border-bottom:1px solid rgba(238,235,229,.14); }
+    .work-list .yr { font-size:15px; opacity:.5; padding-top:6px; }
+    .work-list .who > b { display:block; font-size:clamp(22px, 1.7vw, 30px); font-weight:600; letter-spacing:-0.02em; }
+    .work-list .who > small { display:block; margin-top:4px; font-size:14px; opacity:.55; }
+    .work-list ul { list-style:none; margin:16px 0 0; padding:0; }
+    .work-list ul li { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 18px; padding:7px 0; font-size:16px; }
+    .work-list ul li > span:not(.t):not(.yrs) { opacity:.55; }
+    .work-list ul li.pj { display:grid; grid-template-columns:160px 1fr; column-gap:22px; row-gap:6px; align-items:start; justify-items:start; padding:12px 0; }
+    .work-list li.pj > * { grid-column:2; }
+    .work-list li.pj > .th { grid-column:1; grid-row:1 / span 3; width:160px; height:auto; aspect-ratio:16/9; object-fit:cover; display:block; border-radius:2px; background:#1a1a1a; }
+    /* a title that wraps: the line follows the words, not the whole column */
+    .work-list li.pj > a { background:none; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px;
+      text-decoration-color:currentColor; transition:text-decoration-color .3s ease; }
+    .work-list li.pj > a:hover { text-decoration-color:transparent; }
+    .work-list li.pj > .th.v { width:100px; aspect-ratio:2/3; border-radius:6px; }
+    .work-list li.pj > .th.nda { display:grid; place-items:center; font-size:12px; letter-spacing:.2em; color:rgba(238,235,229,.45); background:none; border:1px solid rgba(238,235,229,.14); box-sizing:border-box; }
+    .work-list .yrs { display:inline-flex; gap:14px; }
+    .work-list a { color:inherit; text-decoration:none; padding-bottom:2px;
+      background:linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition:background-size .3s ease; }
+    .work-list a:hover { background-size:0 1px; background-position:100% 100%; }
+    @media (max-width:1024px), (hover:none) and (pointer:coarse) {
+      body.v-d .workx { padding:8vh 0 12vh; }
+      .workx h2 { font-size:clamp(40px, 12.5vw, 60px); }
+      .work-list > li { grid-template-columns:1fr; gap:6px; padding:24px 0; }
+      .work-list .yr { padding-top:0; }
+      .work-list ul li { font-size:15px; }
+      .work-list ul li.pj { grid-template-columns:112px 1fr; column-gap:16px; }
+      .work-list li.pj > .th { width:112px; }
+      .work-list li.pj > .th.v { width:76px; }
+    }
     body.v-d.cv-on #scroll-cue, body.v-d.cv-open #scroll-cue { opacity:0; pointer-events:none; }   /* the CV holds the wheel: nothing to scroll */
     #story nav.end { display:none; }   /* the page ends with the Lab: no links below it */
     body.portal #play { --lbl:0 !important; pointer-events:none; }
@@ -1204,8 +1239,8 @@
 
 <body>
   <nav class="site-nav" aria-label="Site">
-    <a href="./projects/">Projects</a>
-    <a href="./curiosities/">Curiosities</a>
+    <a href="#all">Projects</a>
+    <a href="#curio">Curiosities</a>
     <a href="./documents/CV_Jona_Melvin_Grobe.pdf">CV</a>
     <a href="./impressum/">Impressum</a>
     <a href="./privacy/">Privacy</a>
@@ -1243,7 +1278,7 @@
       <p class="quote" aria-live="polite">“Done is better than perfect.”</p>
       <button class="mail" type="button" aria-expanded="false" aria-controls="reach"><span>Get in touch</span></button>
       <a class="cv-link" href="./documents/CV_Jona_Melvin_Grobe.pdf">View CV</a>
-      <a class="cv-link cur-link" href="./curiosities/">Curiosities →</a>
+      <a class="cv-link cur-link" href="#curio">Curiosities →</a>
       <a class="go" href="#curio">Curiosities ↓</a>
       <span class="reach" id="reach" hidden>
         <a href="mailto:jonamelvingrobe@gmail.com?subject=Project%20Inquiry&body=Hi%20Melvin,%0A%0AI'd%20like%20to%20reach%20out%20regarding%20a%20project%20or%20a%20possible%20collaboration.%0A%0APlease%20find%20some%20details%20below:%0A%0AProject%20type:%0ATimeline:%0ABudget:%0A%0ABest,%0A"><span>Email</span> <b>jonamelvingrobe@gmail.com</b></a>
@@ -1263,8 +1298,8 @@
         <li><a data-slides="./projects/Vestige/img/Thumbnail.webp|./projects/Vestige/img/Vestiege_01.webp|./projects/Vestige/img/Vestiege_02.webp" href="./projects/Vestige/"><span class="kind">Realtime</span>Vestige</a></li>
         <li><a data-slides="./projects/Neglect/img/Neglect_Germany.webp|./projects/Neglect/img/Neglect_USA_clean.webp|./projects/Neglect/img/Neglect_Overflow.webp" href="./projects/Neglect/"><span class="kind">Data viz</span>Neglect</a></li>
       </ul>
-      <a class="m-only m-link" href="./projects/">All projects →</a>
-      <a class="go" href="./projects/">All projects →</a>
+      <a class="m-only m-link" href="#all">All projects →</a>
+      <a class="go" href="#all">All projects →</a>
       <a class="all-link" href="#all">All projects</a>
     </section>
 
@@ -1302,6 +1337,40 @@
       </div>
       <div class="gallery" id="grid"></div>
     </div>
+    <section class="workx" id="work" aria-labelledby="work-h">
+      <div class="work-head"><h2 id="work-h">Work</h2><p class="count">Internship, client work and freelance</p></div>
+      <ol class="work-list">
+        <li><span class="yr">2026</span><div class="who"><b>CrossDot Studio</b><small>Co-founder · Freelance</small>
+          <ul>
+            <li class="pj"><span class="th nda" aria-hidden="true">NDA</span><span class="t">Leica</span><span>A project for Leica, still under NDA. More as soon as it can be shown.</span></li>
+          </ul></div></li>
+        <li><span class="yr">Ongoing</span><div class="who"><b>YouTube</b><small>Own channel · Houdini tutorials · Editing and social media</small>
+          <ul>
+            <li class="pj"><span class="th nda" aria-hidden="true">SOON</span><span class="t">Documentary</span><span>Upcoming, not released yet: a video in documentary style</span></li>
+            <li class="pj"><img class="th" src="./img/work/yt-thesis.webp" alt="From Storyboard to USD Scene" width="160" height="90" loading="lazy" decoding="async"><a href="https://www.youtube.com/watch?v=DLdh2kUi4FA" target="_blank" rel="noopener">From Storyboard to USD Scene</a><span>Master thesis documentation video</span></li>
+            <li class="pj"><img class="th" src="./img/work/yt-metahuman.webp" alt="Unreal MetaHuman to Houdini APEX rig" width="160" height="90" loading="lazy" decoding="async"><a href="https://www.youtube.com/watch?v=Cg0ggGPU59M" target="_blank" rel="noopener">Unreal MetaHuman to Houdini APEX rig</a><span>Three-minute setup guide: a MetaHuman from Unreal 5.6, rigged with APEX in Houdini 21</span></li>
+            <li class="pj"><img class="th v" src="./img/work/yt-karma.webp" alt="How to improve Houdini Karma denoising" width="100" height="150" loading="lazy" decoding="async"><a href="https://www.youtube.com/shorts/cEjoSAzHs_8" target="_blank" rel="noopener">How to improve Houdini Karma denoising</a><span>Short tutorial: cleaner Karma renders with better denoising</span></li>
+            <li class="pj"><img class="th v" src="./img/work/yt-backface.webp" alt="How to texture the backface in Houdini" width="100" height="150" loading="lazy" decoding="async"><a href="https://www.youtube.com/@jmeIving" target="_blank" rel="noopener">How to texture the backface in Houdini</a><span>Short tutorial: a different texture on each side of one surface</span></li>
+          </ul></div></li>
+        <li><span class="yr">2023</span><div class="who"><b>Recom Film</b><small>Internship · Post production</small>
+          <ul>
+            <li class="pj"><img class="th" src="./img/work/iwc-amg.webp" alt="IWC x AMG" width="160" height="90" loading="lazy" decoding="async"><a href="https://www.recom-film.de/work/iwc-x-amg/" target="_blank" rel="noopener">IWC x AMG</a><span>Compositing on some shots, the logo animation at the end and the last compositing fixes before delivery. Together with Thomas Schmidt I made a complete breakdown of the film; its compositing, with all the slides, was mine</span></li>
+            <li class="pj"><img class="th" src="./img/work/mazda2.webp" alt="The 2023 Mazda2" width="160" height="90" loading="lazy" decoding="async"><a href="https://www.recom-film.de/work/the-2023-mazda2/" target="_blank" rel="noopener">The 2023 Mazda2</a><span>Compositing and cleanup: street reflections, unwanted spots, graffiti and a lot of street signs removed, and the number plate re-angled in many shots, because it had been mounted tilted on the shoot day</span></li>
+            <li class="pj"><img class="th" src="./img/work/helgoland.webp" alt="Helgoland 513" width="160" height="90" loading="lazy" decoding="async"><a href="https://www.imdb.com/title/tt21154618/" target="_blank" rel="noopener">Helgoland</a><span>Compositing in Nuke with multilayer CG: CG objects matched into the plates, holdout masks fixed, guns rotated, muzzle flashes, smoke, impact wounds and CG FX integrated, greenscreen and tracking markers removed, matte paintings and paintovers that make whole cities look rusty and worn down</span></li>
+          </ul></div></li>
+        <li><span class="yr">2023–2025</span><div class="who"><b>FH Salzburg</b><small>Freelance · Editing and effects, with Ahmed Joldic</small>
+          <ul>
+            <li class="pj"><span class="th nda" aria-hidden="true">SOON</span><span class="t">Code and Interactive Systems Showreel</span><span>Upcoming, not released yet: the games made by the students, cut to the music</span></li>
+            <li class="pj"><img class="th" src="./img/work/fh-reel-2025.webp" alt="Student Animation Reel 2025" width="160" height="90" loading="lazy" decoding="async"><a href="https://www.youtube.com/watch?v=vcEm5M59FrQ" target="_blank" rel="noopener">Student Animation Reel 2025</a><span>The student animation films, cut to flow with the music</span></li>
+            <li class="pj"><img class="th" src="./img/work/fh-reel-2024.webp" alt="Student Animation Reel 2024" width="160" height="90" loading="lazy" decoding="async"><a href="https://www.youtube.com/watch?v=H5cjizFiKdo" target="_blank" rel="noopener">Student Animation Reel 2024</a><span>The student animation films, cut to flow with the music</span></li>
+            <li class="pj"><img class="th" src="./img/work/fh-reel-2023.webp" alt="Student Animation Reel 2023" width="160" height="90" loading="lazy" decoding="async"><a href="https://www.youtube.com/watch?v=R6xLRkIT_UM" target="_blank" rel="noopener">Student Animation Reel 2023</a><span>The student animation films, cut to flow with the music</span></li>
+          </ul></div></li>
+        <li><span class="yr">2021</span><div class="who"><b>SolidShot Film Productions</b><small>Freelance · Motion design</small>
+          <ul>
+            <li class="pj"><img class="th" src="./img/work/maco.webp" alt="Innovation on the Road" width="160" height="90" loading="lazy" decoding="async"><a href="https://www.facebook.com/solidshotFilm/videos/1252406342297992/" target="_blank" rel="noopener">Innovation on the Road · MACO</a><span>2D animation for the outro: a map marker drops in, the truck drives across a flat map, and the whole map then flows into a fluid MACO logo</span></li>
+          </ul></div></li>
+      </ol>
+    </section>
     <div class="bit chapter" id="curio">
       <p><b>My curiosities.</b>What I explore on my own time.</p>
       <p class="cur-desc"></p>
@@ -1367,7 +1436,7 @@
   // phones, tablets and anything touch-only get the stacked layout, whatever its width
   window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024px), (hover:none) and (pointer:coarse)').matches);
   (() => {
-    const LINKS = { paper: './curiosities/', ink: './projects/' };
+    const LINKS = { paper: '#curio', ink: '#all' };
     const HINTS = { paper: '← Curiosities', ink: 'Projects →' };
     const QUOTES = [
       'Done is better than perfect.',
@@ -1492,6 +1561,7 @@
     const MAX_BLOBS = 56;
     const cv = document.getElementById('field');
     let vidTex = null, vidTex2 = null;
+    const FX = !/[?&]nofx(=|&|$)/.test(location.search);   // dispersion + lens trail; ?nofx shows the page without
     const gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false });
     let U = null;
 
@@ -1521,6 +1591,8 @@
         uniform sampler2D uVid2;  // the showreel itself
         uniform vec4  uVidRect2;  // where the player shows it (contained, viewport px)
         uniform vec2  uMix;       // x: loop to reel, y: light at the peak of the push
+        uniform vec4  uTrail[8];  // FX: where the lens just was: x, y, radius, strength
+        #define FX ${FX ? 1 : 0}
         float smin(float a, float b, float k){ if (k <= 0.0) return min(a, b); float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
 
         float wave(float s){
@@ -1560,9 +1632,25 @@
           // projects side: the cursor works as a lens into the reel
           vec2 lv = p - uLens.xy;
           float lens = uLens.w * exp(-dot(lv, lv) / (uLens.z * uLens.z));
+          #if FX
+            // the lens splits a little: red reaches a bit further than blue
+            float lr = uLens.w * exp(-dot(lv, lv) / pow(uLens.z * 1.09, 2.0));
+            float lb = uLens.w * exp(-dot(lv, lv) / pow(uLens.z * 0.91, 2.0));
+            for (int i = 0; i < 8; i++) {
+              vec4 tr = uTrail[i];
+              if (tr.w <= 0.0) continue;
+              vec2 tv = p - tr.xy;
+              lens = max(lens, tr.w * exp(-dot(tv, tv) / (tr.z * tr.z)));
+            }
+          #endif
 
           float ink = a * uInkAlpha * (1.0 - lens);
           gl_FragColor = vec4(uPaper * (1.0 - a) + uInk * ink, (1.0 - a) + ink);
+          #if FX
+            float la = atan(lv.y, lv.x);
+            float wob = 0.55 + 0.45 * sin(la * 3.0 + uTime * 0.8 + 0.4 * sin(la * 7.0 - uTime * 1.1));   // the fringe comes and goes around the rim
+            gl_FragColor.rgb += vec3(max(lr - lb, 0.0) * 0.55, 0.0, max(lb - lr * 0.8, 0.0) * 0.35) * a * uInkAlpha * 0.6 * wob;
+          #endif
 
           if (uBub2.z > 0.5) {
             // the drop's centre, moved onto the line (in the turned frame, then back)
@@ -1593,7 +1681,25 @@
             if (ba > 0.0) {
               vec2 pv_ = uZoom.xy + (p - uScroll - uZoom.xy) / uZoom.z;
               vec2 uv = (pv_ - uVidRect.xy) / uVidRect.zw;
-              vec3 vid = texture2D(uVid, clamp(uv, 0.001, 0.999)).rgb;
+              #if FX
+                // towards the rim the picture splits into its colours, like light through a glass drop
+                float rim = smoothstep(-uBub.z * 0.7, 0.0, db);
+                vec2 dir = len_ > 0.0 ? q / len_ : vec2(0.0);
+                // a slow noise bends the split, so it reads as a lens, not as a copy shifted sideways
+                float nz = 0.5 * sin(an * 5.0 + uTime * 0.7) + 0.3 * sin(an * 11.0 - uTime * 0.9 + len_ * 0.03) + 0.2 * sin(len_ * 0.06 + uTime * 0.5);
+                vec2 off = (dir + vec2(-dir.y, dir.x) * nz * 0.6) * rim * rim * (7.0 + 3.0 * nz) / max(uVidRect.zw, vec2(1.0));
+                // seven taps from red to blue: a smooth spectrum instead of three hard copies
+                vec3 acc = vec3(0.0), wsum = vec3(0.0);
+                for (int k = 0; k < 7; k++) {
+                  float f = float(k) / 6.0;
+                  vec3 wg = clamp(vec3(1.0 - 2.0 * f, 1.0 - abs(2.0 * f - 1.0) * 1.5, 2.0 * f - 1.0), 0.0, 1.0) + 0.08;
+                  acc += texture2D(uVid, clamp(uv + off * (1.0 - 2.0 * f), 0.001, 0.999)).rgb * wg;
+                  wsum += wg;
+                }
+                vec3 vid = acc / wsum;
+              #else
+                vec3 vid = texture2D(uVid, clamp(uv, 0.001, 0.999)).rgb;
+              #endif
               if (uMix.x > 0.0) {
                 vec2 uv2 = (pv_ - uVidRect2.xy) / uVidRect2.zw;
                 float inside = step(0.0, uv2.x) * step(uv2.x, 1.0) * step(0.0, uv2.y) * step(uv2.y, 1.0);
@@ -1626,7 +1732,7 @@
 
         U = {};
         ['uView','uDpr','uScroll','uTime','uVertical','uCenter','uAmp','uLen','uSoft',
-         'uPull','uPullAt','uReach','uBlobs','uLens','uPaper','uInk','uInkAlpha','uTurn','uPivot','uBub','uBub2','uVidRect','uVid','uSnap','uZoom','uVid2','uVidRect2','uMix']
+         'uPull','uPullAt','uReach','uBlobs','uLens','uPaper','uInk','uInkAlpha','uTurn','uPivot','uBub','uBub2','uVidRect','uVid','uSnap','uZoom','uVid2','uVidRect2','uMix','uTrail']
           .forEach(n => U[n] = gl.getUniformLocation(prog, n));
 
         const hex = h => [1,3,5].map(i => parseInt(h.substr(i, 2), 16) / 255);
@@ -1720,7 +1826,8 @@
     });
 
     let reveal = false;
-    playEl.addEventListener('pointerenter', () => { reveal = true;  document.body.classList.add('reel-hover'); });
+    playEl.addEventListener('pointerenter', () => { reveal = true;  document.body.classList.add('reel-hover');
+      if (reelVid.getAttribute('src') !== REEL_SRC[reelQ()]) setReelQ(reelQ(), false); });   // a hand on the button: the reel starts loading
     playEl.addEventListener('pointerleave', () => { reveal = false; document.body.classList.remove('reel-hover'); });
 
 
@@ -1890,6 +1997,7 @@
 
     const play = { x: 0, y: 0, vx: 0, vy: 0, r: 0, init: false };
     let bias = 0, lens = 0;
+    const trail = [], trailData = new Float32Array(8 * 4);
     let swipeBias = null;                 // mobile: set while a page swipe drags the seam
     let seamNow = 0, waveT = 0;           // where the seam is drawn right now, and the wave's clock
     let exiting = false;                  // swiped away: the ink closes over the reel, so only paper, wave and black remain
@@ -2019,7 +2127,7 @@
           }
 
           // curiosities side: leave a sketch every so often
-          if (zone === 'paper') {
+          if (zone === 'paper' && ptr.y < innerHeight) {     // only on the first screen, not further down the page
             stampDist += d;
             if (stampDist > 380) { stampDist = 0; stamp(ptr.x - scrollX, ptr.y - scrollY); }
           }
@@ -2179,12 +2287,38 @@
           gl.uniform1f(U.uLen, len + (W - len) * tE);
           gl.uniform1f(U.uPull, pull * (1 - tE));
           gl.uniform4f(U.uLens, ptr.x, ptr.y, 240, lens * (1 - tE));
+          if (FX) {
+            // a faint trail: the last few places the lens passed, each fading out within half a second
+            const last = trail[trail.length - 1];
+            if (ptr.seen && (!last || Math.hypot(ptr.x - last.x, ptr.y - last.y) > 26)) {
+              trail.push({ x: ptr.x, y: ptr.y, t });
+              if (trail.length > 8) trail.shift();
+            }
+            trailData.fill(0);
+            trail.forEach((p, i) => {
+              const age = t - p.t, k = Math.exp(-age / 0.22);
+              if (k < 0.02) return;
+              trailData.set([p.x, p.y, 240 * (0.8 - 0.35 * Math.min(1, age / 0.5)), lens * (1 - tE) * 0.6 * k], i * 4);
+            });
+            gl.uniform4fv(U.uTrail, trailData);
+          }
           for (let i = 3; i < blobData.length; i += 4) blobData[i] *= (1 - tE);
           gl.uniform4fv(U.uBlobs, blobData);
           playEl.style.setProperty('--lbl', on ? Math.max(0, 1 - tE * 3).toFixed(2) : 1);
           playEl.style.pointerEvents = on && tE > 0.3 ? 'none' : '';
           gl.uniform3f(U.uBub2, gb.th, gb.wob, gb.on && gb.r + gb.th > 0.5 ? 1 : 0);
           gl.uniform4f(U.uBub, gb.x, gb.y, gb.r, gb.k);
+          {
+            // the showreel drop lies on top of the sketches: cut its circle out of their layer
+            const cr = gb.on ? gb.r * 1.06 + 2 : 0;
+            if (cr > 1) {
+              // its centre sits (partly) on the line, and the neck into the line makes it taller than wide
+              const gx = vertical ? gb.x + (edgeAt(gb.y) - gb.x) * (gb.snap || 0) : gb.x;
+              const cx = gx - scrollX, cy = gb.y - scrollY, Wd = innerWidth, Hd = innerHeight;
+              const rx = cr.toFixed(1), ry = (cr * (vertical ? 1.7 : 1)).toFixed(1);
+              stamps.style.clipPath = `path(evenodd, 'M0 0H${Wd}V${Hd}H0Z M${(cx - cr).toFixed(1)} ${cy.toFixed(1)}a${rx} ${ry} 0 1 0 ${(2 * cr).toFixed(1)} 0a${rx} ${ry} 0 1 0 ${(-2 * cr).toFixed(1)} 0Z')`;
+            } else if (stamps.style.clipPath) stamps.style.clipPath = '';
+          }
           gl.uniform1f(U.uSnap, gb.on ? gb.snap : 0);
           gl.uniform3f(U.uZoom, gb.zx, gb.zy, gb.zoom || 1);
           gl.uniform2f(U.uMix, gb.mix || 0, gb.flash || 0);
@@ -2426,7 +2560,7 @@
          pull down (anywhere) → Curiosities, pull up (anywhere) → Projects — only the direction counts;
          the seam follows the finger and the destination's name fades in.
          preview open: a sideways swipe across the ink opens that link. */
-      const DEST = { paper: './curiosities/', ink: './projects/' };
+      const DEST = { paper: '#curio', ink: '#all' };
       const swipeLabel = Object.assign(document.createElement('div'), { className: 'm-swipe' });
       document.body.appendChild(swipeLabel);
       let sx = 0, sy = 0, swiping = false, axis = null, leaving = false, region = 'ink', startRegion = 'ink';
@@ -2651,8 +2785,18 @@
       }
       paint();
     }
-    const REEL_SRC = {"1080p": "./vid/Showreel_2027_1080.mp4", "1440p": "./vid/Showreel_2027_1440.mp4"};
-    const reelQ = () => '1080p';   // it streams in 1080p; the full quality is the download
+    const REEL_SRC = {"720p": "./vid/Showreel_2027_720.mp4", "1080p": "./vid/Showreel_2027_1080.mp4", "1440p": "./vid/Showreel_2027_1440.mp4"};
+    const reelQ = () => (PHONE_LAYOUT() || (navigator.connection || {}).saveData) ? '720p' : '1080p';   // phones stream 720p; the full quality is the download
+    // when 1080p can't keep up (it stalls twice, or once for long), it steps down to 720p where it is
+    let reelStalls = 0, reelStallT = 0;
+    reelVid.addEventListener('waiting', () => {
+      if (reelVid.getAttribute('src') !== REEL_SRC['1080p'] || reelVid.currentTime < 0.5) return;
+      reelStalls++;
+      clearTimeout(reelStallT);
+      const down = () => { if (reelVid.getAttribute('src') === REEL_SRC['1080p']) setReelQ('720p', true); };
+      if (reelStalls >= 2) down(); else reelStallT = setTimeout(down, 1500);
+    });
+    reelVid.addEventListener('playing', () => clearTimeout(reelStallT));
     function setReelQ(q, keep) {
       const t = keep ? reelVid.currentTime : 0, playing = keep && !reelVid.paused;
       reelVid.preload = 'auto';
@@ -2921,7 +3065,10 @@
     pbtns.forEach(x => x.addEventListener('click', e => { e.stopPropagation(); setP(x.dataset.p); }));
     btns.forEach(x => x.addEventListener('click', e => { e.stopPropagation(); setV(x.dataset.v); }));
     setV('d'); setP('corner');
-    history.replaceState(null, '', location.pathname + location.hash);
+    const keepQ = new URLSearchParams(location.search), qs = [];     // the view token (and the fx test) stay in the address
+    if (keepQ.get('for')) qs.push('for=' + encodeURIComponent(keepQ.get('for')));
+    if (keepQ.has('fx')) qs.push('fx');
+    history.replaceState(null, '', location.pathname + (qs.length ? '?' + qs.join('&') : '') + location.hash);
   })();
   </script>
 <script src="./projects/projects.data.js"></script>
@@ -2931,7 +3078,24 @@
     const D = PROJECTS_DATA, grid = document.getElementById('grid');
     const kind = { Vestige:'Realtime', Neglect:'Data viz', 'Wheel of Suffering':'Challenge', 'Well That Happened':'Ad', 'Decades Ahead':'Ad', 'The USB Paradox':'Ad' };
     const fix = u => u.replace(/^\.\.\/projects\//, './projects/');
-    D.projects.forEach(p => {
+
+    /* a link like /?for=games shows only that view's projects, in its order; it is kept for the visit,
+       so coming back from a project page still shows the same list; opened any other way, the page shows everything */
+    const folderOf = p => (p.href.match(/projects\/([^/]+)\//) || [])[1];
+    const VIEW = (() => {
+      let v = new URLSearchParams(location.search).get('for');
+      try {
+        /* without a token, the stored one only counts when coming back from a project page of this site */
+        const back = document.referrer.startsWith(location.origin) && /\/projects\/[^/]+\//.test(new URL(document.referrer).pathname);
+        if (v) sessionStorage.setItem('jmg-view', v.toLowerCase());
+        else if (back) v = sessionStorage.getItem('jmg-view');
+        else sessionStorage.removeItem('jmg-view');
+      } catch (e) {}
+      const list = v && D.views && D.views[v.toLowerCase()];
+      return Array.isArray(list) ? list : null;
+    })();
+    const LIST = VIEW ? VIEW.map(n => D.projects.find(p => folderOf(p) === n)).filter(Boolean) : D.projects;
+    LIST.forEach(p => {
       const a = document.createElement('a');
       a.className = 'gallery-item';
       a.href = fix(p.href);
@@ -2994,6 +3158,7 @@
         switchTo(f.value);
       });
       li.appendChild(b);
+      if (i && !cards.some(c => c.dataset.category.split(' ').includes(f.value))) return;
       filters.appendChild(li);
     });
     setCount();

@@ -241,5 +241,5 @@ window.PROJECT = {
     "href": "../TheUSBParadox/",
     "title": "The USB Paradox"
   },
-  "back": "../"
+  "back": "../../#all"
 };

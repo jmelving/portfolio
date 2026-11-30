@@ -203,5 +203,5 @@ window.PROJECT = {
     "href": "../Neglect/",
     "title": "Neglect"
   },
-  "back": "../"
+  "back": "../../#all"
 };

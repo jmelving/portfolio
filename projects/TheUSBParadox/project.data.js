@@ -442,5 +442,5 @@ window.PROJECT = {
     "href": "../WithoutYou/",
     "title": "Without You"
   },
-  "back": "../"
+  "back": "../../#all"
 };

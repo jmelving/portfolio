@@ -90,7 +90,7 @@ body.nogl { background:linear-gradient(90deg, var(--paper) var(--seam), var(--in
   transition:opacity .4s;
 }
 .split-modal.open { opacity:1; pointer-events:all; }
-.split-modal > div { width:min(88vw, 156vh); aspect-ratio:16/9; }
+.split-modal > div { width:min(88vw, calc(88vh * var(--ar, 1.7778))); aspect-ratio:var(--ar, 16/9); }
 .split-modal iframe, .split-modal video { width:100%; height:100%; border:0; display:block; background:#000; }
 .split-modal [hidden] { display:none; }
 /* soft: the player comes in over what's already there (a portal's picture), blurred behind it — no cut to black */

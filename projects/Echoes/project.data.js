@@ -226,5 +226,5 @@ window.PROJECT = {
     "href": "../PaintingGreys/",
     "title": "Painting Greys"
   },
-  "back": "../"
+  "back": "../../#all"
 };

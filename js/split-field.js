@@ -433,12 +433,17 @@
 
     let gen = 0;                                        // bumped on every change, so a late 'canplay' can't override it
     const api = {
-      resume(list) {                                    // carry on from the picture that's showing (no jump back to the first)
-        gen++; clearInterval(timer);
-        if (root.classList.contains('is-video')) return;
+      resume(list, src) {                               // carry on from where it was (no jump back to the first picture);
+        gen++; clearInterval(timer);                    // a clip that was running plays on, one still to come still comes
+        if (root.classList.contains('is-video')) { vid.play().catch(() => {}); return; }
         const cur = slots[slot].getAttribute('src');
         let i = Math.max(0, list.indexOf(cur));
         if (list.length > 1) timer = setInterval(() => show(list[++i % list.length]), slideMs);
+        if (src) {
+          const g = gen, go = () => { if (g === gen) api.video(src); };
+          if (vid.getAttribute('src') !== src) { vid.preload = 'auto'; vid.src = src; vid.load(); }
+          if (vid.readyState >= 3) go(); else vid.addEventListener('canplay', go, { once: true });
+        }
       },
       images(list) {
         gen++;
@@ -477,6 +482,8 @@
     m.innerHTML = '<button type="button">Close</button><div><iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><video controls playsinline hidden></video></div>';
     document.body.appendChild(m);
     const frame = m.querySelector('iframe'), film = m.querySelector('video');
+    // a film hosted here takes the window's shape from the picture (square, upright…); the players stay 16:9
+    film.addEventListener('loadedmetadata', () => { if (film.videoWidth && !film.hidden) m.style.setProperty('--ar', (film.videoWidth / film.videoHeight).toFixed(4)); });
     // closing: the film freezes on the frame it's at and fades out like that; the player is only emptied once it's
     // out of sight (emptying it earlier made it jump to a blank/first frame while still fading)
     const close = () => {
@@ -491,7 +498,7 @@
     m.querySelector('button').addEventListener('click', close);
     m.addEventListener('click', e => { if (e.target === m) close(); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) { close(); disarm(); } });
-    const embed = src => { film.hidden = true; frame.hidden = false; frame.src = src; m.classList.add('open'); };
+    const embed = src => { film.hidden = true; frame.hidden = false; m.style.removeProperty('--ar'); frame.src = src; m.classList.add('open'); };
     // prepare → start → reveal: the player loads early (prepare: on the way to the button), starts playing silently
     // and out of sight the moment it's chosen (start), and when it's shown (reveal) it goes back to the beginning
     // and gets its sound — already running, so there is no black frame and no wait
@@ -541,7 +548,7 @@
         disarm();
         armedId = id;
         if (platform === 'file') { frame.hidden = true; film.hidden = false; film.src = id; film.preload = 'auto'; armed = 'file'; return; }
-        film.hidden = true; frame.hidden = false; armed = platform === 'vimeo' ? 'vimeo' : 'youtube';
+        film.hidden = true; frame.hidden = false; m.style.removeProperty('--ar'); armed = platform === 'vimeo' ? 'vimeo' : 'youtube';
         frame.src = armed === 'vimeo'
           ? `https://player.vimeo.com/video/${id}?autoplay=0&api=1&muted=1&color=ffffff&title=0&byline=0&portrait=0`
           : `https://www.youtube-nocookie.com/embed/${id}?autoplay=0&mute=1&enablejsapi=1&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}`;

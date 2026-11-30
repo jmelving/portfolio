@@ -216,5 +216,5 @@ window.PROJECT = {
     "href": "../Zoom/",
     "title": "Zoom"
   },
-  "back": "../"
+  "back": "../../#all"
 };

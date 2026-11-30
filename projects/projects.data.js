@@ -39,6 +39,28 @@ const PROJECTS_DATA = {
     { label: "Misc",        value: "misc" },
   ],
 
+  /* ── Views: a tailored "All projects" for one link ──
+     Send the front page with ?for=<name>, e.g.  https://…/?for=games
+     Then only the projects listed here are shown, in this order.
+     Use the folder names from projects/ (e.g. "Vestige", "Storm").
+     A name that isn't listed here shows the normal full list.
+     ?for=all switches back to everything.
+  ── */
+  views: {
+    vfx: [
+      "Storm", "Echoes", "DeltaT", "DontPushMyButtons", "WellThatHappened", "DecadesAhead",
+      "TheUSBParadox", "Zoom", "WheelofSuffering", "Neglect", "Deviant", "PaintingGreys",
+    ],
+    games: [
+      "Vestige", "Storm", "Echoes", "DeltaT", "DontPushMyButtons", "WheelofSuffering",
+      "Neglect", "Zoom", "ConferenceIntro",
+    ],
+    dataviz: [
+      "Neglect", "WebsiteShowoff", "Storm", "WheelofSuffering", "DontPushMyButtons",
+      "Echoes", "ConferenceIntro",
+    ],
+  },
+
   /* ── Project cards ──
      category: space-separated string, e.g. "short ad" — matches filter values above
      images:   first image is the default; rest cycle on hover
@@ -237,6 +259,30 @@ const PROJECTS_DATA = {
         { src: "../projects/Storm/img/Still_0.webp", depth: "../projects/Storm/img/Still_0_depth.webp", alt: "STORM" },
         { src: "../projects/Storm/img/Still_1.webp", alt: "STORM 2" },
         { src: "../projects/Storm/img/Still_2.webp", alt: "STORM 3" },
+      ],
+    },
+    {
+      href:     "../projects/WebsiteShowoff/",
+      category: "ad",
+      pill:     "Reel",
+      title:    "Website Showoff",
+      desc:     "Instagram Reel · CrossDot Studio",
+      images: [
+        { src: "../projects/WebsiteShowoff/img/Still_0.webp", depth: "../projects/WebsiteShowoff/img/Still_0_depth.webp", alt: "Website Showoff" },
+        { src: "../projects/WebsiteShowoff/img/Cross.webp", alt: "Website Showoff 2" },
+        { src: "../projects/WebsiteShowoff/img/Web_1.webp", alt: "Website Showoff 3" },
+      ],
+    },
+    {
+      href:     "../projects/ConferenceIntro/",
+      category: "misc",
+      pill:     "Intro",
+      title:    "Conference Lecture Intro",
+      desc:     "Lecture Intro · Salzburg University of Applied Sciences",
+      images: [
+        { src: "../projects/ConferenceIntro/img/Still_0.webp", depth: "../projects/ConferenceIntro/img/Still_0_depth.webp", alt: "Conference Lecture Intro" },
+        { src: "../projects/ConferenceIntro/img/Still_1.webp", alt: "Conference Lecture Intro 2" },
+        { src: "../projects/ConferenceIntro/img/Still_2.webp", alt: "Conference Lecture Intro 3" },
       ],
     },
   ],

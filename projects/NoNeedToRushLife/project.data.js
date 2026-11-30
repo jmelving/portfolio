@@ -299,5 +299,5 @@ window.PROJECT = {
     "href": "../Deviant/",
     "title": "Deviant"
   },
-  "back": "../"
+  "back": "../../#all"
 };

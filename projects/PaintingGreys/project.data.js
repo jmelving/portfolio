@@ -315,5 +315,5 @@ window.PROJECT = {
     "href": "../Tinnitus/",
     "title": "Tinnitus"
   },
-  "back": "../"
+  "back": "../../#all"
 };
