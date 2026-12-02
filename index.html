@@ -1560,7 +1560,7 @@
 
     let inkTopPx = 0, inkTopPage = 0;                    // mobile: where the ink (and the media living in it) starts
     let seamLift = 0;
-    const RIDE = /[?&]ride(=|&|$)/.test(location.search);  // test: phones let the layers ride the page
+    const RIDE = !/[?&]noride(=|&|$)/.test(location.search);  // phones: the layers ride the page (?noride: redrawn per frame, as before)
     let nscroll = false;
     const SY = () => (nscroll ? 0 : scrollY);             // the scroll the layers have to make up for (none while they ride)                                     // phones: how far above the seam the reel starts (room for the drop)
     let reelLeft = 0;                    // desktop: where the reel's box starts (it's shifted to centre on the black half)
