@@ -581,13 +581,15 @@
       }
       .m-swipe.to-paper { color:var(--ink); }
       /* pull hints: one at the foot of the paper, one at the foot of the ink */
+      body.nscroll #field, body.nscroll .reel-layer, body.nscroll #project-bg { position:absolute; }   /* they ride the page like any content */
       .m-pull {
         display:block !important; position:fixed; left:0; right:0; z-index:9;
         text-align:center; font-size:13px; pointer-events:none;
         color:var(--paper); mix-blend-mode:difference; opacity:.55;
         transition:opacity .25s;
       }
-      .m-pull.bottom { top:calc(var(--seam-px, 50vh) + var(--amp, 12px) * 1.3 + 12px); }   /* just under the seam, mirroring the paper's hint */
+      .m-pull.bottom { top:calc(var(--seam-px, 50vh) + var(--amp, 12px) * 1.3 + 12px); }
+      body.nscroll .m-pull { position:absolute; }   /* just under the seam, mirroring the paper's hint */
       .m-pull i { display:inline-block; font-style:normal; margin-right:4px; animation:pull-nudge 2.4s ease-in-out infinite; }
       .m-pull.bottom i { --dir:-1; }
       @keyframes pull-nudge { 0%, 60%, 100% { transform:none; } 30% { transform:translateY(calc(var(--dir) * 4px)); } }
@@ -1519,7 +1521,7 @@
       const vw = reelBg.videoWidth, vh = reelBg.videoHeight;
       if (!vw || reelBg.readyState < 2) return;
       // phones: the picture's box starts at the ink and scrolls with the page, so the drop never leaves it
-      const bt = vertical ? 0 : inkTopPage - scrollY, bh = vertical ? winH : Math.max(1, winH - inkTopPx);
+      const bt = vertical ? 0 : inkTopPage - SY(), bh = vertical ? winH : Math.max(1, winH - inkTopPx);
       const s = Math.max(winW / vw, bh / vh);                   // object-fit: cover, centred, like the background
       const ox = (winW - vw * s) / 2, oy = bt + (bh - vh * s) / 2;
       const R = r * 1.1;                                        // room for the wobble
@@ -1555,6 +1557,8 @@
        "cross" is the axis across the divide; larger cross = black side. */
 
     let inkTopPx = 0, inkTopPage = 0;                    // mobile: where the ink (and the media living in it) starts
+    let nscroll = false;                                  // phones: the layers scroll with the page (see frame)
+    const SY = () => (nscroll ? 0 : scrollY);
     let reelLeft = 0;                    // desktop: where the reel's box starts (it's shifted to centre on the black half)
     const measureReel = () => { reelLeft = reelWin.getBoundingClientRect().left; };
     measureReel(); addEventListener('resize', measureReel);
@@ -1571,9 +1575,9 @@
     // mobile: the seam glides when the paper text changes height (e.g. "Get in touch" opening) — baseNow eases to base
     let baseNow = null;
     function setSeamVars(b) {
-      inkTopPx = vertical ? 0 : b - scrollY - 30;
+      inkTopPx = vertical ? 0 : b - SY() - 30;
       inkTopPage = vertical ? 0 : b - 30;
-      document.documentElement.style.setProperty('--seam-px', (b - scrollY) + 'px');
+      document.documentElement.style.setProperty('--seam-px', (b - SY()) + 'px');
       document.documentElement.style.setProperty('--ink-top', inkTopPx + 'px');
     }
     function measure(soft) {
@@ -2089,6 +2093,10 @@
       ptr.k += (ptr.kT - ptr.k) * 0.06;
       inkAlpha += ((exiting ? 1 : projectOn ? 0 : reveal ? 0.08 : 0.72) - inkAlpha) * (exiting ? 0.2 : projectOn ? 0.09 : 0.05);
 
+      {   // phones: ride the page, except while the portal needs the whole screen
+        const ns = !vertical && portal.now < 0.001;
+        if (ns !== nscroll) { nscroll = ns; document.body.classList.toggle('nscroll', ns); setSeamVars(baseNow); }
+      }
       if (baseNow !== base) {
         baseNow += (base - baseNow) * 0.12;
         if (Math.abs(base - baseNow) < 0.5) baseNow = base;
@@ -2272,7 +2280,7 @@
           }
           if (portal.now > 0.001) {
             const pe = portal.now;
-            const vx = px - scrollX, vy = py - scrollY;
+            const vx = px - scrollX, vy = py - SY();
             const far = Math.hypot(Math.max(vx, innerWidth - vx), Math.max(vy, innerHeight - vy)) * 1.2;
             gb.r += (far - gb.r) * Math.min(1, pe * 1.15);
             gb.k *= 1 + pe * 2; gb.th *= 1 - pe;
@@ -2288,7 +2296,7 @@
         } else { gb.on = 0; reelWin.style.opacity = ''; }
         playEl.style.transform = `translate3d(${px}px,${py}px,0)`;
         playEl.style.setProperty('--d', Math.round(pr * 2) + 'px');
-        const wx = px - scrollX - reelLeft, wy = py - scrollY;   // (the window's box starts at the top now, phones too)   // window's own box starts at the ink (and, on desktop, 1/4 across)
+        const wx = px - scrollX - reelLeft, wy = py - SY();   // (the window's box starts at the top now, phones too)   // window's own box starts at the ink (and, on desktop, 1/4 across)
         reelWin.style.clipPath = bubblePath(wx, wy, pr, t, wob);
         drawWin(wx, wy, pr);
       }
@@ -2310,7 +2318,7 @@
 
         gl.uniform2f(U.uView, innerWidth, innerHeight);
         gl.uniform1f(U.uDpr, dpr);
-        gl.uniform2f(U.uScroll, scrollX, scrollY);
+        gl.uniform2f(U.uScroll, scrollX, SY());
         gl.uniform1f(U.uTime, t);
         gl.uniform1f(U.uVertical, vertical ? 1 : 0);
         gl.uniform1f(U.uCenter, center);
@@ -2387,7 +2395,7 @@
             const vw = reelBg.videoWidth, vh = reelBg.videoHeight, sc = Math.max(winW / vw, winH / vh);
             // the reel layer sits from a quarter across; while the portal opens, the picture grows to cover the whole screen
             const pe = portal.now * portal.now * (3 - 2 * portal.now), fs = Math.max(innerWidth / vw, innerHeight / vh);
-            const ax = reelLeft + (winW - vw * sc) / 2, ay = (vertical ? inkTopPx : inkTopPage - scrollY) + (winH - vh * sc) / 2;   // phones: the picture travels with the drop as the page scrolls
+            const ax = reelLeft + (winW - vw * sc) / 2, ay = (vertical ? inkTopPx : inkTopPage - SY()) + (winH - vh * sc) / 2;   // phones: the picture travels with the drop as the page scrolls
             const bx = (innerWidth - vw * fs) / 2, by = (innerHeight - vh * fs) / 2;
             gl.uniform4f(U.uVidRect, ax + (bx - ax) * pe, ay + (by - ay) * pe, vw * (sc + (fs - sc) * pe), vh * (sc + (fs - sc) * pe));
             gl.bindTexture(gl.TEXTURE_2D, vidTex);
