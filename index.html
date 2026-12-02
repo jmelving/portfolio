@@ -541,7 +541,8 @@
       /* above the reel's top edge: a mirrored, blurred continuation that fades out, so pulling the paper
          away (lava, pull-up) never reveals a hard edge */
       /* the reel's own top 40px fades into the mirror underneath it */
-      #reel-bg { -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 40px); mask-image:linear-gradient(to bottom, transparent 0, #000 40px); }
+      /* top: fades into the mirror; bottom: fades out, so when it travels up with the page it has no hard edge */
+      #reel-bg { -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 40px, #000 72%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0, #000 40px, #000 72%, transparent 100%); }
       #reel-mirror {
         display:block; z-index:0;
         /* tucked 40px under the reel, so the blur's soft rim is hidden and the join is seamless */
@@ -1828,12 +1829,23 @@
     }
     if (!U) document.body.classList.add('nogl');
 
-    let dpr = 1;
+    let dpr = 1, fieldW = 0, fieldH = innerHeight;
+    const tallest = () => {                              // the screen's height with the address bar hidden (100lvh)
+      const probe = Object.assign(document.createElement('div'), { style: 'position:absolute;top:0;left:-9px;width:1px;height:100lvh;visibility:hidden' });
+      document.body.appendChild(probe); const h = probe.offsetHeight; probe.remove();
+      return Math.max(innerHeight, h || 0);
+    };
     function resize() {
       measure();
       dpr = Math.min(devicePixelRatio || 1, 1.25);
-      cv.width  = Math.round(innerWidth  * dpr);
-      cv.height = Math.round(innerHeight * dpr);
+      const phone = PHONE_LAYOUT();
+      // phones: only a new width (turning the phone) rebuilds the canvas; the address bar doesn't
+      const h = phone ? (innerWidth === fieldW ? Math.max(fieldH, innerHeight) : tallest()) : innerHeight;
+      if (innerWidth === fieldW && h === fieldH && cv.width) return;
+      fieldW = innerWidth; fieldH = h;
+      cv.style.height = phone ? h + 'px' : '';
+      cv.width  = Math.round(innerWidth * dpr);
+      cv.height = Math.round(h * dpr);
       if (U) gl.viewport(0, 0, cv.width, cv.height);
     }
     resize();
@@ -2328,7 +2340,7 @@
           blobData[o + 3] = b.s * 1.5 * fade;
         });
 
-        gl.uniform2f(U.uView, innerWidth, innerHeight);
+        gl.uniform2f(U.uView, innerWidth, fieldH);
         gl.uniform1f(U.uDpr, dpr);
         gl.uniform2f(U.uScroll, scrollX, SY());
         gl.uniform1f(U.uTime, t);
