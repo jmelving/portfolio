@@ -1856,11 +1856,14 @@
     document.addEventListener('pointerleave', () => { ptr.kT = 0; setZone(null); });
     // phones: the finger stirs the lava like the cursor does (also while it pulls the seam);
     // it never picks a side, so a touch can't open a page by itself
+    const stirs = () => !PHONE_LAYOUT();                  // phones: a finger only scrolls, it doesn't stir the liquid
     const touchAt = e => {
+      if (!stirs()) return;
       const tp = e.touches[0]; if (!tp) return;
       ptr.x = tp.clientX + scrollX; ptr.y = tp.clientY + scrollY; ptr.kT = 1; ptr.touch = true;
     };
     addEventListener('touchstart', e => {
+      if (!stirs()) return;
       const tp = e.touches[0]; if (!tp) return;
       ptr.hx = lastX = tp.clientX + scrollX; ptr.hy = lastY = tp.clientY + scrollY; ptr.seen = true; charge = 0;
       touchAt(e);
