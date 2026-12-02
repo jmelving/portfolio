@@ -33,19 +33,35 @@ const PROJECTS_DATA = {
      "all" is always the first button and is hardcoded — edit the rest freely.
   ── */
   filters: [
-    { label: "Short",       value: "short" },
-    { label: "Music Video", value: "musicvideo" },
-    { label: "Ad",          value: "ad" },
-    { label: "Misc",        value: "misc" },
+    { label: "Short & Music Video",       value: "short" },
+    { label: "Advertising & Commercial",  value: "ad" },
+    { label: "Editing & Social Media",    value: "editing" },
+    { label: "Realtime & Interactive",    value: "realtime" },
   ],
 
   /* ── Views: a tailored "All projects" for one link ──
      Send the front page with ?for=<name>, e.g.  https://…/?for=games
-     Then only the projects listed here are shown, in this order.
+     Then All projects opens on a tab of its own with the projects listed here, in this order
+     (next to All · Short · …, which still show everything else). Selected and Next project follow it.
      Use the folder names from projects/ (e.g. "Vestige", "Storm").
      A name that isn't listed here shows the normal full list.
      ?for=all switches back to everything.
+     A card without a project page (e.g. a YouTube video) gets an id; views use that id.
+     Links to other sites open in a new tab.
   ── */
+  /* ── Featured: the first projects under All (the first six show before "Show all"), the rest follows as listed below ── */
+  featured: ["DontPushMyButtons", "Echoes", "PaintingGreys", "TheUSBParadox", "DeltaT", "WellThatHappened"],
+
+  /* ── Only in views: projects left out of the normal page (All projects and Selected),
+     shown only where a view lists them, e.g. Neglect only on ?for=dataviz ── */
+  hidden: ["Neglect"],
+
+  /* the name a view's tab gets (otherwise its name with a capital letter) */
+  viewLabels: { vfx: "VFX", dataviz: "Data Viz" },             // (a view named like a filter takes that filter's name and place)
+
+  /* tabs a view link leaves out (the normal page always shows every tab) */
+  viewHideFilters: { editing: ["realtime"] },
+
   views: {
     vfx: [
       "Storm", "Echoes", "DeltaT", "DontPushMyButtons", "WellThatHappened", "DecadesAhead",
@@ -62,6 +78,15 @@ const PROJECTS_DATA = {
     dataviz: [
       "Neglect", "StoryboardToUSD", "WebsiteShowoff", "Storm", "WheelofSuffering", "DontPushMyButtons",
       "Echoes", "ConferenceIntro",
+    ],
+    editing: [
+      "StoryboardToUSD",
+      "Shorts",
+      "WebsiteShowoff",
+      "MetaHuman",
+      "ConferenceIntro",
+      "OrganDonation",
+      "StudentReels",
     ],
   },
 
@@ -121,8 +146,8 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/DecadesAhead/",
-      category: "short ad",
-      pill:     "Short",
+      category: "ad",
+      pill:     "Ad",
       title:    "Decades Ahead",
       desc:     "Short Ad · CrossDot Studio",
       images: [
@@ -132,20 +157,20 @@ const PROJECTS_DATA = {
       ],
     },
     {
-      href:     "../projects/Zoom/",
-      category: "musicvideo",
+      href:     "../projects/Tinnitus/",
+      category: "short",
       pill:     "Music Video",
-      title:    "Zoom",
-      desc:     "Music Video · CrossDot Studio",
+      title:    "Tinnitus",
+      desc:     "Music Video",
       images: [
-        { src: "../projects/Zoom/img/Still_1.webp", depth: "../projects/Zoom/img/Still_1_depth.webp", alt: "Zoom 1" },
-        { src: "../projects/Zoom/img/Still_0.webp", alt: "Zoom 2" },
-        { src: "../projects/Zoom/img/Still_2.webp", alt: "Zoom 3" },
+        { src: "../projects/Tinnitus/img/Still_16.webp", depth: "../projects/Tinnitus/img/Still_16_depth.webp", depthFocus: 0.5, alt: "Tinnitus" },
+        { src: "../projects/Tinnitus/img/Still_7.webp",  alt: "Tinnitus 2" },
+        { src: "../projects/Tinnitus/img/Still_15.webp", alt: "Tinnitus 3" },
       ],
     },
     {
       href:     "../projects/PaintingGreys/",
-      category: "musicvideo",
+      category: "short",
       pill:     "Music Video",
       title:    "Painting Greys",
       desc:     "Multimedia Music Video · Bachelor Project 3",
@@ -157,21 +182,21 @@ const PROJECTS_DATA = {
       ],
     },
     {
-      href:     "../projects/Tinnitus/",
-      category: "musicvideo",
+      href:     "../projects/Zoom/",
+      category: "short",
       pill:     "Music Video",
-      title:    "Tinnitus",
-      desc:     "Music Video",
+      title:    "Zoom",
+      desc:     "Music Video · CrossDot Studio",
       images: [
-        { src: "../projects/Tinnitus/img/Still_16.webp", depth: "../projects/Tinnitus/img/Still_16_depth.webp", depthFocus: 0.5, alt: "Tinnitus" },
-        { src: "../projects/Tinnitus/img/Still_7.webp",  alt: "Tinnitus 2" },
-        { src: "../projects/Tinnitus/img/Still_15.webp", alt: "Tinnitus 3" },
+        { src: "../projects/Zoom/img/Still_1.webp", depth: "../projects/Zoom/img/Still_1_depth.webp", alt: "Zoom 1" },
+        { src: "../projects/Zoom/img/Still_0.webp", alt: "Zoom 2" },
+        { src: "../projects/Zoom/img/Still_2.webp", alt: "Zoom 3" },
       ],
     },
     {
       href:     "../projects/TheUSBParadox/",
-      category: "short ad",
-      pill:     "Short",
+      category: "ad",
+      pill:     "Ad",
       title:    "The USB Paradox",
       desc:     "Advertisement",
       images: [
@@ -207,7 +232,7 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/Deviant/",
-      category: "musicvideo",
+      category: "short",
       pill:     "Music Video",
       title:    "Deviant",
       desc:     "Music Video Snippet",
@@ -219,7 +244,7 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/WheelofSuffering/",
-      category: "misc",
+      category: "short",
       pill:     "Challenge",
       title:    "Wheel of Suffering",
       desc:     "Pwnisher Challenge · Top 100",
@@ -231,7 +256,7 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/Vestige/",
-      category: "misc",
+      category: "realtime",
       pill:     "Environment",
       title:    "Vestige",
       desc:     "Realtime Environment · UE5",
@@ -243,7 +268,7 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/Neglect/",
-      category: "misc",
+      category: "dataviz",
       pill:     "Data Viz",
       title:    "Neglect",
       desc:     "Data Visualisation · Houdini",
@@ -267,7 +292,7 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/WebsiteShowoff/",
-      category: "ad",
+      category: "ad editing",
       pill:     "Reel",
       title:    "Website Showoff",
       desc:     "Instagram Reel · CrossDot Studio",
@@ -279,7 +304,7 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/ConferenceIntro/",
-      category: "misc",
+      category: "editing",
       pill:     "Intro",
       title:    "Conference Lecture Intro",
       desc:     "Lecture Intro · Salzburg University of Applied Sciences",
@@ -291,16 +316,41 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/StoryboardToUSD/",
-      category: "misc",
+      category: "editing",
       pill:     "Thesis",
       title:    "From Storyboard to USD Scene",
       desc:     "Master Thesis · Houdini Solaris",
       images: [
-        { src: "../projects/StoryboardToUSD/img/Thumbnail.webp", alt: "From Storyboard to USD Scene" },
+        { src: "../projects/StoryboardToUSD/img/Thumbnail.webp", depth: "../projects/StoryboardToUSD/img/Thumbnail_depth.webp", alt: "From Storyboard to USD Scene" },
         { src: "../projects/StoryboardToUSD/img/Face_0.webp", alt: "From Storyboard to USD Scene 2" },
         { src: "../projects/StoryboardToUSD/img/Still_8.webp", alt: "From Storyboard to USD Scene 3" },
       ],
     },
+    {
+      href:     "../projects/StudentReels/",
+      category: "editing",
+      pill:     "Reel",
+      title:    "Student Animation Reels",
+      desc:     "Showreels · FH Salzburg · Editing",
+      images: [
+        { src: "../projects/StudentReels/img/Card.webp", depth: "../projects/StudentReels/img/Card_depth.webp", alt: "Student Animation Reels 2025, 2024 and 2023" },
+      ],
+    },
+    {
+      id:       "MetaHuman",   // no project page: the card opens YouTube
+      href: "https://www.youtube.com/watch?v=Cg0ggGPU59M", category: "editing", pill: "YouTube",
+        title: "MetaHuman to Houdini APEX", desc: "Tutorial · Own channel",
+        images: [{ src: "../img/edit/metahuman.webp", depth: "../img/edit/metahuman_depth.webp", alt: "Unreal MetaHuman to Houdini APEX rig" }] },
+    {
+      id:       "Shorts",   // no project page: the card opens YouTube
+      href: "https://www.youtube.com/@jmeIving/shorts", category: "editing", pill: "Shorts",
+        title: "Short-form tutorials", desc: "YouTube Shorts · Houdini",
+        images: [{ src: "../img/edit/shorts.webp", depth: "../img/edit/shorts_depth.webp", alt: "Backface texturing and Karma denoising shorts" }] },
+    {
+      id:       "OrganDonation",   // no project page: the card opens YouTube
+      href: "https://www.youtube.com/shorts/Z4nkIIEqkqg", category: "editing", pill: "Shorts",
+        title: "Organ Donation", desc: "Zack D. Films style test · YouTube Short",
+        images: [{ src: "../img/edit/organ-donation.webp", depth: "../img/edit/organ-donation_depth.webp", alt: "Three stills from Organ Donation, a Zack D. Films style short" }] },
   ],
 
   /* ── Lab divider ── */

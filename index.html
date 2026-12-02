@@ -950,6 +950,10 @@
     .allp { overflow-x:clip; }
     .allp .filler, .allp .gallery-item { animation:none; opacity:1; }
     .allp .filler.hide, .allp .gallery-item.hide { display:none; }
+    .allp .more { display:block; margin:clamp(32px, 5vh, 56px) auto 0; font:inherit; font-size:clamp(15px, 1.1vw, 18px); color:inherit; border:0; cursor:pointer;
+      padding:0 0 4px; opacity:.55; background:linear-gradient(currentColor, currentColor) no-repeat left bottom / 100% 1px; transition:opacity .25s; }
+    .allp .more:hover { opacity:1; }
+    .allp .more[hidden] { display:none; }
     body.v-d #scroll-cue { gap:8px; bottom:24px; font-size:12px; font-weight:400; letter-spacing:.04em; }
     #scroll-cue span { padding:0; border:0; border-radius:0; opacity:.8; }
     #scroll-cue:hover span { background:none; color:inherit; opacity:1; }
@@ -967,6 +971,7 @@
     .cdet.seen, .cur-outro.seen { opacity:1; }
     .cdet .no { font-size:13px; opacity:.45; }
     .cdet .sub { margin-top:8px; font-size:14px; opacity:.6; max-width:26ch; line-height:1.45; }
+    .cdet-main p.tags { margin:-4px 0 0; font-size:13px; opacity:.45; letter-spacing:.01em; }
     .cdet-main p { max-width:58ch; margin:0 0 16px; font-size:clamp(15px, 1.1vw, 18px); line-height:1.6; opacity:.78; }
     .cdet-main p.lead { font-size:clamp(20px, 1.7vw, 28px); line-height:1.35; letter-spacing:-0.015em; opacity:1; margin-bottom:22px; }
     .cdet .stats { display:flex; gap:40px; margin:28px 0 8px; }
@@ -1438,6 +1443,44 @@
     </div>
   </div>
 
+  <script src="./projects/projects.data.js"></script>
+  <script>
+  /* a link like /?for=editing shows only that view's projects. It holds for the whole visit: the page keeps it
+     whenever the visitor comes from another page of this site, and the project pages follow its order;
+     opened fresh (typed in, from a bookmark or another site) without the token, the page shows everything */
+  window.JMG_VIEW = (() => {
+    const D = window.PROJECTS_DATA || (typeof PROJECTS_DATA !== 'undefined' ? PROJECTS_DATA : null);
+    if (!D || !D.views) return null;
+    const folderOf = p => p.id || (p.href.match(/projects\/([^/]+)\//) || [])[1];
+    const HIDDEN = D.hidden || [];
+    const unlisted = () => {          // the normal page: Selected leaves out the projects that only belong in views
+      document.querySelectorAll('.ink-side .work a').forEach(a => {
+        const f = (a.getAttribute('href').match(/projects\/([^/#]+)/) || [])[1];
+        if (HIDDEN.includes(f)) a.closest('li').remove();
+      });
+      return null;
+    };
+    let v = new URLSearchParams(location.search).get('for');
+    try {
+      const inside = document.referrer.startsWith(location.origin);
+      if (v) sessionStorage.setItem('jmg-view', v.toLowerCase());
+      else if (inside) v = sessionStorage.getItem('jmg-view');
+      else sessionStorage.removeItem('jmg-view');
+    } catch (e) {}
+    const list = v && D.views[v.toLowerCase()];
+    if (!Array.isArray(list)) return unlisted();
+    const pages = list.map(n => D.projects.find(p => folderOf(p) === n)).filter(p => p && !p.id);   // project pages only (Selected, Next project)
+    try { sessionStorage.setItem('jmg-view-list', JSON.stringify(pages.map(p => ({ f: folderOf(p), t: p.title })))); } catch (e) {}
+    /* Selected (top right) shows the view's first five project pages instead of the usual five */
+    const ul = document.querySelector('.ink-side .work');
+    if (ul && pages.length) {
+      const fix = u => u.replace(/^\.\.\/projects\//, './projects/');
+      const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      ul.innerHTML = pages.slice(0, 5).map(p => `<li><a data-slides="${esc(p.images.map(im => fix(im.src)).join('|'))}" href="${esc(fix(p.href))}"><span class="kind">${esc(p.desc.split(' · ')[0])}</span>${p.title}</a></li>`).join('');
+    }
+    return { name: v.toLowerCase(), list };
+  })();
+  </script>
   <script>
   // phones, tablets and anything touch-only get the stacked layout, whatever its width
   window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024px), (hover:none) and (pointer:coarse)').matches);
@@ -3077,36 +3120,36 @@
     history.replaceState(null, '', location.pathname + (qs.length ? '?' + qs.join('&') : '') + location.hash);
   })();
   </script>
-<script src="./projects/projects.data.js"></script>
 <script src="./js/depth-tilt.js"></script>
 <script>
   (() => {
     const D = PROJECTS_DATA, grid = document.getElementById('grid');
     const kind = { Vestige:'Realtime', Neglect:'Data viz', 'Wheel of Suffering':'Challenge', 'Well That Happened':'Ad', 'Decades Ahead':'Ad', 'The USB Paradox':'Ad' };
     const fix = u => u.replace(/^\.\.\/projects\//, './projects/');
+    const up = u => fix(u).replace(/^\.\.\/img\//, './img/');     // pictures outside projects/ (cards a view brings along)
 
     /* a link like /?for=games shows only that view's projects, in its order; it is kept for the visit,
        so coming back from a project page still shows the same list; opened any other way, the page shows everything */
-    const folderOf = p => (p.href.match(/projects\/([^/]+)\//) || [])[1];
-    const VIEW = (() => {
-      let v = new URLSearchParams(location.search).get('for');
-      try {
-        /* without a token, the stored one only counts when coming back from a project page of this site */
-        const back = document.referrer.startsWith(location.origin) && /\/projects\/[^/]+\//.test(new URL(document.referrer).pathname);
-        if (v) sessionStorage.setItem('jmg-view', v.toLowerCase());
-        else if (back) v = sessionStorage.getItem('jmg-view');
-        else sessionStorage.removeItem('jmg-view');
-      } catch (e) {}
-      const list = v && D.views && D.views[v.toLowerCase()];
-      return Array.isArray(list) ? list : null;
-    })();
-    const LIST = VIEW ? VIEW.map(n => D.projects.find(p => folderOf(p) === n)).filter(Boolean) : D.projects;
+    const folderOf = p => p.id || (p.href.match(/projects\/([^/]+)\//) || [])[1];
+    const VIEW = window.JMG_VIEW ? window.JMG_VIEW.list : null;     // worked out at the top of the page
+    const HIDDEN = D.hidden || [];                                    // these only show up in views that list them
+    /* the normal set (All, Short, …) leaves out the hidden projects; a view brings its own set and its own tab,
+       which comes first and is open when the page loads */
+    const NORMAL = D.projects.filter(p => !HIDDEN.includes(folderOf(p)));
+    const VITEMS = VIEW ? VIEW.map(n => typeof n === 'object' ? n : D.projects.find(p => folderOf(p) === n)).filter(Boolean) : [];
+    const LIST = [...VITEMS, ...NORMAL.filter(p => !VITEMS.includes(p))];
+    const inF = (c, v) => v === 'view' ? c.dataset.vi != null
+      : c.dataset.ni != null && (v === 'all' || c.dataset.category.split(' ').includes(v));
     LIST.forEach(p => {
       const a = document.createElement('a');
       a.className = 'gallery-item';
       a.href = fix(p.href);
+      if (/^https?:/.test(p.href)) { a.target = '_blank'; a.rel = 'noopener'; }
       a.dataset.category = p.category || '';
-      const ims = (p.images || []).map(im => ({ ...im, src: fix(im.src), depth: im.depth && fix(im.depth) }));
+      if (VITEMS.includes(p)) a.dataset.vi = VITEMS.indexOf(p);
+      if (NORMAL.includes(p)) a.dataset.ni = NORMAL.indexOf(p);
+      a.dataset.f = folderOf(p) || '';
+      const ims = (p.images || []).map(im => ({ ...im, src: up(im.src), depth: im.depth && up(im.depth) }));
       const imgs = ims.map((im, j) => `<img src="${im.src}" alt="${im.alt || ''}" loading="lazy"${j === 0 ? ' class="active"' : ''}>`).join('');
       const pill = kind[p.title] || p.pill;
       a.innerHTML = `
@@ -3148,12 +3191,16 @@
     /* ── filters ── */
     const cards = [...grid.children];
     const countEl = document.getElementById('count');
-    const setCount = () => {
-      const n = cards.filter(c => !c.classList.contains('hide')).length;
+    let current = null, expanded = false;                             // the open tab, and whether "Show all" was pressed
+    const setCount = () => {                                          // the whole tab, also the part behind "Show all"
+      const n = current ? cards.filter(c => inF(c, current)).length : cards.filter(c => !c.classList.contains('hide')).length;
       countEl.textContent = `${n} project${n === 1 ? '' : 's'}`;
     };
     const filters = document.getElementById('filters');
-    [{ label: 'All', value: 'all' }, ...D.filters].forEach((f, i) => {
+    const VNAME = window.JMG_VIEW && window.JMG_VIEW.name;
+    const twin = VIEW && D.filters.find(f => f.value === VNAME);      // the view stands in for the filter of the same name
+    const VLABEL = VNAME && (twin ? twin.label : (D.viewLabels || {})[VNAME] || VNAME[0].toUpperCase() + VNAME.slice(1));
+    [...(VIEW ? [{ label: VLABEL, value: 'view' }] : []), { label: 'All', value: 'all' }, ...D.filters.filter(f => f !== twin && !((VIEW && (D.viewHideFilters || {})[VNAME]) || []).includes(f.value))].forEach((f, i) => {
       const li = document.createElement('li');
       const b = document.createElement('button');
       b.textContent = f.label;
@@ -3164,7 +3211,7 @@
         switchTo(f.value);
       });
       li.appendChild(b);
-      if (i && !cards.some(c => c.dataset.category.split(' ').includes(f.value))) return;
+      if (f.value !== 'all' && !cards.some(c => inF(c, f.value))) return;
       filters.appendChild(li);
     });
     setCount();
@@ -3196,7 +3243,23 @@
         f.style.aspectRatio = span > 1 ? 'auto' : '';                // (the row's height comes from the projects next to it)
       });
     }
-    fillRows();
+    /* six first (All and a link's own tab), the rest comes with "Show all" */
+    const LIMIT = () => 6;
+    const at = (c, value) => {
+      if (!inF(c, value)) return 1e4;
+      if (value === 'view') return +c.dataset.vi;
+      const order = value === 'all' ? D.featured : D.views && D.views[value], k = Array.isArray(order) ? order.indexOf(c.dataset.f) : -1;
+      return k >= 0 ? k : 1e3 + +c.dataset.ni;                       // the view's order first, anything else after it as usual
+    };
+    const showing = value => {
+      const set = cards.filter(c => inF(c, value)).sort((a, b) => at(a, value) - at(b, value));
+      return new Set(expanded || (value !== 'all' && value !== 'view') ? set : set.slice(0, LIMIT()));
+    };
+    const more = document.createElement('button');
+    more.type = 'button'; more.className = 'more';
+    grid.after(more);
+    more.addEventListener('click', () => { expanded = true; switchTo(current, true); });
+    apply(VIEW ? 'view' : 'all');                                    // hides what the open tab leaves out, in its order
 
     /* ── switching category: a sliding puzzle. Tiles only ever move in straight lines —
        what goes is pushed out sideways, what stays slides along its row and then up or down into place,
@@ -3206,11 +3269,20 @@
     const SLIDE = 'cubic-bezier(.7,0,.25,1)';                         // a push: starts firm, lands soft
     let switching = 0;
     function apply(value) {
-      cards.forEach(c => c.classList.toggle('hide', value !== 'all' && !c.dataset.category.split(' ').includes(value)));
+      current = value;
+      const show = showing(value);
+      cards.forEach(c => c.classList.toggle('hide', !show.has(c)));
+      // the tab's own order: the view's for its tab, the usual one for everything else
+      cards.sort((a, b) => at(a, value) - at(b, value));
+      const total = cards.filter(c => inF(c, value)).length;
+      more.hidden = expanded || total <= show.size;
+      more.textContent = `Show all ${total} projects`;
+      cards.forEach(c => grid.insertBefore(c, fillers[0] || null));
       setCount();
       fillRows();
     }
-    async function switchTo(value) {
+    async function switchTo(value, keep) {
+      if (!keep) expanded = false;                                   // a new tab starts with its three rows again
       grid.classList.add('settled');                                 // the intro's CSS entrance must not replay
       const tiles = [...cards, ...fillers];
       tiles.forEach(t => t.getAnimations().forEach(an => an.cancel()));
@@ -3219,7 +3291,7 @@
       if (stillMotion) { apply(value); return; }
       const run = ++switching;
       const before = new Map(tiles.filter(isShown).map(t => [t, t.getBoundingClientRect()]));
-      const stays = c => value === 'all' || c.dataset.category.split(' ').includes(value);
+      const stays = (show => c => show.has(c))(showing(value));
       // more projects than before: no waiting for a push-out — what is there moves to its new slot, the rest drops in
       if (cards.filter(stays).length > cards.filter(isShown).length) return grow(value, run, before);
       const leaving = tiles.filter(t => isShown(t) && (fillers.includes(t) || !stays(t)));
@@ -3301,7 +3373,7 @@
         }
       });
     }
-    let fr; addEventListener('resize', () => { clearTimeout(fr); fr = setTimeout(fillRows, 80); });
+    let fr; addEventListener('resize', () => { clearTimeout(fr); fr = setTimeout(() => (current ? apply(current) : fillRows()), 80); });
     document.querySelectorAll('a[href="#all"]').forEach(a => a.addEventListener('click', e => { e.preventDefault();
       document.getElementById('all').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }));
   })();
@@ -3318,10 +3390,11 @@
       const el = document.createElement('section');
       el.className = 'cdet'; el.id = 'cur-' + x.id;
       el.innerHTML = `
-        <div class="cdet-side"><p class="no">${x.num || ''}</p><p class="sub">${x.subtitle || ''}</p></div>
+        <div class="cdet-side"></div>
         <div class="cdet-main">
           <p class="lead">${clean(x.intro)}</p>
           ${(x.textParagraphs || []).map(p => `<p>${clean(p)}</p>`).join('')}
+          ${x.subtitle ? `<p class="tags">${x.subtitle}</p>` : ''}
           ${x.stats ? `<div class="stats">${x.stats.map(st => `<div><b>${st.num}</b><span>${st.label}</span></div>`).join('')}</div>` : ''}
           ${x.pullQuote && x.pullQuote.text ? `<blockquote>${clean(x.pullQuote.text)}</blockquote>` : ''}
           ${f ? `<div class="feat"><p class="ey">${f.eyebrow || ''}</p><h3>${f.titlePlain || ''} <span>${f.titleItalic || ''}</span></h3><p>${clean(f.desc)}</p></div>` : ''}

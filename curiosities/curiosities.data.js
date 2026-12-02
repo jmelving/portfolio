@@ -67,28 +67,15 @@ I forget to leave the camera at home.`,
       num:      "01",
       titlePlain:  "Music &",
       titleItalic: "Visuals.",
-      subtitle: "Music Videos · Editing · Rhythm · Sound Design & Music Production",
+      subtitle: "Music Videos · Editing · Sound Design",
       ghostChar: "♩",
 
-      intro: `Combining visuals, music, and rhythm is the work I'm most passionate about.
-The edit lives in the beat, the cut lands on the note. Whether it's editing or
-creating music videos, I'm drawn to the craft of building visuals that feel like
-they were made for the sound and vice versa.`,
+      intro: `I like bringing music and visuals together: cutting to the beat, making the
+image work with the sound. That's what I enjoy most.`,
 
       /* spotifyEmbedSrc: "",  ← nothing to show yet */
 
       /* stats: [],  ← nothing to claim yet */
-
-      featureCard: {
-        videoSrc:    "./vid/Music&MusicVideosCuriosity.mp4",
-        reversed:    true,
-        eyebrow:     "Music & Visuals",
-        titlePlain:  "Sound meets",
-        titleItalic: "Image.",
-        desc: `Most of it is still in progress, but the direction is clear. Edits built
-around the music, visuals that earn the sound they're paired with. The kind
-of thing where you notice immediately when it's off.`,
-      },
     },
 
     /* ══ 02 · CRAFTING ════════════════════════ */
@@ -99,29 +86,11 @@ of thing where you notice immediately when it's off.`,
       num:      "02",
       titlePlain:  "Crafting &",
       titleItalic: "Making.",
-      subtitle: "3D Printing · Clay · Wood · Paper · Whatever Works",
+      subtitle: "3D Printing · Clay · Wood",
       ghostChar: "◈",
 
-      intro: `I also love seeing digital ideas become physical objects with a real purpose.
-Unfortunately, that's all I need: to buy more PLA than I'll use in a lifetime.`,
-
-      featureCard: {
-        videoSrc:     "./vid/Crafting_Curiosities.mp4",
-        imgSrc:       "./img/printing/installation_hero.webp",
-        imgAlt:       "3D Printed Object",
-        eyebrow:      "Physical Work",
-        titlePlain:   "Digital to",
-        titleItalic:  "Physical.",
-        desc: `Most prints start as experiments, testing whether an idea that looked good in
-Houdini can survive being held in someone's hands. Some become installation pieces.
-Some end up on a shelf. All of them teach something the viewport can't.`,
-      },
-
-      stats: [
-        { num: "PLA+",   label: "Material of choice" },
-        { num: "Houdini",label: "Print prep pipeline" },
-      ],
-
+      intro: `I love seeing digital ideas turn into real objects. The downside: more PLA
+than I'll use in a lifetime.`,
     },
 
     /* ══ 03 · INTERACTIVE LOGIC SYSTEMS ══════ */
@@ -132,12 +101,11 @@ Some end up on a shelf. All of them teach something the viewport can't.`,
       num:      "03",
       titlePlain:  "Interactive Logic",
       titleItalic: "Systems.",
-      subtitle: "VR · Game Dev · Simulations · Educational Experiences",
+      subtitle: "VR · Game Dev · Simulations",
       ghostChar: "▶",
 
-      intro: `I'm also fascinated by building interactive logic systems that simulate
-real-world and abstract scenarios, whether through VR, games, or playful
-educational experiences.`,
+      intro: `I like building a set of rules and then watching people play with it
+in ways I didn't expect, in VR, in games or in playful ways of learning.`,
 
       /* pullQuote: {
         text: `"Real-time rendering is the one place where the audience gets to decide the camera."`,
@@ -162,16 +130,6 @@ and presence -the feeling that the world pushes back when you touch it.`,
 coexist. An excuse to model Wall-E and make him roll around a wasteland.`,
         },
       ], */
-
-      featureCard: {
-        videoSrc:    "./vid/InteractiveLogicSystems&GamesCuriosity.mp4",
-        eyebrow:     "Interactive Logic Systems & Games",
-        titlePlain:  "Systems that",
-        titleItalic: "Play.",
-        desc: `There's something deeply satisfying about defining a set of rules and then
-watching someone interact with them in ways you didn't predict. That's the
-part that keeps pulling me back.`,
-      },
     },
 
     /* ══ 04 · COMFYUI & AI ════════════════════ */
@@ -182,32 +140,14 @@ part that keeps pulling me back.`,
       num:      "04",
       titlePlain:  "ComfyUI &",
       titleItalic: "AI.",
-      subtitle: "ComfyUI · Stable Diffusion · Node Pipelines · Generative Tooling",
+      subtitle: "ComfyUI · MCP · Node Pipelines · Experimentation",
       ghostChar: "⬡",
 
-      intro: `ComfyUI is interesting to me because it's free, handles a lot of image tasks
-well, and is a good place to experiment, figuring out where AI actually fits
-and where it doesn't.`,
-
-      textParagraphs: [
-        `The part that genuinely excites me isn't AI doing things that were already
-possible. It's when it does something that wasn't possible before, like generating a usable depth map
-from a single image, or offering a suggestion that involves just enough random
-chance to land somewhere you wouldn't have gone yourself. That's where it stops
-feeling like a shortcut and starts feeling like a tool with its own character.`,
-      ],
-
-      featureCard: {
-        videoSrc:    "./vid/ComfyUI_AI_Curiosity.mp4",
-        reversed:    true,
-        eyebrow:     "ComfyUI & AI",
-        titlePlain:  "Where it fits,",
-        titleItalic: "Where it doesn't.",
-        desc: `This workflow from 2024 transfers facial performance from live video onto a
-3D character, generating the animation on top rather than keyframing it. It had
-3D music videos in mind. Nowadays it can be done far more easily, but back then it
-took some figuring out. That's the approach: find out where it fits, and for which purposes.`,
-      },
+      intro: `I’m always looking for ways to work more efficiently without cutting corners.
+ComfyUI is one of many tools I use to explore where AI fits into my workflow and
+where it doesn’t. What interests me most is making things possible that weren’t
+before, like creating a usable depth map from a single image or stumbling across
+something I wouldn’t have thought of myself.`,
     },
 
     /* ══ 05 · PHOTOGRAPHY ═════════════════════ */

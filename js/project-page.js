@@ -17,6 +17,19 @@ window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024p
   const P = window.PROJECT;
   if (!P) { console.error('project-page.js: window.PROJECT is missing — load project.data.js first'); return; }
 
+  /* a visitor who came in through a view link (/?for=editing) stays in it: Next project follows the view's
+     order and Back returns to the same list (the front page leaves the view in sessionStorage) */
+  try {
+    const v = sessionStorage.getItem('jmg-view');
+    const list = JSON.parse(sessionStorage.getItem('jmg-view-list') || 'null');
+    const here = (location.pathname.match(/\/projects\/([^/]+)\//) || [])[1];
+    const i = v && Array.isArray(list) ? list.findIndex(x => x.f === here) : -1;
+    if (i >= 0) {
+      if (list.length > 1) { const n = list[(i + 1) % list.length]; P.next = { href: `../${n.f}/`, title: n.t }; }
+      P.back = `../../?for=${encodeURIComponent(v)}#all`;
+    }
+  } catch (e) {}
+
   /* ── build the page ── */
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const text = h => String(h ?? '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -33,13 +46,24 @@ window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024p
 
   document.title = `${text(P.title)} — Jona Melvin Grobe`;
 
+  // several films behind Watch (hero.choices): they also sit with the facts, so they're found without opening the player
+  const heroChoices = P.hero && Array.isArray(P.hero.choices) ? P.hero.choices.filter(c => c && c.id) : [];
+  const watchRow = heroChoices.length > 1
+    ? `<dt>Watch</dt><dd class="film-links">${heroChoices.map((c, i) => `<button type="button" data-film="${i}">${esc(c.label || i + 1)}</button>`).join('<span aria-hidden="true"> · </span>')}</dd>`
+    : '';
+
   const factValue = f => Array.isArray(f.value)
     ? f.value.map(v => v.href
         ? `<a href="${esc(v.href)}" target="_blank" rel="noopener" data-person data-photo="${esc(v.photo || '')}">${esc(v.label)}</a>`
         : esc(v.label)).join(', ')
     : (f.value || '') + (f.secondary ? `, ${f.secondary}` : '');
 
-  const card = m => `<figure class="media media-card" data-title="${esc(m.title)}" data-sub="${esc(m.sub)}" data-desc="${esc(m.desc)}">${
+  // type "youtube" (or "vimeo"): a still in the gallery that plays the film in the player instead of opening the lightbox
+  const card = m => /^(youtube|vimeo)$/.test(m.type)
+    ? `<figure class="media media-card poster" data-video-id="${esc(m.id)}" data-platform="${esc(m.type)}" role="button" tabindex="0" aria-label="Play ${esc(m.title)}">
+        <img src="${esc(m.src)}" alt="${esc(m.title)}" loading="lazy"><span class="pbtn" aria-hidden="true">${PLAY}</span>
+        <div class="mc-overlay"></div><div class="mc-info"><div class="mc-title">${esc(m.title)}</div><div class="mc-sub">${esc(m.sub)}</div></div></figure>`
+    : `<figure class="media media-card" data-title="${esc(m.title)}" data-sub="${esc(m.sub)}" data-desc="${esc(m.desc)}">${
       m.type === 'video'
         ? `<video src="${esc(m.src)}" muted loop playsinline preload="metadata" data-autoplay></video>`
         : `<img src="${esc(m.src)}" alt="${esc(m.title)}" loading="lazy">`
@@ -145,7 +169,7 @@ window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024p
       <h1>${(P.heading || esc(P.title)).replace(/<br\s*\/?>/gi, ' ')}</h1>
       ${P.sub ? `<p class="sub">${esc(P.sub)}</p>` : ''}
       ${P.tagline ? `<p class="tagline">${esc(P.tagline)}</p>` : ''}
-      <dl class="facts">${(P.facts || []).map(f => `<dt>${esc(f.label)}</dt><dd>${factValue(f)}</dd>`).join('')}</dl>
+      <dl class="facts">${(P.facts || []).map(f => `<dt>${esc(f.label)}</dt><dd>${factValue(f)}</dd>`).join('')}${watchRow}</dl>
     </div>
     <div class="work">${poster ? `<img class="media hero-still" src="${esc(poster)}" alt="${esc(P.title)}">` : ''}</div>
   </header>
@@ -421,6 +445,34 @@ window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024p
       if (!hover) document.body.classList.remove('watch-hover');
     }).observe(modalEl, { attributes: true, attributeFilter: ['class'] });
     document.querySelectorAll('[data-video-id]').forEach(b => b.addEventListener('click', () => play(b.dataset.videoId, b.dataset.platform)));
+    document.querySelectorAll('figure[data-video-id]').forEach(b => b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(b.dataset.videoId, b.dataset.platform); } }));
+    // several films behind one Watch (hero.choices, e.g. three yearly reels): a quiet row in the player picks between them;
+    // Watch always starts with the first, and the row is back on it whenever the player closes
+    const choices = P.hero && Array.isArray(P.hero.choices) ? P.hero.choices.filter(c => c && c.id) : [];
+    if (choices.length > 1 && modalEl) {
+      const pick = document.createElement('nav');
+      pick.className = 'film-pick';
+      pick.setAttribute('aria-label', 'Choose a film');
+      pick.innerHTML = choices.map((c, i) => `<button type="button" data-i="${i}"${i ? '' : ' class="on"'}>${esc(c.label || i + 1)}</button>`).join('');
+      modalEl.appendChild(pick);
+      const mark = i => pick.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
+      pick.addEventListener('click', e => {
+        const b = e.target.closest('button');
+        if (!b || b.classList.contains('on')) return;
+        const c = choices[+b.dataset.i];
+        mark(+b.dataset.i);
+        play(c.id, c.platform || 'youtube');
+      });
+      new MutationObserver(() => { if (!modalEl.classList.contains('open')) mark(0); }).observe(modalEl, { attributes: true, attributeFilter: ['class'] });
+      // the years with the facts (also in the phone's copy of the hero, hence one listener for the page)
+      document.addEventListener('click', e => {
+        const b = e.target.closest('.film-links [data-film]');
+        if (!b) return;
+        const i = +b.dataset.film, c = choices[i];
+        mark(i);
+        play(c.id, c.platform || 'youtube');
+      });
+    }
     document.querySelectorAll('.spotify-load').forEach(b => b.addEventListener('click', () => {
       const f = Object.assign(document.createElement('iframe'), { src: b.dataset.src, allow: 'encrypted-media', title: 'Spotify player' });
       f.style.cssText = 'width:100%;height:352px;border:0;border-radius:12px;display:block';
@@ -650,7 +702,7 @@ window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024p
     syncPane();
 
     /* lightbox over all media cards */
-    const cards = [...document.querySelectorAll('.media-card')];
+    const cards = [...document.querySelectorAll('.media-card:not([data-video-id])')];   // (the film stills play instead)
     const lb = document.getElementById('lightbox'), lbMedia = document.getElementById('lb-media');
     let cur = 0;
     function openLb(i) {

@@ -43,6 +43,11 @@ html { scrollbar-gutter:stable; }   /* the scrollbar's room stays reserved: open
 .facts dt { opacity:.5; }
 .facts a { text-decoration:none; }
 .facts a:hover { text-decoration:underline; text-underline-offset:3px; }
+/* the films behind Watch, by name (e.g. 2025 · 2024 · 2023): underlined like links, they open the player on that one */
+.facts .film-links button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer;
+  text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; text-decoration-color:rgba(127,127,127,.6); transition:text-decoration-color .25s; }
+.facts .film-links button:hover { text-decoration-color:currentColor; }
+.facts .film-links span { opacity:.5; }
 
 /* film button riding the seam */
 #watch {

@@ -66,8 +66,8 @@ window.PROJECT = {
     }
   },
   "next": {
-    "href": "../DontPushMyButtons/",
-    "title": "Don't Push My Buttons"
+    "href": "../StudentReels/",
+    "title": "Student Animation Reels"
   },
   "back": "../../#all"
 };
