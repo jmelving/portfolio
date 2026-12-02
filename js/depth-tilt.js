@@ -14,7 +14,7 @@
   window.DepthTilt = { attach: () => null };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const touch = !matchMedia('(hover:hover) and (pointer:fine)').matches;
-  const STRENGTH = touch ? 0.065 : 0.03;                // phones: more (then evened out per picture, see gain)
+  const STRENGTH = touch ? 0.045 : 0.03;                // phones: a bit more (then evened out per picture, see gain)
   const zoom = 1 + STRENGTH * 1.2;                      // a little crop so shifted edges never show
   const PAN_MS = 5000;                                  // touch: one slow sway, left then right, per this long
 
@@ -175,7 +175,7 @@
     L.upload(0, c); L.upload(1, d);
     L.aspect = c.naturalWidth / c.naturalHeight;
     L.focus = api.pinnedFocus ?? (d._mean ??= meanDepth(d));
-    L.gain = !touch ? 1 : Math.min(1.4, Math.max(0.5, 0.3 / Math.max(0.05, reach(d, L.focus))));
+    L.gain = !touch ? 1 : Math.min(1.1, Math.max(0.5, 0.3 / Math.max(0.05, reach(d, L.focus))));   // (a flat map gets a little more, never a lot)
     L.fit(); L.ready = true;
     if (touch) L.panT0 = performance.now();
     L.frame();                                          // draw once before it shows

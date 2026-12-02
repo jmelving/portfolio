@@ -581,15 +581,13 @@
       }
       .m-swipe.to-paper { color:var(--ink); }
       /* pull hints: one at the foot of the paper, one at the foot of the ink */
-      body.nscroll #field, body.nscroll .reel-layer, body.nscroll #project-bg { position:absolute; }   /* they ride the page like any content */
       .m-pull {
         display:block !important; position:fixed; left:0; right:0; z-index:9;
         text-align:center; font-size:13px; pointer-events:none;
         color:var(--paper); mix-blend-mode:difference; opacity:.55;
         transition:opacity .25s;
       }
-      .m-pull.bottom { top:calc(var(--seam-px, 50vh) + var(--amp, 12px) * 1.3 + 12px); }
-      body.nscroll .m-pull { position:absolute; }   /* just under the seam, mirroring the paper's hint */
+      .m-pull.bottom { top:calc(var(--seam-px, 50vh) + var(--amp, 12px) * 1.3 + 12px); }   /* just under the seam, mirroring the paper's hint */
       .m-pull i { display:inline-block; font-style:normal; margin-right:4px; animation:pull-nudge 2.4s ease-in-out infinite; }
       .m-pull.bottom i { --dir:-1; }
       @keyframes pull-nudge { 0%, 60%, 100% { transform:none; } 30% { transform:translateY(calc(var(--dir) * 4px)); } }
@@ -1170,8 +1168,10 @@
       body.v-d #story { padding:0 var(--pad); }
       /* the way down: a word and a line, no mouse */
       body.v-d #scroll-cue { bottom:calc(var(--pad) * .8 + 30px); gap:6px; }
-      body.v-d #scroll-cue b { display:none; }
-      body.v-d #scroll-cue i { display:block; height:26px; }
+      /* phones: the word, and under it a small arrow pointing down (the mouse's frame, turned into a chevron), standing still */
+      body.v-d #scroll-cue b { display:block; order:2; width:9px; height:9px; margin-top:-2px; border:solid #fff; border-width:0 1.5px 1.5px 0; border-radius:0;
+        transform:rotate(45deg); opacity:.85; }
+      body.v-d #scroll-cue b::after { display:none; }
       /* all projects, as on the projects page on phones */
       body.v-d .allp { padding:14vh 0 6vh; }
       body.v-d .allp-head { flex-direction:column; align-items:flex-start; gap:14px; margin-bottom:22px; }
@@ -1521,7 +1521,7 @@
       const vw = reelBg.videoWidth, vh = reelBg.videoHeight;
       if (!vw || reelBg.readyState < 2) return;
       // phones: the picture's box starts at the ink and scrolls with the page, so the drop never leaves it
-      const bt = vertical ? 0 : inkTopPage - SY(), bh = vertical ? winH : Math.max(1, winH - inkTopPx);
+      const bt = vertical ? 0 : inkTopPage - scrollY, bh = vertical ? winH : Math.max(1, winH - inkTopPx);
       const s = Math.max(winW / vw, bh / vh);                   // object-fit: cover, centred, like the background
       const ox = (winW - vw * s) / 2, oy = bt + (bh - vh * s) / 2;
       const R = r * 1.1;                                        // room for the wobble
@@ -1557,8 +1557,7 @@
        "cross" is the axis across the divide; larger cross = black side. */
 
     let inkTopPx = 0, inkTopPage = 0;                    // mobile: where the ink (and the media living in it) starts
-    let nscroll = false;                                  // phones: the layers scroll with the page (see frame)
-    const SY = () => (nscroll ? 0 : scrollY);
+    let seamLift = 0;                                     // phones: how far above the seam the reel starts (room for the drop)
     let reelLeft = 0;                    // desktop: where the reel's box starts (it's shifted to centre on the black half)
     const measureReel = () => { reelLeft = reelWin.getBoundingClientRect().left; };
     measureReel(); addEventListener('resize', measureReel);
@@ -1575,9 +1574,11 @@
     // mobile: the seam glides when the paper text changes height (e.g. "Get in touch" opening) — baseNow eases to base
     let baseNow = null;
     function setSeamVars(b) {
-      inkTopPx = vertical ? 0 : b - SY() - 30;
-      inkTopPage = vertical ? 0 : b - 30;
-      document.documentElement.style.setProperty('--seam-px', (b - SY()) + 'px');
+      // where the reel starts with the page at its top: coming back to a page that's scrolled down (Back from a project)
+      // used to measure it far above the screen, and the reel grew huge; the scroll itself is followed every frame
+      inkTopPx = vertical ? 0 : b - 30 - seamLift;
+      inkTopPage = vertical ? 0 : b - 30 - seamLift;
+      document.documentElement.style.setProperty('--seam-px', (b - scrollY) + 'px');
       document.documentElement.style.setProperty('--ink-top', inkTopPx + 'px');
     }
     function measure(soft) {
@@ -1585,6 +1586,10 @@
       H = page.scrollHeight;
       vertical = !PHONE_LAYOUT();
       base = vertical ? W * 0.5 : document.querySelector('.tl').offsetTop + document.querySelector('.tl').offsetHeight + 14 + Math.min(W, innerHeight) * 0.028 * 1.3;   // just clear of the wave's swing   // mobile: right under the paper text
+      // phones: the drop sits in the seam, so the seam leaves room above it for the drop's upper half
+      const phoneR = Math.max(42, Math.min(W * 0.3, 160));
+      if (!vertical) base += phoneR * 0.62 * 0.9;
+      seamLift = vertical ? 0 : phoneR * 0.62 * 1.35;            // the reel starts above the drop's top, so the drop never runs out of picture
       if (!soft || baseNow == null || still) baseNow = base;
       setSeamVars(baseNow);
       document.documentElement.style.setProperty('--amp', Math.min(W, innerHeight) * 0.028 + 'px');
@@ -1599,8 +1604,7 @@
         // centred in the black between the "pull up" hint (under the seam) and the footer
         const top = hint && hint.offsetParent ? hint.getBoundingClientRect().bottom + scrollY + 16 + (base - baseNow) : base + amp * 1.3 + 36;   // the hint still sits at the old seam while it glides
         const bottom = document.querySelector('.fl').getBoundingClientRect().top + scrollY - 8;
-        const room = Math.max(90, bottom - top);
-        bub = { x: W * 0.5, y: top + room / 2, r: Math.max(42, Math.min(W * 0.3, room * 0.42, 160)) };   // small phones: it shrinks rather than touching the footer
+        bub = { x: W * 0.5, y: base, r: phoneR };            // in the seam, as on the desktop   // small phones: it shrinks rather than touching the footer
       }
     }
 
@@ -2093,10 +2097,6 @@
       ptr.k += (ptr.kT - ptr.k) * 0.06;
       inkAlpha += ((exiting ? 1 : projectOn ? 0 : reveal ? 0.08 : 0.72) - inkAlpha) * (exiting ? 0.2 : projectOn ? 0.09 : 0.05);
 
-      {   // phones: ride the page, except while the portal needs the whole screen
-        const ns = !vertical && portal.now < 0.001;
-        if (ns !== nscroll) { nscroll = ns; document.body.classList.toggle('nscroll', ns); setSeamVars(baseNow); }
-      }
       if (baseNow !== base) {
         baseNow += (base - baseNow) * 0.12;
         if (Math.abs(base - baseNow) < 0.5) baseNow = base;
@@ -2232,7 +2232,7 @@
       /* showreel bubble: rides the seam, leans toward the cursor */
       {
         let tx = vertical ? edgeAt(bub.y) : bub.x;
-        let ty = bub.y + Math.sin(t * 0.31) * 6;
+        let ty = vertical ? bub.y + Math.sin(t * 0.31) * 6 : edgeAt(tx);   // phones: riding the line
         const dx = ptr.x - tx, dy = ptr.y - ty, dd = Math.hypot(dx, dy);
         const lean = ptr.k * Math.max(0, 1 - dd / (bub.r * 3)) * 0.15;
         tx += dx * lean; ty += dy * lean;
@@ -2257,7 +2257,7 @@
           wob = 1 + sk * 3;
         }
         // the bubble lives in the shader now (see uBub): here only where it is and how far it has melted
-        if (sinkOn) {
+        if (sinkOn || !vertical) {
           // up to here the scroll drives the melt; past it the rest plays out on its own, at its own pace
           if (sk > 0.72) meltNow = Math.max(meltNow, sk) + (1 - Math.max(meltNow, sk)) * (1 - Math.exp(-dt * 3.2));
           else meltNow = sk;
@@ -2280,7 +2280,7 @@
           }
           if (portal.now > 0.001) {
             const pe = portal.now;
-            const vx = px - scrollX, vy = py - SY();
+            const vx = px - scrollX, vy = py - scrollY;
             const far = Math.hypot(Math.max(vx, innerWidth - vx), Math.max(vy, innerHeight - vy)) * 1.2;
             gb.r += (far - gb.r) * Math.min(1, pe * 1.15);
             gb.k *= 1 + pe * 2; gb.th *= 1 - pe;
@@ -2296,7 +2296,7 @@
         } else { gb.on = 0; reelWin.style.opacity = ''; }
         playEl.style.transform = `translate3d(${px}px,${py}px,0)`;
         playEl.style.setProperty('--d', Math.round(pr * 2) + 'px');
-        const wx = px - scrollX - reelLeft, wy = py - SY();   // (the window's box starts at the top now, phones too)   // window's own box starts at the ink (and, on desktop, 1/4 across)
+        const wx = px - scrollX - reelLeft, wy = py - scrollY;   // (the window's box starts at the top now, phones too)   // window's own box starts at the ink (and, on desktop, 1/4 across)
         reelWin.style.clipPath = bubblePath(wx, wy, pr, t, wob);
         drawWin(wx, wy, pr);
       }
@@ -2318,7 +2318,7 @@
 
         gl.uniform2f(U.uView, innerWidth, innerHeight);
         gl.uniform1f(U.uDpr, dpr);
-        gl.uniform2f(U.uScroll, scrollX, SY());
+        gl.uniform2f(U.uScroll, scrollX, scrollY);
         gl.uniform1f(U.uTime, t);
         gl.uniform1f(U.uVertical, vertical ? 1 : 0);
         gl.uniform1f(U.uCenter, center);
@@ -2343,6 +2343,11 @@
           gl.uniform1f(U.uInkAlpha, inkAlpha + (1 - inkAlpha) * solid);
           reelBgEl.style.opacity = on ? (1 - tE).toFixed(3) : phoneK ? (1 - solid).toFixed(3) : '';
           reelMirror.style.opacity = phoneK ? (1 - solid).toFixed(3) : '';
+          {
+            const dy = vertical ? 0 : (inkTopPage - scrollY) - inkTopPx;     // how far the page has moved it since it was placed
+            const tr = Math.abs(dy) > 0.05 ? `0 ${dy.toFixed(1)}px` : '';
+            if (reelBgEl.style.translate !== tr) { reelBgEl.style.translate = tr; reelMirror.style.translate = tr; }
+          }
           gl.uniform2f(U.uPivot, center - scrollX, nameEl.getBoundingClientRect().bottom + 84);
           gl.uniform1f(U.uLen, len + (W - len) * tE);
           gl.uniform1f(U.uPull, pull * (1 - tE));
@@ -2392,10 +2397,12 @@
             gl.activeTexture(gl.TEXTURE0);
           }
           if (gb.on && reelBg.readyState >= 2 && reelBg.videoWidth) {
-            const vw = reelBg.videoWidth, vh = reelBg.videoHeight, sc = Math.max(winW / vw, winH / vh);
+            // phones: the same crop as the reel under the ink (it starts at the ink), so the drop shows exactly what lies behind it
+            const boxH = vertical ? winH : Math.max(1, winH - inkTopPx);
+            const vw = reelBg.videoWidth, vh = reelBg.videoHeight, sc = Math.max(winW / vw, boxH / vh);
             // the reel layer sits from a quarter across; while the portal opens, the picture grows to cover the whole screen
             const pe = portal.now * portal.now * (3 - 2 * portal.now), fs = Math.max(innerWidth / vw, innerHeight / vh);
-            const ax = reelLeft + (winW - vw * sc) / 2, ay = (vertical ? inkTopPx : inkTopPage - SY()) + (winH - vh * sc) / 2;   // phones: the picture travels with the drop as the page scrolls
+            const ax = reelLeft + (winW - vw * sc) / 2, ay = (vertical ? inkTopPx : inkTopPage - scrollY) + (boxH - vh * sc) / 2;   // phones: the picture travels with the drop as the page scrolls
             const bx = (innerWidth - vw * fs) / 2, by = (innerHeight - vh * fs) / 2;
             gl.uniform4f(U.uVidRect, ax + (bx - ax) * pe, ay + (by - ay) * pe, vw * (sc + (fs - sc) * pe), vh * (sc + (fs - sc) * pe));
             gl.bindTexture(gl.TEXTURE_2D, vidTex);
@@ -3131,7 +3138,7 @@
     history.replaceState(null, '', location.pathname + (qs.length ? '?' + qs.join('&') : '') + location.hash);
   })();
   </script>
-<script src="./js/depth-tilt.js"></script>
+<script src="./js/depth-tilt.js?v=20261202"></script>
 <script>
   (() => {
     const D = PROJECTS_DATA, grid = document.getElementById('grid');
