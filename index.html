@@ -1485,7 +1485,23 @@
       const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
       ul.innerHTML = pages.slice(0, 5).map(p => `<li><a data-slides="${esc(p.images.map(im => fix(im.src)).join('|'))}" href="${esc(fix(p.href))}"><span class="kind">${esc(p.desc.split(' · ')[0])}</span>${p.title}</a></li>`).join('');
     }
-    return { name: v.toLowerCase(), list };
+    /* the view's own reel (viewReel): its loop plays behind the page and in the drop, the button names it */
+    const reel = (D.viewReel || {})[v.toLowerCase()] || null;
+    if (reel) {
+      const bg = document.getElementById('reel-bg'), keep = bg.getAttribute('src');
+      if (reel.loop) {
+        bg.addEventListener('error', () => { if (bg.getAttribute('src') !== keep) bg.src = keep; }, { once: true });   // no loop: the showreel stays
+        bg.src = reel.loop;
+      }
+      const btn = document.getElementById('play');
+      if (btn) {
+        const a = btn.querySelector('.sr-a'), d = btn.querySelector('.sr-d');
+        if (a && reel.label) a.textContent = reel.label;
+        if (d && reel.title) d.textContent = 'Play ' + reel.title;
+        btn.setAttribute('aria-label', 'Play ' + (reel.title || reel.label || 'video'));
+      }
+    }
+    return { name: v.toLowerCase(), list, reel };
   })();
   </script>
   <script>
@@ -2765,6 +2781,7 @@
     const frameEl = reel.querySelector('iframe');
     // autoplay only after a click on the site; a direct link (#showreel) waits for play, so it starts with sound
     const reelVid = document.getElementById('reel-vid');
+    const VREEL = (window.JMG_VIEW && window.JMG_VIEW.reel && window.JMG_VIEW.reel.yt) ? window.JMG_VIEW.reel : null;   // a view's own film (YouTube)
     {
       const SCENES = [{"t": 0, "name": "DELTA-T"}, {"t": 0.92, "name": "Storm"}, {"t": 4.6, "name": "Decades Ahead"}, {"t": 9.6, "name": "Don't Push My Buttons"}, {"t": 16.6, "name": "Storyboard to USD"}, {"t": 17.76, "name": "Without You"}, {"t": 18.7, "name": "Deviant"}, {"t": 19.68, "name": "Well That Happened"}, {"t": 20.92, "name": "Showreel Intro 2023"}, {"t": 24.68, "name": "Tinnitus"}, {"t": 26.6, "name": "Showreel Intro 2023"}, {"t": 29.6, "name": "Zoom"}, {"t": 31.24, "name": "Dispersion R&D"}, {"t": 32.44, "name": "Echoes"}, {"t": 33.6, "name": "Storyboard to USD"}, {"t": 36.12, "name": "Painting Greys"}, {"t": 37.72, "name": "No Need To Rush Life"}, {"t": 41.6, "name": "Zoom"}, {"t": 44.44, "name": "Painting Greys"}, {"t": 47.32, "name": "Well That Happened"}];
       const ui = document.getElementById('reel-ui'), strip = document.getElementById('rp-scenes');
@@ -2899,6 +2916,14 @@
     reelVid.addEventListener('error', () => { if (!reelVid.getAttribute('src')) return;   // our file failed: fall back to YouTube
       reel.classList.remove('own'); frameEl.src = `https://www.youtube-nocookie.com/embed/${YT_ID}?autoplay=1&rel=0&playsinline=1`; });
     function openReel(auto = true) {
+      if (VREEL) {                                         // a view's own film plays from YouTube, with its own close button
+        reel.classList.remove('own');
+        reel.appendChild(document.getElementById('reel-close'));
+        frameEl.src = `https://www.youtube-nocookie.com/embed/${VREEL.yt}?autoplay=${auto ? 1 : 0}&rel=0&playsinline=1`;
+        reel.classList.add('open');
+        reelBg.pause();
+        return;
+      }
       {
         reel.classList.add('own', 'open');
         if (reelVid.getAttribute('src') !== REEL_SRC[reelQ()]) setReelQ(reelQ(), false);
@@ -2925,6 +2950,7 @@
       reelBg.play().catch(() => {});
     }
     playEl.addEventListener('click', () => {
+      if (VREEL) return openReel();
       if (still || PHONE_LAYOUT() || !document.body.classList.contains('v-d')) return openReel();
       portal.from = portal.now; portal.t = 1; portal.t0 = performance.now(); document.body.classList.add('portal');
       reveal = false; document.body.classList.remove('reel-hover');   // the page is gone: no hover state to come back to

@@ -62,6 +62,12 @@ const PROJECTS_DATA = {
   /* tabs a view link leaves out (the normal page always shows every tab) */
   viewHideFilters: { editing: ["realtime"] },
 
+  /* a view can swap the showreel: "loop" plays behind the page and in the drop, "label" names the button,
+     "yt" is the YouTube film it plays (its "title" shows on hover) */
+  viewReel: {
+    editing: { loop: "./vid/YT_Preview.mp4", label: "Latest video", title: "Storyboard to USD", yt: "DLdh2kUi4FA" },
+  },
+
   views: {
     vfx: [
       "Storm", "Echoes", "DeltaT", "DontPushMyButtons", "WellThatHappened", "DecadesAhead",
@@ -349,8 +355,8 @@ const PROJECTS_DATA = {
     {
       id:       "OrganDonation",   // no project page: the card opens YouTube
       href: "https://www.youtube.com/shorts/Z4nkIIEqkqg", category: "editing", pill: "Shorts",
-        title: "Organ Donation", desc: "Zack D. Films style test · YouTube Short",
-        images: [{ src: "../img/edit/organ-donation.webp", depth: "../img/edit/organ-donation_depth.webp", alt: "Three stills from Organ Donation, a Zack D. Films style short" }] },
+        title: "Short-form explainers", desc: "3D explainer · YouTube Short",
+        images: [{ src: "../img/edit/organ-donation.webp", depth: "../img/edit/organ-donation_depth.webp", alt: "Two stills from a short-form 3D explainer" }] },
   ],
 
   /* ── Lab divider ── */
