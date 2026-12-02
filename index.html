@@ -118,13 +118,15 @@
     #stamps img {
       position:absolute;
       width:clamp(100px, 8.5vw, 150px); height:auto;
-      animation:stamp 3.2s cubic-bezier(.3,.6,.3,1) forwards;
+      animation:stamp 3.4s linear forwards;
     }
     @keyframes stamp {
-      0%   { opacity:0;   transform:translate(-50%,-50%) rotate(var(--rot)) scale(.96); }
-      22%  { opacity:1; transform:translate(-50%, calc(-50% - 10px)) rotate(var(--rot)) scale(1); }
-      70%  { opacity:1; }
-      100% { opacity:0; transform:translate(-50%, calc(-50% - 90px)) rotate(calc(var(--rot) * -1)) scale(.8); }
+      0%   { opacity:0; transform:translate(-50%, -50%) rotate(calc(var(--rot) - 14deg)) scale(.35); animation-timing-function:cubic-bezier(.2,.8,.3,1.2); }
+      9%   { opacity:1; transform:translate(-50%, calc(-50% - 8px)) rotate(calc(var(--rot) + 5deg)) scale(1.07); animation-timing-function:ease-in-out; }
+      16%  { transform:translate(-50%, calc(-50% - 6px)) rotate(calc(var(--rot) - 2deg)) scale(.97); animation-timing-function:ease-in-out; }
+      23%  { transform:translate(-50%, calc(-50% - 10px)) rotate(var(--rot)) scale(1); animation-timing-function:ease-in-out; }
+      72%  { opacity:1; transform:translate(-50%, calc(-50% - 22px)) rotate(var(--rot)) scale(1); animation-timing-function:ease-in; }
+      100% { opacity:0; transform:translate(-50%, calc(-50% - 80px)) rotate(calc(var(--rot) * -1)) scale(.82); }
     }
 
     #grain {
