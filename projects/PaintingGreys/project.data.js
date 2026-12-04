@@ -304,7 +304,8 @@ window.PROJECT = {
           ],
           "work": [
             {
-              "spotify": "https://open.spotify.com/embed/track/2Eh0J9SM2SzKnw5spcHJ1B?utm_source=generator&theme=0"
+              "spotify": "https://open.spotify.com/embed/track/2Eh0J9SM2SzKnw5spcHJ1B?utm_source=generator&theme=0",
+              "track": { "title": "Painting Greys", "artist": "Emmit Fenn", "cover": "./img/SpotifyCover.webp", "color": "#3a3a3a" }
             }
           ]
         }

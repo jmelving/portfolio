@@ -414,6 +414,22 @@ footer { display:flex; justify-content:space-between; padding:var(--pad); font-s
 .spotify-load:hover b { opacity:1; }
 .spotify-load small { font-size:12px; opacity:.4; }
 
+/* …or, with the track's details: its cover, blurred to fill the tile, behind the note.
+   Clicking is the consent to load Spotify */
+.spotify-load.sp-card {
+  position:relative; overflow:hidden; display:block; isolation:isolate;
+  height:152px; min-height:0; padding:0;
+  background:var(--sp, #282828); color:#fff;
+}
+.spotify-load.sp-card:hover { background:var(--sp, #282828); }
+.sp-bg { position:absolute; left:-15%; top:-150%; width:130%; height:400%; object-fit:cover; z-index:-1;
+  filter:blur(38px) saturate(1.15) brightness(.55); transition:filter .5s; }
+.spotify-load.sp-card:hover .sp-bg { filter:blur(38px) saturate(1.25) brightness(.68); }
+.sp-consent { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; padding:16px; text-align:center; }
+.sp-consent .sp-logo { width:26px; height:26px; fill:#fff; margin-bottom:6px; opacity:.9; }
+.sp-consent b { font-weight:600; font-size:clamp(15px, 1.15vw, 18px); opacity:1; }
+.sp-consent small { font-size:12px; opacity:.7; }
+
 /* a data file shown as it came in (e.g. an API's JSON): read-only, scrolls inside its own box.
    The fields the project reads are brighter; the entries it ends up using get a line on the left. */
 .data-file { display:flex; flex-direction:column; border-radius:12px; background:#121212; color:var(--paper, #eeebe5); overflow:hidden; }

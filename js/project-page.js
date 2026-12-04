@@ -120,6 +120,14 @@ window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024p
         <img src="${esc(w.video.poster || poster)}" alt="" loading="lazy">
         <span class="pbtn" aria-hidden="true">${PLAY}</span></button>`;
     // Spotify loads only on click (privacy: no connection to Spotify before the visitor asks for it)
+    // With "track" ({ title, artist, cover, color }) it looks like Spotify's own player; the cover is a local copy
+    if (w.spotify && w.track) {
+      const t = w.track;
+      return `<div class="media spotify"><button type="button" class="spotify-load sp-card" data-src="${esc(w.spotify)}"${t.color ? ` style="--sp:${esc(t.color)}"` : ''} aria-label="Load the Spotify player for ${esc(t.title)} by ${esc(t.artist)}. Spotify may set cookies.">
+        <img class="sp-bg" src="${esc(t.cover)}" alt="" loading="lazy">
+        <span class="sp-consent"><svg class="sp-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 100 24 12 12 0 000-24zm5.5 17.3a.75.75 0 01-1 .25c-2.85-1.74-6.45-2.14-10.68-1.17a.75.75 0 11-.33-1.46c4.63-1.06 8.6-.6 11.77 1.34.36.22.47.69.25 1.04zm1.47-3.27a.94.94 0 01-1.29.31c-3.26-2-8.24-2.59-12.1-1.42a.94.94 0 01-.55-1.8c4.41-1.33 9.9-.68 13.63 1.62.44.27.58.85.31 1.29zm.13-3.4C15.18 8.3 8.73 8.08 5 9.21a1.13 1.13 0 11-.66-2.16c4.28-1.3 11.4-1.05 15.9 1.62a1.13 1.13 0 01-1.15 1.95z"/></svg><b>Click to load the Spotify player</b>
+          <small>Spotify may then set cookies and receive your IP address.</small></span></button></div>`;
+    }
     if (w.spotify) return `<div class="media spotify"><button type="button" class="spotify-load" data-src="${esc(w.spotify)}">
         <b>Play on Spotify</b><small>Loads the Spotify player. Spotify’s privacy policy applies.</small></button></div>`;
     // code as text instead of a screenshot, coloured like the editor it was written in (theme: "vscode" or "houdini")
@@ -475,7 +483,7 @@ window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024p
     }
     document.querySelectorAll('.spotify-load').forEach(b => b.addEventListener('click', () => {
       const f = Object.assign(document.createElement('iframe'), { src: b.dataset.src, allow: 'encrypted-media', title: 'Spotify player' });
-      f.style.cssText = 'width:100%;height:352px;border:0;border-radius:12px;display:block';
+      f.style.cssText = `width:100%;height:${b.classList.contains('sp-card') ? 152 : 352}px;border:0;border-radius:12px;display:block`;   // the card is the compact player's size
       b.replaceWith(f);
     }));
 

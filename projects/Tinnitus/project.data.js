@@ -218,7 +218,8 @@ window.PROJECT = {
           ],
           "work": [
             {
-              "spotify": "https://open.spotify.com/embed/track/6p6udwm1g7A4yqJTK5ISf5?utm_source=generator&theme=0"
+              "spotify": "https://open.spotify.com/embed/track/6p6udwm1g7A4yqJTK5ISf5?utm_source=generator&theme=0",
+              "track": { "title": "War in My Head", "artist": "messwave", "cover": "./img/SpotifyCover.webp", "color": "#3d382d" }
             }
           ]
         }

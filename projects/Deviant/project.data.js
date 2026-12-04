@@ -193,7 +193,8 @@ window.PROJECT = {
           ],
           "work": [
             {
-              "spotify": "https://open.spotify.com/embed/track/2WdMtesBGsZgmwdSYwbPi4?utm_source=generator&theme=0"
+              "spotify": "https://open.spotify.com/embed/track/2WdMtesBGsZgmwdSYwbPi4?utm_source=generator&theme=0",
+              "track": { "title": "The Lighthouse", "artist": "Out of Flux", "cover": "./img/SpotifyCover.webp", "color": "#1c231e" }
             }
           ]
         }
