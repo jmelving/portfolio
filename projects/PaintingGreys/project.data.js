@@ -74,7 +74,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "In the music video for <em>Painting Greys</em> by Emmit Fenn, the protagonist is a glamorous yet tormented editor-in-chief grappling with her perfectionism. Her vivid dreams reveal a subconscious yearning for joy, gradually overtaking her meticulous habits. Motion capture performances by Christina Ottoson and Danijel Jamal Wolf brought the dream sequences to life — rendered and composited in Houdini and Nuke by our team of four."
+              "p": "In the music video for <em>Painting Greys</em> by Emmit Fenn, the protagonist is a glamorous yet tormented editor-in-chief grappling with her perfectionism. Her vivid dreams reveal a subconscious yearning for joy, gradually overtaking her meticulous habits. Motion capture performances by Christina Ottoson and Danijel Jamal Wolf brought the dream sequences to life, rendered and composited in Houdini and Nuke by our team of four."
             }
           ],
           "work": [
@@ -82,7 +82,7 @@ window.PROJECT = {
               "video": {
                 "id": "zH8ladtiEsE",
                 "platform": "youtube",
-                "label": "Painting Greys — Emmit Fenn (Unofficial Music Video)"
+                "label": "Painting Greys: Emmit Fenn (Unofficial Music Video)"
               }
             },
             {
@@ -143,7 +143,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "The project began with storyboarding and choreography to synchronise the narrative with the song's emotional rhythm. After 9 months of working on the concept and some previs shots, the team decided to scrap a large portion and restart with a cleaner division of labour — each person owning a defined type of shot. My focus was the dance sequences, grey-scale shots, animation layout, rendering and compositing."
+              "p": "The project began with storyboarding and choreography to synchronise the narrative with the song's emotional rhythm. After 9 months of working on the concept and some previs shots, the team decided to scrap a large portion and restart with a cleaner division of labour, each person owning a defined type of shot. My focus was the dance sequences, grey-scale shots, animation layout, rendering and compositing."
             },
             {
               "h3": "Motion Capture",
@@ -190,7 +190,7 @@ window.PROJECT = {
               "small": "Substance Designer Materials · Lena Schibany (Art Director)"
             },
             {
-              "p": "Textures were designed in Substance Designer and Photoshop primarily by art director Lena Schibany. Her work gave the project its distinct visual identity — a selection is shown below."
+              "p": "Textures were designed in Substance Designer and Photoshop primarily by art director Lena Schibany. Her work gave the project its distinct visual identity. A selection is shown below."
             }
           ],
           "work": [
@@ -228,7 +228,7 @@ window.PROJECT = {
               "small": "Stuttgart · Presented at Conference"
             },
             {
-              "p": "FH Salzburg gave us the opportunity to present this project at FMX in Stuttgart in 2025. We are not as calm as we look — 240 bpm heart rate until it was over. Despite that, it turned out pretty well."
+              "p": "FH Salzburg gave us the opportunity to present this project at FMX in Stuttgart in 2025. We are not as calm as we look: 240 bpm heart rate until it was over. Despite that, it turned out pretty well."
             }
           ],
           "work": [
@@ -237,7 +237,7 @@ window.PROJECT = {
                 {
                   "type": "image",
                   "src": "./img/Photo0.webp",
-                  "title": "FMX 2025 — Stuttgart",
+                  "title": "FMX 2025, Stuttgart",
                   "sub": "FMX · Presentation",
                   "desc": "Photo taken from the crowd by Gregor Jakob during our FMX presentation in Stuttgart, 2025."
                 }
@@ -299,7 +299,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "Painting Greys by Emmit Fenn — the track that started it all. Available on all major streaming platforms."
+              "p": "Painting Greys by Emmit Fenn, the track that started it all. Available on all major streaming platforms."
             }
           ],
           "work": [

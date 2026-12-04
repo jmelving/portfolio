@@ -74,7 +74,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "I was approached by Clemens Willberger to assist during the Research &amp; Development phase. My work focused on creating and refining key visual effects — lightning strikes, water droplets, and volumetric lighting — giving the compositing team a versatile toolkit to work with."
+              "p": "I was approached by Clemens Willberger to assist during the Research &amp; Development phase. My work focused on creating and refining key visual effects (lightning strikes, water droplets and volumetric lighting), giving the compositing team a versatile toolkit to work with."
             }
           ],
           "work": [
@@ -136,14 +136,14 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "My role was not to create the final image but to build efficient workflows and reusable assets that could accelerate production — spanning water droplet rendering, lightning generation, volumetric dome lighting, HDRIs and cloud assets."
+              "p": "My role was not to create the final image but to build efficient workflows and reusable assets that could accelerate production, spanning water droplet rendering, lightning generation, volumetric dome lighting, HDRIs and cloud assets."
             },
             {
               "h3": "Waterdroplets",
               "small": "Sliding Water on Surfaces"
             },
             {
-              "p": "Starting with a fully rendered approach in KarmaXPU, I discovered that simulating it in Nuke via displacement offered significantly more control — and near-realtime feedback."
+              "p": "Starting with a fully rendered approach in KarmaXPU, I discovered that simulating it in Nuke via displacement offered significantly more control, and near-realtime feedback."
             }
           ],
           "work": [
@@ -194,7 +194,7 @@ window.PROJECT = {
               "small": "Strikes, Branches & Flicker"
             },
             {
-              "p": "Starting from a point cloud architecture, I progressively added branching, twitching, and multi-path switching — delivering over 40 variations to the team."
+              "p": "Starting from a point cloud architecture, I progressively added branching, twitching, and multi-path switching, delivering over 40 variations to the team."
             }
           ],
           "work": [
@@ -354,7 +354,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "The complete breakdown covers the full scope of production — rendering, compositing, lighting, modeling and the combined effort of the entire team."
+              "p": "The complete breakdown covers the full scope of production: rendering, compositing, lighting, modeling and the combined effort of the entire team."
             }
           ],
           "work": [
@@ -362,7 +362,7 @@ window.PROJECT = {
               "video": {
                 "id": "1075776466",
                 "platform": "vimeo",
-                "label": "The USB Paradox — Complete Breakdown"
+                "label": "The USB Paradox: Complete Breakdown"
               }
             }
           ]

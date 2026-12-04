@@ -43,7 +43,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "My inspiration for this was the song <em>War in My Head</em> by messwave — I immediately fell for how it builds, starting calm and then exploding into an intense, almost techno-like energy. It's perfect for a visual narrative like this one. <br/><br/> The story is simple but heavy: it's about overstimulation. That's where the name <em>Tinnitus</em> came from — a metaphor for the constant mental noise we live with, the feeling of being watched, overwhelmed, and trapped in a system you can't escape. And when you do try to break free, you're met with consequences. The result is grim, dark, and adult in tone. The next project should probably head more into a stylised direction."
+              "p": "My inspiration for this was the song <em>War in My Head</em> by messwave. I immediately fell for how it builds, starting calm and then exploding into an intense, almost techno-like energy. It's perfect for a visual narrative like this one. <br/><br/> The story is simple but heavy: it's about overstimulation. That's where the name <em>Tinnitus</em> came from, a metaphor for the constant mental noise we live with, the feeling of being watched, overwhelmed, and trapped in a system you can't escape. And when you do try to break free, you're met with consequences. The result is grim, dark, and adult in tone. The next project should probably head more into a stylised direction."
             }
           ],
           "work": [
@@ -213,7 +213,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "War in My Head by messwave — the track that started it all. Available on all major streaming platforms."
+              "p": "War in My Head by messwave, the track that started it all. Available on all major streaming platforms."
             }
           ],
           "work": [

@@ -44,7 +44,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "I entered the <em>Alternate Realities</em> competition by Pwnisher, with a deadline of June 1st, 2021 — and 14 days to make something worth submitting. <br/><br/> My goal was to use the provided competition template in an innovative way rather than defaulting to the obvious. Instead of simply placing a giant moon in the background, I transformed it into a continuously turning wheel — a symbol meant to evoke the era of the Black Plague, where suffering was cyclical and inescapable."
+              "p": "I entered the <em>Alternate Realities</em> competition by Pwnisher, with a deadline of June 1st, 2021, and 14 days to make something worth submitting. <br/><br/> My goal was to use the provided competition template in an innovative way rather than defaulting to the obvious. Instead of simply placing a giant moon in the background, I transformed it into a continuously turning wheel, a symbol meant to evoke the era of the Black Plague, where suffering was cyclical and inescapable."
             }
           ],
           "work": [
@@ -85,7 +85,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "For projects like this, I always start by sketching out concept art — it gives me a reference for which assets I need to gather and what the composition might look like. I roughed out about 5 ideas, then pushed some of them further with more detail in Photoshop before committing to a direction."
+              "p": "For projects like this, I always start by sketching out concept art. It gives me a reference for which assets I need to gather and what the composition might look like. I roughed out about 5 ideas, then pushed some of them further with more detail in Photoshop before committing to a direction."
             }
           ],
           "work": [
@@ -130,7 +130,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "This was one of the most fun projects I've done across my entire career. I was at the very start of my learning journey, and having a fixed timeframe to acquire whatever skills the scene demanded made an enormous difference — I learned more in those 14 days than in many longer stretches. <br/><br/> Posting the process on YouTube was a great call. The video got nearly 40k views and a steady stream of comments — both praise and constructive criticism — which was genuinely valuable. For two years straight it generated freelance requests, purely from people discovering my work through the challenge. Definitely worth it."
+              "p": "This was one of the most fun projects I've done across my entire career. I was at the very start of my learning journey, and having a fixed timeframe to acquire whatever skills the scene demanded made an enormous difference. I learned more in those 14 days than in many longer stretches. <br/><br/> Posting the process on YouTube was a great call. The video got nearly 40k views and a steady stream of comments, both praise and constructive criticism, which was genuinely valuable. For two years straight it generated freelance requests, purely from people discovering my work through the challenge. Definitely worth it."
             }
           ],
           "work": []

@@ -34,7 +34,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "This was an assignment for <em>Andreas Cattucci</em>, a lecturer at FH Salzburg working at Panoply in London. The brief was open: find something you are curious about — an art piece, a style, a tool you want to build — and make a project from it. <br/><br/> As I enjoy short animations paired with music, a music video was the obvious answer. But beyond the visuals, I wanted to tackle workflow efficiency: specifically, the tedious loop of importing characters from Mixamo, reassigning textures, and normalising naming conventions every single time. <br/><br/> So alongside the video, I built the <em>Mixamo Importer</em> — a PDG-driven tool that pre-processes a library of Mixamo characters: rebaking textures, standardising bone and mesh names, and making every character instantly swap-compatible with any Mixamo animation. Adding an animated figure to a scene went from a chore to a single click."
+              "p": "This was an assignment for <em>Andreas Cattucci</em>, a lecturer at FH Salzburg working at Panoply in London. The brief was open: find something you are curious about (an art piece, a style, a tool you want to build) and make a project from it. <br/><br/> As I enjoy short animations paired with music, a music video was the obvious answer. But beyond the visuals, I wanted to tackle workflow efficiency: specifically, the tedious loop of importing characters from Mixamo, reassigning textures, and normalising naming conventions every single time. <br/><br/> So alongside the video, I built the <em>Mixamo Importer</em>, a PDG-driven tool that pre-processes a library of Mixamo characters: rebaking textures, standardising bone and mesh names, and making every character instantly swap-compatible with any Mixamo animation. Adding an animated figure to a scene went from a chore to a single click."
             }
           ],
           "work": [
@@ -100,14 +100,14 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "The process followed a pattern familiar from many of my projects: I start intending to build a couple of tools, and it naturally evolves into a full production. Here that meant two Houdini tools — a <em>JMG Placement</em> tool for COPs and a <em>Mixamo Importer</em> — which then fed directly into the final video, making character animation significantly faster."
+              "p": "The process followed a pattern familiar from many of my projects: I start intending to build a couple of tools, and it naturally evolves into a full production. Here that meant two Houdini tools, a <em>JMG Placement</em> tool for COPs and a <em>Mixamo Importer</em>, which then fed directly into the final video, making character animation significantly faster."
             },
             {
               "h3": "JMG Displacement Tool",
               "small": "COPs · Procedural Patterns"
             },
             {
-              "p": "A Houdini Digital Asset for quickly generating abstract displacement patterns — useful for Sci-Fi structures and surface detail. Features integrated displacement and emission controls."
+              "p": "A Houdini Digital Asset for quickly generating abstract displacement patterns, useful for Sci-Fi structures and surface detail. Features integrated displacement and emission controls."
             }
           ],
           "work": [
@@ -131,7 +131,7 @@ window.PROJECT = {
               "small": "PDG · Character Pipeline"
             },
             {
-              "p": "This tool accesses a pre-converted library of Mixamo models. Because Mixamo assets ship with messy material setups, converting them live would be painful — so the library was processed once via PDG: textures rebaked, meshes renamed, skeletons unified. Any Mixamo animation now drops onto any character in the library without extra work."
+              "p": "This tool accesses a pre-converted library of Mixamo models. Because Mixamo assets ship with messy material setups, converting them live would be painful, so the library was processed once via PDG: textures rebaked, meshes renamed, skeletons unified. Any Mixamo animation now drops onto any character in the library without extra work."
             }
           ],
           "work": [
@@ -142,7 +142,7 @@ window.PROJECT = {
                   "src": "./vid/JMG_MixamoImporter.mp4",
                   "title": "Mixamo Importer Tool",
                   "sub": "Houdini · PDG · BTS",
-                  "desc": "Mixamo Import Tool — accesses a library of pre-converted Mixamo models with clean materials and unified skeletons. Any animation, any character."
+                  "desc": "Mixamo Import Tool: accesses a library of pre-converted Mixamo models with clean materials and unified skeletons. Any animation, any character."
                 }
               ]
             }
@@ -188,7 +188,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "I found the track <em>The Lighthouse</em> by Out of Flux on Artlist and instantly had visuals in my head. Full credit to Out of Flux for this one — available on all major streaming platforms."
+              "p": "I found the track <em>The Lighthouse</em> by Out of Flux on Artlist and instantly had visuals in my head. Full credit to Out of Flux for this one. Available on all major streaming platforms."
             }
           ],
           "work": [

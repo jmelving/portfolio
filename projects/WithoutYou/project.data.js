@@ -43,7 +43,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "<em>Without You</em> is an animated short about human greed. Ants peacefully inhabit their world — until humans invade, determined to harvest their powerful mushrooms as an energy source. When humanity's exploitation destroys the earth, the ants discover a way to fight back. <br/><br/> We wanted to create a stylised film that humorously tackles human greed and climate change, told entirely from the perspective of ants. The visual direction was heavily inspired by the game <em>Grounded</em> — lush, oversized, and slightly absurd."
+              "p": "<em>Without You</em> is an animated short about human greed. Ants peacefully inhabit their world, until humans invade, determined to harvest their powerful mushrooms as an energy source. When humanity's exploitation destroys the earth, the ants discover a way to fight back. <br/><br/> We wanted to create a stylised film that humorously tackles human greed and climate change, told entirely from the perspective of ants. The visual direction was heavily inspired by the game <em>Grounded</em>: lush, oversized, and slightly absurd."
             }
           ],
           "work": [
@@ -105,7 +105,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "After a major setback early in production — requiring us to restart almost from scratch — the team pushed hard to deliver a finished product. The restructure was painful, but it ultimately led to a much cleaner story, with Josef Schinwald's guidance helping us shape a more coherent narrative arc for the protagonist."
+              "p": "After a major setback early in production that forced us to restart almost from scratch, the team pushed hard to deliver a finished product. The restructure was painful, but it ultimately led to a much cleaner story, with Josef Schinwald's guidance helping us shape a more coherent narrative arc for the protagonist."
             }
           ],
           "work": []
@@ -120,7 +120,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "For Bachelor Project 2, unlike the first, we worked as a team. Students who had performed particularly well in BP1 were offered a Lead position — I was given that responsibility, which meant guiding teammates, organising workflow, and making sure nobody felt overwhelmed. <br/><br/> Midway through, the project was completely restructured, making the semester challenging for everyone. I focused on keeping momentum going and ensuring the team could finish successfully. In the end, my main responsibilities were:"
+              "p": "For Bachelor Project 2, unlike the first, we worked as a team. Students who had performed particularly well in BP1 were offered a Lead position. I was given that responsibility, which meant guiding teammates, organising workflow, and making sure nobody felt overwhelmed. <br/><br/> Midway through, the project was completely restructured, making the semester challenging for everyone. I focused on keeping momentum going and ensuring the team could finish successfully. In the end, my main responsibilities were:"
             }
           ],
           "work": [

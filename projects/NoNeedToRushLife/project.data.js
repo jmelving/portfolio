@@ -34,10 +34,10 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "The biggest project I'd undertaken at the University of Applied Sciences Salzburg — the first of three projects required during three years of studying MultiMediaArt. Originally planned as a previsualization, I quickly realised that with a bit of extra effort it could become a fully completed animated short."
+              "p": "The biggest project I'd undertaken at the University of Applied Sciences Salzburg, the first of three projects required during three years of studying MultiMediaArt. Originally planned as a previsualization, I quickly realised that with a bit of extra effort it could become a fully completed animated short."
             },
             {
-              "p": "The short film tells the story of a driver navigating Austrian alpine roads who ignores every road sign — ultimately driving off a cliff. A huge thanks to Kilian Konz for composing the music and bringing all my ideas to life, and to Stefan Wolf for helping create the satisfying gear-shift sound using his car."
+              "p": "The short film tells the story of a driver navigating Austrian alpine roads who ignores every road sign, ultimately driving off a cliff. A huge thanks to Kilian Konz for composing the music and bringing all my ideas to life, and to Stefan Wolf for helping create the satisfying gear-shift sound using his car."
             }
           ],
           "work": [
@@ -81,7 +81,7 @@ window.PROJECT = {
                 {
                   "type": "image",
                   "src": "./img/NNTRL_2.webp",
-                  "title": "Top Shot — Sheep",
+                  "title": "Top Shot: Sheep",
                   "sub": "NNTRL · 2022",
                   "desc": "Top shot of the sheep escaping their fence."
                 },
@@ -139,7 +139,7 @@ window.PROJECT = {
                   "src": "./img/NNTRL_10.webp",
                   "title": "Speed Sign",
                   "sub": "NNTRL · 2022",
-                  "desc": "Car driving past an 80 km/h sign — definitely not driving below that speed."
+                  "desc": "Car driving past an 80 km/h sign. Definitely not driving below that speed."
                 },
                 {
                   "type": "image",
@@ -186,7 +186,7 @@ window.PROJECT = {
               "p": "The idea came while driving on the freeway past multiple signs. \"What if you drove so fast the signs would feel like an animated movie?\" A quick sketch became the first previs, which then became this animated short film."
             },
             {
-              "p": "The project began with extensive storyboarding and previsualization to establish the pacing and visual rhythm. 3D environments were built in Blender and Houdini, with particular attention to the Austrian alpine landscape and realistic road infrastructure. Sound design played a crucial role — from engine sounds to atmospheric mountain ambience."
+              "p": "The project began with extensive storyboarding and previsualization to establish the pacing and visual rhythm. 3D environments were built in Blender and Houdini, with particular attention to the Austrian alpine landscape and realistic road infrastructure. Sound design played a crucial role, from engine sounds to atmospheric mountain ambience."
             },
             {
               "h3": "Previsualisation",
@@ -208,7 +208,7 @@ window.PROJECT = {
                   "src": "./vid/Previs No need to rush life_web.mp4",
                   "title": "Final Proxy Version",
                   "sub": "Houdini · 2022",
-                  "desc": "Final proxy version — essentially the final render with everything set to proxy quality for fast iteration."
+                  "desc": "Final proxy version, essentially the final render with everything set to proxy quality for fast iteration."
                 }
               ]
             }
@@ -224,7 +224,7 @@ window.PROJECT = {
         {
           "words": [
             {
-              "p": "This was the first time I used Houdini to do anything with simulations. And after a lot of struggling, I managed to get a smoke sim that looked good enough for the title animation. It was a great learning experience and I got to understand how powerful Houdini's procedural workflow can be — even though I needed a lot of time to get back into it after this project."
+              "p": "This was the first time I used Houdini to do anything with simulations. And after a lot of struggling, I managed to get a smoke sim that looked good enough for the title animation. It was a great learning experience and I got to understand how powerful Houdini's procedural workflow can be, even though I needed a lot of time to get back into it after this project."
             }
           ],
           "work": [

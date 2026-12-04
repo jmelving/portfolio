@@ -61,7 +61,7 @@ window.PROJECT = {
       "title": "Overview",
       "words": [
         {
-          "p": "Echoes explores realistic everyday scenarios gradually disrupted by an effect distorting the surrounding environment — a symbol of the destruction caused by war. Each scenario represents an essential aspect of human life that is lost in conflict: education, community, art, and safety."
+          "p": "Echoes explores realistic everyday scenarios gradually disrupted by an effect distorting the surrounding environment, a symbol of the destruction caused by war. Each scenario represents an essential aspect of human life that is lost in conflict: education, community, art, and safety."
         },
         {
           "p": "In the film's final moments, the distortion is revealed as the foreshadowing of a missile heading for a civilian building, and the last shot captures the full extent of the devastation."
@@ -123,7 +123,7 @@ window.PROJECT = {
           "small": "A shared tool across all shots"
         },
         {
-          "p": "Besides handling three shots, I built a Houdini Digital Asset that gave the whole film one consistent displacement effect, intensifying as the video progresses. It starts from a user-controlled 0–1 gradient along a curve, and lets artists set direction, rotation, speed and falloffs — with live guides, so changes preview without recomputing the full effect."
+          "p": "Besides handling three shots, I built a Houdini Digital Asset that gave the whole film one consistent displacement effect, intensifying as the video progresses. It starts from a user-controlled 0–1 gradient along a curve, and lets artists set direction, rotation, speed and falloffs, with live guides, so changes preview without recomputing the full effect."
         }
       ],
       "work": [
@@ -151,7 +151,7 @@ window.PROJECT = {
       "title": "The whole<br>production",
       "words": [
         {
-          "p": "A full walkthrough — environments, VFX, rendering, compositing, and the combined effort of the entire team."
+          "p": "A full walkthrough: environments, VFX, rendering, compositing, and the combined effort of the entire team."
         }
       ],
       "work": [
