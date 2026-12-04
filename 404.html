@@ -5,6 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Not found — Jona Melvin Grobe</title>
   <meta name="robots" content="noindex">
+
+  <!-- a project's name on its own (jmelving.de/Deviant, /delta-t, /projects/deviant) goes straight to its page -->
+  <script src="/projects/projects.data.js"></script>
+  <script>
+    (() => {
+      try {
+        const key = s => decodeURIComponent(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+        const segs = location.pathname.split('/').filter(Boolean);
+        if (segs.length > 1 && segs[0].toLowerCase() === 'projects') segs.shift();
+        if (segs.length !== 1) return;
+        const pages = PROJECTS_DATA.projects.map(p => (p.href.match(/projects\/([^/]+)\//) || [])[1]).filter(Boolean);
+        const hit = pages.find(f => key(f) === key(segs[0]));
+        if (hit) location.replace('/projects/' + hit + '/' + location.search + location.hash);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="icon" href="/img/logo/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="/img/logo/favicon.svg">
   <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
