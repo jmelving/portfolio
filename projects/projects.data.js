@@ -213,6 +213,35 @@ const PROJECTS_DATA = {
       ],
     },
     {
+      href:     "../projects/StoryboardToUSD/",
+      category: "editing",
+      pill:     "Thesis",
+      title:    "From Storyboard to USD Scene",
+      desc:     "Master Thesis · Houdini Solaris",
+      images: [
+        { src: "../projects/StoryboardToUSD/img/Thumbnail.webp", depth: "../projects/StoryboardToUSD/img/Thumbnail_depth.webp", alt: "From Storyboard to USD Scene" },
+        { src: "../projects/StoryboardToUSD/img/Face_0.webp", alt: "From Storyboard to USD Scene 2" },
+        { src: "../projects/StoryboardToUSD/img/Still_8.webp", alt: "From Storyboard to USD Scene 3" },
+      ],
+    },
+    {
+      id:       "MetaHuman",   // no project page: the card opens YouTube
+      href: "https://www.youtube.com/watch?v=Cg0ggGPU59M", category: "editing", pill: "YouTube",
+        title: "MetaHuman to Houdini APEX", desc: "Tutorial · Own channel",
+        images: [{ src: "../img/edit/metahuman.webp", depth: "../img/edit/metahuman_depth.webp", alt: "Unreal MetaHuman to Houdini APEX rig" }] },
+    {
+      href:     "../projects/WebsiteShowoff/",
+      category: "ad editing",
+      pill:     "Reel",
+      title:    "Website Showoff",
+      desc:     "Instagram Reel · CrossDot Studio",
+      images: [
+        { src: "../projects/WebsiteShowoff/img/Still_0.webp", depth: "../projects/WebsiteShowoff/img/Still_0_depth.webp", alt: "Website Showoff" },
+        { src: "../projects/WebsiteShowoff/img/Cross.webp", alt: "Website Showoff 2" },
+        { src: "../projects/WebsiteShowoff/img/Web_1.webp", alt: "Website Showoff 3" },
+      ],
+    },
+    {
       href:     "../projects/WithoutYou/",
       category: "short",
       pill:     "Short",
@@ -297,18 +326,6 @@ const PROJECTS_DATA = {
       ],
     },
     {
-      href:     "../projects/WebsiteShowoff/",
-      category: "ad editing",
-      pill:     "Reel",
-      title:    "Website Showoff",
-      desc:     "Instagram Reel · CrossDot Studio",
-      images: [
-        { src: "../projects/WebsiteShowoff/img/Still_0.webp", depth: "../projects/WebsiteShowoff/img/Still_0_depth.webp", alt: "Website Showoff" },
-        { src: "../projects/WebsiteShowoff/img/Cross.webp", alt: "Website Showoff 2" },
-        { src: "../projects/WebsiteShowoff/img/Web_1.webp", alt: "Website Showoff 3" },
-      ],
-    },
-    {
       href:     "../projects/ConferenceIntro/",
       category: "editing",
       pill:     "Intro",
@@ -321,18 +338,6 @@ const PROJECTS_DATA = {
       ],
     },
     {
-      href:     "../projects/StoryboardToUSD/",
-      category: "editing",
-      pill:     "Thesis",
-      title:    "From Storyboard to USD Scene",
-      desc:     "Master Thesis · Houdini Solaris",
-      images: [
-        { src: "../projects/StoryboardToUSD/img/Thumbnail.webp", depth: "../projects/StoryboardToUSD/img/Thumbnail_depth.webp", alt: "From Storyboard to USD Scene" },
-        { src: "../projects/StoryboardToUSD/img/Face_0.webp", alt: "From Storyboard to USD Scene 2" },
-        { src: "../projects/StoryboardToUSD/img/Still_8.webp", alt: "From Storyboard to USD Scene 3" },
-      ],
-    },
-    {
       href:     "../projects/StudentReels/",
       category: "editing",
       pill:     "Reel",
@@ -342,11 +347,6 @@ const PROJECTS_DATA = {
         { src: "../projects/StudentReels/img/Card.webp", depth: "../projects/StudentReels/img/Card_depth.webp", alt: "Student Animation Reels 2025, 2024 and 2023" },
       ],
     },
-    {
-      id:       "MetaHuman",   // no project page: the card opens YouTube
-      href: "https://www.youtube.com/watch?v=Cg0ggGPU59M", category: "editing", pill: "YouTube",
-        title: "MetaHuman to Houdini APEX", desc: "Tutorial · Own channel",
-        images: [{ src: "../img/edit/metahuman.webp", depth: "../img/edit/metahuman_depth.webp", alt: "Unreal MetaHuman to Houdini APEX rig" }] },
     {
       id:       "Shorts",   // no project page: the card opens YouTube
       href: "https://www.youtube.com/@jmeIving/shorts", category: "editing", pill: "Shorts",
