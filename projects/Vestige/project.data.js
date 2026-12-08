@@ -59,13 +59,6 @@ window.PROJECT = {
                   "title": "Still 02",
                   "sub": "Unreal Engine 5",
                   "desc": ""
-                },
-                {
-                  "type": "image",
-                  "src": "./img/Vestiege_03.webp",
-                  "title": "Still 03",
-                  "sub": "Unreal Engine 5",
-                  "desc": ""
                 }
               ]
             }
@@ -125,20 +118,12 @@ window.PROJECT = {
           ],
           "work": [
             {
-              "layout": "grid2",
               "ratio": "16/9",
               "media": [
                 {
                   "type": "video",
                   "src": "./vid/Outdoor_1.mp4",
                   "title": "Outdoor 01",
-                  "sub": "Day by day · UE5",
-                  "desc": ""
-                },
-                {
-                  "type": "video",
-                  "src": "./vid/Outdoor_2.mp4",
-                  "title": "Outdoor 02",
                   "sub": "Day by day · UE5",
                   "desc": ""
                 }
@@ -190,7 +175,6 @@ window.PROJECT = {
   "hero": {
     "slides": [
       "./img/Thumbnail.webp",
-      "./img/Vestiege_03.webp",
       "./img/Vestiege_01.webp",
       "./img/Vestiege_02.webp"
     ],

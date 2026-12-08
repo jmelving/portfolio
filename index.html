@@ -245,10 +245,6 @@
       0%   { border-radius:24px 30px 22px 28px / 22px 26px 24px 18px; }
       100% { border-radius:30px 22px 28px 20px / 26px 20px 18px 25px; }
     }
-    #rgb-trail { position:fixed; inset:0; z-index:60; pointer-events:none; overflow:hidden; }
-    #rgb-trail i { position:absolute; left:0; top:0; border-radius:50%; opacity:0; will-change:transform, opacity;
-      -webkit-backdrop-filter:url(#rgbsplit); backdrop-filter:url(#rgbsplit);
-      -webkit-mask-image:radial-gradient(circle, #000 35%, transparent 70%); mask-image:radial-gradient(circle, #000 35%, transparent 70%); }
     @media (prefers-reduced-motion:reduce) { #ouch span { transform:none; transition:opacity .2s; animation:none; } }
     @keyframes blob {
       0%   { border-radius:46% 54% 51% 49% / 55% 45% 55% 45%; }
@@ -1138,6 +1134,14 @@
     #rp-seek .tip { position:absolute; bottom:12px; transform:translateX(-50%); white-space:nowrap; font-size:12px; padding:3px 7px; border-radius:4px;
       background:rgba(12,12,12,.85); opacity:0; pointer-events:none; transition:opacity .15s; }
     #rp-seek:hover .tip { opacity:1; }
+    /* volume: a thin line like the seek line, with a small round handle */
+    #rp-vol { -webkit-appearance:none; appearance:none; width:72px; height:16px; margin:0 0 0 -8px; background:none; cursor:pointer; align-self:center; --v:80%; }
+    #rp-vol::-webkit-slider-runnable-track { height:2px; background:linear-gradient(var(--paper), var(--paper)) 0 0 / var(--v) 100% no-repeat, rgba(238,235,229,.22); }
+    #rp-vol::-moz-range-track { height:2px; background:rgba(238,235,229,.22); }
+    #rp-vol::-moz-range-progress { height:2px; background:var(--paper); }
+    #rp-vol::-webkit-slider-thumb { -webkit-appearance:none; width:10px; height:10px; margin-top:-4px; border-radius:50%; background:var(--paper); border:0; }
+    #rp-vol::-moz-range-thumb { width:10px; height:10px; border-radius:50%; background:var(--paper); border:0; }
+    #rp-vol:focus-visible { outline:1px solid rgba(238,235,229,.5); outline-offset:3px; }
     #rp-cursor { display:none !important; }
     #rp-center { display:none; }
     #reel.own #rp-center { display:grid; place-items:center; position:absolute; left:50%; top:calc(50% + 33px); z-index:2;
@@ -1158,7 +1162,7 @@
       .rp-row { flex-wrap:wrap; gap:10px 14px; align-items:center; }
       .rp-l { gap:12px; font-size:13px; }
       #reel.own #reel-opts { gap:12px; font-size:13px; }
-      #reel-opts .dim, #reel-opts #reel-dl, #reel-opts #rp-snd { display:none; }
+      #reel-opts .dim, #reel-opts #reel-dl, #reel-opts #rp-snd, #reel-opts #rp-vol { display:none; }
       #reel-opts #reel-close { margin-left:6px; }
       #rp-cur { position:static; transform:none; order:3; flex-basis:100%; font-size:15px; }
       #rp-seek { top:calc(104px - 14px - 16px); }
@@ -1397,17 +1401,21 @@
       <video class="pl" src="./curiosities/vid/Music%26MusicVideosCuriosity.mp4" poster="./curiosities/vid/posters/Music%26MusicVideosCuriosity.webp" muted loop playsinline preload="none"></video>
       <p>Music &amp; Visuals.<small>Music video, installation, whatever it is:<br>if music and visuals come together, I’m in.</small></p>
     </div>
-    <div class="bit pbit cbit flip" data-cid="printing">
-      <video class="pl" src="./curiosities/vid/Crafting_Curiosities.mp4" poster="./curiosities/vid/posters/Crafting_Curiosities.webp" muted loop playsinline preload="none"></video>
-      <p>Crafting &amp; Making.<small>Digital ideas that become real objects.</small></p>
+    <div class="bit pbit cbit flip" data-cid="youtube">
+      <video class="pl" src="./vid/YT_Preview.mp4" poster="./curiosities/vid/posters/YouTube_Curiosity.webp" muted loop playsinline preload="none"></video>
+      <p>Explaining &amp; Sharing.<small>When I couldn’t find a solution, I made the tutorial.</small></p>
     </div>
-    <div class="bit pbit cbit" data-cid="games">
+    <div class="bit pbit cbit" data-cid="ai">
+      <video class="pl" src="./curiosities/vid/ComfyUI_AI_Curiosity.mp4#t=0.5" poster="./curiosities/vid/posters/ComfyUI_AI_Curiosity.webp" muted loop playsinline preload="none"></video>
+      <p>ComfyUI &amp; AI.<small>Finding out where AI fits, and where it doesn’t.</small></p>
+    </div>
+    <div class="bit pbit cbit flip" data-cid="games">
       <video class="pl" src="./curiosities/vid/InteractiveLogicSystems%26GamesCuriosity.mp4" poster="./curiosities/vid/posters/InteractiveLogicSystems%26GamesCuriosity.webp" muted loop playsinline preload="none"></video>
       <p>Interactive Logic Systems.<small>VR, games and small simulations.</small></p>
     </div>
-    <div class="bit pbit cbit flip" data-cid="ai">
-      <video class="pl" src="./curiosities/vid/ComfyUI_AI_Curiosity.mp4#t=0.5" poster="./curiosities/vid/posters/ComfyUI_AI_Curiosity.webp" muted loop playsinline preload="none"></video>
-      <p>ComfyUI &amp; AI.<small>Finding out where AI fits, and where it doesn’t.</small></p>
+    <div class="bit pbit cbit" data-cid="printing">
+      <video class="pl" src="./curiosities/vid/Crafting_Curiosities.mp4" poster="./curiosities/vid/posters/Crafting_Curiosities.webp" muted loop playsinline preload="none"></video>
+      <p>Crafting &amp; Making.<small>Digital ideas that become real objects.</small></p>
     </div>
     <section id="lab" class="labx">
       <div class="lab-head"><h2>The Lab.</h2><p id="lab-sub">Experiments, dailies and tests that didn't become a project — yet.</p></div>
@@ -1445,7 +1453,7 @@
         <div id="rp-seek" role="slider" aria-label="Seek" tabindex="0"><i class="buf"></i><i class="fill"></i><span class="tip"></span></div>
         <p id="rp-cur"><span class="dim">Current project:</span> <a id="rp-curname" href="#"></a></p>
         <div class="rp-r" id="reel-opts"><a id="reel-dl" href="./vid/Showreel_2027_1440.mp4" download="Showreel_Jona_Melvin_Grobe_1440p.mp4" title="1440p · 70 MB">Download full quality</a>
-          <button id="rp-snd" type="button">Sound on</button></div>
+          <button id="rp-snd" type="button">Sound on</button><input id="rp-vol" type="range" min="0" max="1" step="0.02" value="0.8" aria-label="Volume"></div>
       </div>
     </div>
   </div>
@@ -2330,7 +2338,7 @@
             gb.zx = vx + (innerWidth / 2 - vx) * pe; gb.zy = vy + (innerHeight / 2 - vy) * pe;
             gb.mix = Math.min(1, Math.max(0, (pe - 0.08) / 0.3));               // the loop gives way to the reel itself
             gb.flash = Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (pe - 0.35) / 0.4)))) * 0.22;
-            if (portal.t) reelVid.volume = Math.min(1, pe * pe);              // the sound swells in with it
+            if (portal.t) reelVid.volume = REEL_VOL * Math.min(1, pe * pe);              // the sound swells in with it
           } else { gb.zoom = 1; gb.mix = 0; gb.flash = 0; }
           reelWin.style.opacity = '0';
         } else { gb.on = 0; reelWin.style.opacity = ''; }
@@ -2781,6 +2789,7 @@
     const frameEl = reel.querySelector('iframe');
     // autoplay only after a click on the site; a direct link (#showreel) waits for play, so it starts with sound
     const reelVid = document.getElementById('reel-vid');
+    let REEL_VOL = 0.8; try { const v = parseFloat(localStorage.getItem('reelVol')); if (v >= 0 && v <= 1) REEL_VOL = v; } catch {}
     const VREEL = (window.JMG_VIEW && window.JMG_VIEW.reel && window.JMG_VIEW.reel.yt) ? window.JMG_VIEW.reel : null;   // a view's own film (YouTube)
     {
       const SCENES = [{"t": 0, "name": "DELTA-T"}, {"t": 0.92, "name": "Storm"}, {"t": 4.6, "name": "Decades Ahead"}, {"t": 9.6, "name": "Don't Push My Buttons"}, {"t": 16.6, "name": "Storyboard to USD"}, {"t": 17.76, "name": "Without You"}, {"t": 18.7, "name": "Deviant"}, {"t": 19.68, "name": "Well That Happened"}, {"t": 20.92, "name": "Showreel Intro 2023"}, {"t": 24.68, "name": "Tinnitus"}, {"t": 26.6, "name": "Showreel Intro 2023"}, {"t": 29.6, "name": "Zoom"}, {"t": 31.24, "name": "Dispersion R&D"}, {"t": 32.44, "name": "Echoes"}, {"t": 33.6, "name": "Storyboard to USD"}, {"t": 36.12, "name": "Painting Greys"}, {"t": 37.72, "name": "No Need To Rush Life"}, {"t": 41.6, "name": "Zoom"}, {"t": 44.44, "name": "Painting Greys"}, {"t": 47.32, "name": "Well That Happened"}];
@@ -2856,6 +2865,17 @@
       reelVid.addEventListener('pointermove', e => { cur.classList.add('on'); cur.style.transform = `translate3d(${e.clientX + 18}px, ${e.clientY + 18}px, 0)`; });
       reelVid.addEventListener('pointerleave', () => cur.classList.remove('on'));
       btnSnd.addEventListener('click', () => { reelVid.muted = !reelVid.muted; });
+      {   // the volume line
+        const vol = document.getElementById('rp-vol');
+        const show = () => { const v = reelVid.muted ? 0 : reelVid.volume; vol.value = v; vol.style.setProperty('--v', (v * 100).toFixed(0) + '%'); };
+        vol.addEventListener('input', () => {
+          REEL_VOL = +vol.value; reelVid.volume = REEL_VOL; reelVid.muted = REEL_VOL === 0;
+          try { localStorage.setItem('reelVol', REEL_VOL); } catch {}
+        });
+        reelVid.addEventListener('volumechange', show);
+        reelVid.addEventListener('play', () => { if (!portal.t) reelVid.volume = REEL_VOL; });
+        reelVid.volume = REEL_VOL; show();
+      }
       const jump = d => { const k = Math.max(0, Math.min(SCENES.length - 1, sceneAt(reelVid.currentTime) + d)); reelVid.currentTime = SCENES[k].t + 0.01; };
       addEventListener('keydown', e => {
         if (!reel.classList.contains('open') || !reel.classList.contains('own')) return;
@@ -3613,58 +3633,6 @@
         masonry.querySelectorAll('.lm-wrap').forEach(c => { const r = c.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) return;
           const d = Math.abs(r.top + r.height / 2 - mid) / (innerHeight * 0.45); c.style.setProperty('--col', Math.max(0, 1 - d * d).toFixed(3)); }); };
       addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(run); } }, { passive: true });
-    }
-  })();
-</script>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="rgbsplit" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-    <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
-    <feOffset in="r" dx="0.8" dy="0.2" result="r2"/>
-    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
-    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
-    <feOffset in="b" dx="-0.8" dy="-0.2" result="b2"/>
-    <feBlend in="r2" in2="g" mode="screen" result="rg"/>
-    <feBlend in="rg" in2="b2" mode="screen"/>
-  </filter>
-</svg>
-<div id="rgb-trail" aria-hidden="true"></div>
-<script>
-  /* a short chain of soft discs follows the cursor; each one shows the page under it split into red, green and blue.
-     Only while the cursor moves, only with a real mouse, and not for people who asked for less motion. */
-  (() => {
-    if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!CSS.supports('backdrop-filter', 'url(#rgbsplit)') && !CSS.supports('-webkit-backdrop-filter', 'url(#rgbsplit)')) return;
-    const box = document.getElementById('rgb-trail');
-    const N = 11, dots = [];
-    for (let i = 0; i < N; i++) {
-      const d = document.createElement('i');
-      const size = Math.round(96 - i * 5);
-      d.style.width = d.style.height = size + 'px';
-      box.appendChild(d);
-      dots.push({ el: d, x: -999, y: -999, size });
-    }
-    let mx = -999, my = -999, px = 0, py = 0, speed = 0, last = performance.now(), on = false, raf = 0;
-    addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      mx = e.clientX; my = e.clientY;
-      if (!on) { dots.forEach(d => { d.x = mx; d.y = my; }); px = mx; py = my; on = true; }
-      if (!raf) raf = requestAnimationFrame(tick);
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => { on = false; });
-    function tick(now) {
-      raf = 0;
-      const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      const v = Math.hypot(mx - px, my - py) / Math.max(dt, 1e-3); px = mx; py = my;
-      speed += (Math.min(v, 2500) - speed) * 0.12;
-      const k = on ? Math.min(1, speed / 600) : 0;                        // strength follows the speed, gone when the mouse rests
-      let ax = mx, ay = my;
-      dots.forEach((d, i) => {
-        const f = i === 0 ? 0.42 : 0.26;                                 // a longer, lazier tail
-        d.x += (ax - d.x) * f; d.y += (ay - d.y) * f; ax = d.x; ay = d.y;
-        d.el.style.transform = `translate3d(${(d.x - d.size / 2).toFixed(1)}px, ${(d.y - d.size / 2).toFixed(1)}px, 0)`;
-        d.el.style.opacity = (k * Math.pow(1 - i / N, 1.3) * 0.6).toFixed(3);
-      });
-      if (speed > 4 || dots.some(d => Math.abs(d.x - mx) > 0.5)) raf = requestAnimationFrame(tick);
     }
   })();
 </script>

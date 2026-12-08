@@ -268,7 +268,7 @@ const PROJECTS_DATA = {
       desc:     "Realtime Environment · UE5",
       images: [
         { src: "../projects/Vestige/img/Thumbnail.webp", depth: "../projects/Vestige/img/Thumbnail_depth.webp",   alt: "Vestige" },
-        { src: "../projects/Vestige/img/Vestiege_03.webp", alt: "Vestige 2" },
+        { src: "../projects/Vestige/img/Vestiege_02.webp", alt: "Vestige 2" },
         { src: "../projects/Vestige/img/Vestiege_01.webp", alt: "Vestige 3" },
       ],
     },

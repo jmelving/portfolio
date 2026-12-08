@@ -78,6 +78,26 @@ image work with the sound. That's what I enjoy most.`,
       /* stats: [],  ← nothing to claim yet */
     },
 
+    /* ══ YOUTUBE · EXPLAINING & SHARING ════════ */
+    {
+      id:       "youtube",
+      enabled:  true,
+      navLabel: "YouTube",
+      num:      "02",
+      titlePlain:  "Explaining &",
+      titleItalic: "Sharing.",
+      subtitle: "Houdini Tutorials · Setup Guides · Shorts",
+      ghostChar: "▷",
+
+      intro: `I really like explaining things. Often when I searched for a solution, I didn’t
+find one, so once I’ve figured something out, I share it on YouTube for the next person
+looking.`,
+
+      textParagraphs: [
+        `<a href="https://www.youtube.com/@jmeIving" target="_blank" rel="noopener">youtube.com/@jmelving</a>`,
+      ],
+    },
+
     /* ══ 02 · CRAFTING ════════════════════════ */
     {
       id:       "printing",
