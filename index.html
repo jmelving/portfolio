@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jona Melvin Grobe — Freelance CG Generalist · 3D &amp; Motion Design</title>
+  <title>Jona Melvin Grobe — Freelance CG Generalist · 3D, Motion &amp; Editing</title>
   <meta name="description" content="Portfolio of Jona Melvin Grobe, freelance CG generalist in 3D &amp; motion design: short films, VFX, 3D, compositing and editing, and the technical side in between.">
   <meta name="keywords" content="Jona Melvin Grobe, 3D generalist portfolio, Houdini artist, procedural art, VFX simulations, realtime FX, technical artist">
   <meta name="author" content="Jona Melvin Grobe">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Jona Melvin Grobe | Freelance CG Generalist · 3D &amp; Motion Design">
+  <meta property="og:title" content="Jona Melvin Grobe | Freelance CG Generalist · 3D, Motion &amp; Editing">
   <meta property="og:description" content="Portfolio of Jona Melvin Grobe, freelance CG generalist in 3D &amp; motion design: short films, VFX, 3D, compositing and editing, and the technical side in between.">
   <meta property="og:image" content="https://mir-s3-cdn-cf.behance.net/projects/404/881ee8164415761.Y3JvcCw5OTksNzgyLDAsOTQ.png">
   <meta property="og:url" content="https://jmelving.de/">
@@ -689,7 +689,7 @@
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "WebSite", "name": "Jona Melvin Grobe", "url": "https://jmelving.de/" },
-      { "@type": "Person", "name": "Jona Melvin Grobe", "jobTitle": "Freelance CG Generalist · 3D & Motion Design",
+      { "@type": "Person", "name": "Jona Melvin Grobe", "jobTitle": "Freelance CG Generalist · 3D, Motion & Editing",
         "url": "https://jmelving.de/", "image": "https://jmelving.de/img/ProfilePic.png",
         "sameAs": ["https://www.youtube.com/@jmeIving", "https://www.instagram.com/j.melvin.g/", "https://github.com/jmelving", "https://linkedin.com/in/jmelving"] }
     ]
@@ -1295,8 +1295,8 @@
 
     <!-- white side: about + curiosities -->
     <section class="cell paper-side tl">
-      <p class="role">Freelance CG Generalist · <span class="nowrap">3D &amp; Motion Design.</span></p>
-      <p class="bio">I like making things work a bit better each time, ideally before it’s due and a bit better than expected. Happy doing the creative part, happy building a tool to do it faster. Trained on a large dataset of my own mistakes. The useful learnings are on YouTube, the others should probably be a podcast. <span class="nowrap">Until then, you can ask me.</span></p>
+      <p class="role">Freelance CG Generalist · <span class="nowrap">3D, Motion &amp; Editing.</span></p>
+      <p class="bio">I like telling stories and explaining things through creative projects, whether in 3D, in 2D or just in the edit. It all started when I was about six and cut together my first DVD for my little sister, baby pictures from right after she was born. My projects haven’t really stopped since. I also have a thing for building presets and small tools and making things a little more efficient each time. What I’ve learned along the way is on <a href="https://www.youtube.com/@jmeIving" target="_blank" rel="noopener">YouTube</a>. Take care!</p>
       <p class="quote" aria-live="polite">“Done is better than perfect.”</p>
       <button class="mail" type="button" aria-expanded="false" aria-controls="reach"><span>Get in touch</span></button>
       <a class="cv-link" href="./documents/CV_Jona_Melvin_Grobe.pdf">View CV</a>
@@ -3228,7 +3228,8 @@
     const VITEMS = VIEW ? VIEW.map(n => typeof n === 'object' ? n : D.projects.find(p => folderOf(p) === n)).filter(Boolean) : [];
     const LIST = [...VITEMS, ...NORMAL.filter(p => !VITEMS.includes(p))];
     const inF = (c, v) => v === 'view' ? c.dataset.vi != null
-      : c.dataset.ni != null && (v === 'all' || c.dataset.category.split(' ').includes(v));
+      : c.dataset.ni != null && (v === 'all' ? !(D.onlyFilter || []).includes(c.dataset.f)      // (some only show in their own tab)
+                                             : c.dataset.category.split(' ').includes(v));
     LIST.forEach(p => {
       const a = document.createElement('a');
       a.className = 'gallery-item';
@@ -3467,11 +3468,14 @@
       document.getElementById('all').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }));
   })();
 </script>
-<script src="./curiosities/curiosities.data.js"></script>
+<script src="./curiosities/curiosities.data.js?v=20261217"></script>
 <script>
   (() => {
     const C = CURIOSITIES_DATA, clean = t => (t || '').replace(/\s+/g, ' ').trim();
     document.querySelector('#story .cur-desc').textContent = clean(C.hero.desc);
+    // a section switched off in the data also leaves the page; the rest keep alternating sides
+    C.sections.filter(x => !x.enabled).forEach(x => { const h = document.querySelector(`#story [data-cid="${x.id}"]`); if (h) h.remove(); });
+    document.querySelectorAll('#story .cbit').forEach((el, i) => el.classList.toggle('flip', i % 2 === 1));
     C.sections.filter(x => x.enabled).forEach(x => {
       const host = document.querySelector(`#story [data-cid="${x.id}"]`);
       if (!host) return;

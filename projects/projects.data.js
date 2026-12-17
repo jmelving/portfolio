@@ -56,6 +56,10 @@ const PROJECTS_DATA = {
      shown only where a view lists them, e.g. Neglect only on ?for=dataviz ── */
   hidden: ["Neglect"],
 
+  /* ── Only in their own filter tab: these show under their category (e.g. Editing) and in views that list them,
+     but not under All ── */
+  onlyFilter: ["PuchBeiHallein"],
+
   /* the name a view's tab gets (otherwise its name with a capital letter) */
   viewLabels: { vfx: "VFX", dataviz: "Data Viz" },             // (a view named like a filter takes that filter's name and place)
 
@@ -87,6 +91,7 @@ const PROJECTS_DATA = {
     ],
     editing: [
       "StoryboardToUSD",
+      "PuchBeiHallein",
       "Shorts",
       "WebsiteShowoff",
       "MetaHuman",
@@ -335,6 +340,18 @@ const PROJECTS_DATA = {
         { src: "../projects/ConferenceIntro/img/Still_0.webp", depth: "../projects/ConferenceIntro/img/Still_0_depth.webp", alt: "Conference Lecture Intro" },
         { src: "../projects/ConferenceIntro/img/Still_1.webp", alt: "Conference Lecture Intro 2" },
         { src: "../projects/ConferenceIntro/img/Still_2.webp", alt: "Conference Lecture Intro 3" },
+      ],
+    },
+    {
+      href:     "../projects/PuchBeiHallein/",
+      category: "editing",
+      pill:     "Motion",
+      title:    "Puch bei Hallein",
+      desc:     "2.5D Motion Graphics · After Effects",
+      images: [
+        { src: "../projects/PuchBeiHallein/img/Thumbnail.webp", depth: "../projects/PuchBeiHallein/img/Thumbnail_depth.webp", alt: "Puch bei Hallein" },
+        { src: "../projects/PuchBeiHallein/img/Still_1.webp", alt: "Puch bei Hallein 2" },
+        { src: "../projects/PuchBeiHallein/img/Still_3.webp", alt: "Puch bei Hallein 3" },
       ],
     },
     {

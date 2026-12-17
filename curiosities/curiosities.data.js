@@ -34,7 +34,7 @@ const CURIOSITIES_DATA = {
     titleLine2: "sities.",
     desc: `The work that doesn't fit a showreel. Music I make alone at night,
 objects I pull out of a printer at 2am, games I build for the joy of
-building, AI experiments I run at midnight, and frames I collect when
+building, and frames I collect when
 I forget to leave the camera at home.`,
     tags: ["Music", "3D Printing", "Game Development", "ComfyUI & AI", "Photography"],
     ghostChar: "∞",
@@ -155,7 +155,7 @@ coexist. An excuse to model Wall-E and make him roll around a wasteland.`,
     /* ══ 04 · COMFYUI & AI ════════════════════ */
     {
       id:       "ai",
-      enabled:  true,
+      enabled:  false,   // hidden for now (2026-12), to be reworked
       navLabel: "AI",
       num:      "04",
       titlePlain:  "ComfyUI &",

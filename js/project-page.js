@@ -36,6 +36,7 @@ window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024p
   const PLAY = '<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1.5 L18.5 11 L2 20.5 Z"/></svg>';
   // a section is a list of rows (words + the work they talk about); old data with words/work counts as one row
   const rowsOf = s => s.rows || [{ words: s.words || [], work: s.work || [] }];
+  const allWork = (P.sections || []).flatMap(s => rowsOf(s).flatMap((r, k) => r.work.map(w => { if (w.process) w.process.sec = k ? `${s.id}-${k + 1}` : s.id; return w; })));
   const allMedia = (P.sections || []).flatMap(s => rowsOf(s).flatMap(r => r.work.flatMap(w => w.media || [])));
   // a slide is a path, or { src, focus: [x, y] } (0…1) — the point the narrow hero frame centres on
   const slideList = (P.hero && P.hero.slides && P.hero.slides.length ? P.hero.slides : allMedia.filter(m => m.type !== 'video').map(m => m.src)).slice(0, 8);
@@ -141,6 +142,8 @@ window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024p
         <pre class="df-body" tabindex="0" aria-label="Contents of ${esc(w.data.src.split('/').pop())}"></pre>
         ${w.data.legend ? `<div class="df-legend">${w.data.legend.map((l, i) => `<span class="${i ? 'lg-rec' : 'lg-key'}">${esc(l)}</span>`).join('')}</div>` : ''}
       </div>`;
+    // the steps of a picture, scrolled through one by one (js/process-stack.js fills it)
+    if (w.process) return `<div class="pstack" role="img" aria-label="${esc(w.process.label || text(sec.title))}"></div>`;
     if (w.learn) return `<div class="learn">${w.learn.map(b => `<div><h4><b>${esc(b.label)}</b>${esc(b.tag)}</h4><ul>${b.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>`;
     return '';
   };
@@ -151,15 +154,17 @@ window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024p
       ? `<h3>${w.h3}${w.small ? `<small>${w.small}</small>` : ''}</h3>`
       : `<p>${w.p}</p>`).join('\n      ');
     const work = r.work.map(w => workBlock(w, s)).join('');
+    const proc = (r.work.find(w => w.process) || {}).process;
+    const steps = proc ? `<ol class="psteps">${proc.steps.map((p, i) => `<li><button type="button"><span>${i + 1}</span>${esc(p.name)}</button><div class="why"><p>${esc(p.why)}</p></div></li>`).join('')}</ol>` : '';
     const textOnly = r.work.length > 0 && r.work.every(w => w.learn || w.spotify);
     const head = k === 0
       ? `${s.eyebrow ? `<p class="eyebrow">${esc(s.eyebrow)}</p>` : ''}<h2>${s.title || ''}</h2>`
       : `<h2 hidden>${s.title || ''}</h2>`;                    // continuation rows: title kept for the phone labels
     return `
-  <section class="split${k ? ' cont' : ''}${work ? '' : ' no-work'}${textOnly ? ' quiet' : ''}" id="${esc(k ? `${s.id}-${k + 1}` : s.id)}" data-group="${esc(s.id)}">
+  <section class="split${k ? ' cont' : ''}${work ? '' : ' no-work'}${textOnly ? ' quiet' : ''}${proc ? ' process' : ''}" id="${esc(k ? `${s.id}-${k + 1}` : s.id)}" data-group="${esc(s.id)}">
     <div class="words ink-text"><div class="sticky">
       ${head}
-      ${words}
+      ${words}${steps}
     </div></div>
     <div class="work${textOnly ? ' ink-text' : ''}">${work}</div>
   </section>`;
@@ -212,7 +217,7 @@ window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024p
     h.style.fontSize = '';
     if (PHONE_LAYOUT()) return;
     const col = h.parentElement.clientWidth - parseFloat(getComputedStyle(h.parentElement).paddingRight) - parseFloat(getComputedStyle(h.parentElement).paddingLeft);
-    const words = h.textContent.trim().split(/\s+/);
+    const words = h.textContent.trim().split(/[ \n]+/);          // (a &nbsp; keeps two words together)
     const probe = document.createElement('span');
     probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit';
     h.appendChild(probe);
@@ -582,6 +587,15 @@ window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024p
     document.querySelectorAll('section.split').forEach(sec => {
       const kids = [...sec.querySelector(':scope > .words .sticky').children];
       const head = kids.filter(k => k.matches('.eyebrow, h2'));
+      // a process section: its heading as it comes in, then one chunk per step
+      const proc = sec.matches('.process') && (allWork.find(w => w.process && (w.process.sec === sec.id)) || {}).process;
+      if (proc) {
+        const name = sec.querySelector('h2').textContent.trim();
+        triggers.push({ el: sec.querySelector(':scope > .work'), pane: makePane(kids.filter(k => !k.matches('.psteps')).map(n => n.outerHTML).join('')) });
+        window.ProcessStack.init(sec, proc.steps).forEach((mark, i) => triggers.push({ el: mark,
+          pane: makePane(`<p class="eyebrow">${esc(name)} · ${i + 1} / ${proc.steps.length}</p><h3>${esc(proc.steps[i].name)}</h3><p>${esc(proc.steps[i].why)}</p>`, 'cont') }));
+        return;
+      }
       // long paragraphs are cut at sentence ends so every chunk fits the top (~5 lines)
       const MAX = 210;
       const rest = kids.filter(k => !k.matches('.eyebrow, h2')).flatMap(k => {

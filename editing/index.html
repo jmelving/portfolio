@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editing &amp; Motion — Jona Melvin Grobe</title>
+  <!-- reached by direct link (applications), not listed anywhere on the site -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Editing and motion design for documentary and explainer videos, 2D and 3D.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Editing &amp; Motion — Jona Melvin Grobe">
+  <meta property="og:description" content="Editing and motion design for documentary and explainer videos, 2D and 3D.">
+  <meta property="og:url" content="https://jmelving.de/editing/">
+  <meta property="og:image" content="https://jmelving.de/projects/StoryboardToUSD/img/Thumbnail.webp">
+  <link rel="icon" href="../img/logo/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="../img/logo/favicon.svg">
+  <link rel="apple-touch-icon" href="../img/logo/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/split.css?v=20261202">
+
+  <!--
+    /editing: a page for editing / motion design applications (documentary and explainer channels).
+    Split style like the Impressum: the paper (left) holds who and how to reach me, the ink (right) the work.
+    The films are set in FILMS below. Vimeo and YouTube only load after a click (no cookies before that).
+  -->
+
+  <style>
+    #page { display:grid; grid-template-columns:var(--seam) 1fr; min-height:100svh; }
+
+    /* ── paper: who ── */
+    .side { position:sticky; top:0; height:100svh; display:flex; flex-direction:column; padding:var(--pad); }
+    .side h1 { margin-top:auto; font-weight:700; font-size:clamp(48px, calc(var(--seam) * .15), 150px); line-height:.86; letter-spacing:-0.055em; }
+    .side .intro { margin-top:clamp(18px, 3vh, 30px); max-width:34ch; font-size:clamp(16px, 1.2vw, 20px); line-height:1.45; }
+    .intro p + p, .m-intro p + p { margin-top:.8em; }
+    @media (min-width:1025px) and (max-height:700px) { .side .intro { font-size:15px; line-height:1.4; } }
+    .side .reach { margin-top:clamp(18px, 3vh, 28px); display:flex; flex-wrap:wrap; gap:6px 18px; font-size:15px; }
+    .reach a { text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:1px; }
+
+    /* ── ink: the work. The films lie under the paper (it flows over them), the words above it, inverting against it ── */
+    main { color:var(--paper); padding:var(--pad) var(--pad) var(--pad) clamp(28px, 4vw, 72px); }
+    main a { color:inherit; }
+    .label { font-size:13px; opacity:.5; margin-bottom:12px; }
+
+    .film { position:relative; z-index:3; width:100%; aspect-ratio:16/9; background:#151515; overflow:hidden; }
+    .film > img, .film > iframe { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:0; }
+    .film button { position:absolute; inset:0; width:100%; height:100%; border:0; padding:0; background:none; cursor:pointer; color:var(--paper); font:inherit; }
+    .film button img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.82; transition:opacity .3s; }
+    .film button:hover img { opacity:1; }
+    .film .play { position:absolute; left:50%; top:50%; width:76px; height:76px; margin:-38px 0 0 -38px; border-radius:50%;
+      display:grid; place-items:center; background:rgba(12,12,12,.6); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); transition:background .2s; }
+    .film button:hover .play { background:rgba(12,12,12,.8); }
+    .film .play svg { width:28px; height:28px; fill:currentColor; margin-left:3px; }
+    .film .note { position:absolute; left:14px; bottom:12px; font-size:12px; opacity:.7; }
+    .film.small .play { width:56px; height:56px; margin:-28px 0 0 -28px; }
+    .film.small .play svg { width:20px; height:20px; }
+    .film .empty { position:absolute; inset:0; display:grid; place-items:center; font-size:14px; opacity:.5; }
+
+    .main-cap { margin-top:14px; max-width:68ch; font-size:clamp(15px, 1.05vw, 17px); line-height:1.55; opacity:.82; }
+
+    .main-src { margin-top:6px; font-size:13px; line-height:1.6; }
+    .main-src summary { cursor:pointer; width:max-content; opacity:.6; list-style:none; }
+    .main-src summary::-webkit-details-marker { display:none; }
+    .main-src summary::after { content:' +'; }
+    .main-src[open] summary::after { content:' –'; }
+    .main-src summary:hover { opacity:1; }
+    .main-src ol { margin-top:6px; padding-left:1.6em; opacity:.6; }
+    .main-src a { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; text-decoration-color:rgba(238,235,229,.4); }
+    .grid p.sources { margin-top:6px; font-size:13px; opacity:.55; }
+    .sources a { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; text-decoration-color:rgba(238,235,229,.4); }
+    .sources a:hover { text-decoration-color:currentColor; }
+    .more { margin-top:clamp(56px, 9vh, 96px); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:clamp(28px, 3vw, 44px) clamp(18px, 2vw, 28px); }
+    .grid h3 { margin-top:12px; font-size:17px; font-weight:600; letter-spacing:-0.01em; }
+    .grid p { margin-top:4px; font-size:14px; line-height:1.5; opacity:.7; }
+
+    .grid .to { display:inline-block; margin-top:8px; font-size:14px; text-decoration:none; border-bottom:1px solid rgba(238,235,229,.4); padding-bottom:1px; }
+    .grid .to:hover { border-bottom-color:currentColor; }
+
+    .rows { margin-top:clamp(56px, 9vh, 96px); }
+    .rows section { display:grid; grid-template-columns:minmax(90px, 12ch) 1fr; gap:24px; padding-block:18px; border-top:1px solid rgba(238,235,229,.14); font-size:clamp(15px, 1.05vw, 17px); }
+    .rows .label { margin:0; padding-top:2px; }
+    .rows a { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; text-decoration-color:rgba(238,235,229,.4); }
+    .rows a:hover { text-decoration-color:currentColor; }
+
+    footer { display:flex; justify-content:space-between; gap:20px; padding-top:clamp(60px, 10vh, 120px); font-size:12px; opacity:.45; }
+    footer nav { display:flex; gap:16px; }
+
+    /* ── phones: paper strip on top, the work scrolls underneath ── */
+    @media (max-width:1024px), (hover:none) and (pointer:coarse) {
+      html { background:var(--ink); }
+      html, body { overflow-x:clip; max-width:100%; }
+      #page { display:block; }
+      .side { position:fixed; top:0; left:0; right:0; z-index:5; height:calc(var(--seam-y) - 26px); padding:calc(var(--pad) * 1.1) var(--pad) 10px; }
+      .side h1 { font-size:clamp(34px, min(calc(var(--seam-y) * .28), 14vw), 88px); }
+      .side .intro, .side .reach { display:none; }
+      /* here everything runs under the paper strip, which covers it like a header */
+      main .ink-text { z-index:auto; mix-blend-mode:normal; }
+      main { position:relative; z-index:3; padding:calc(32vh + 40px) var(--pad) var(--pad); }
+      .m-intro { display:block !important; margin-bottom:22px; font-size:16px; line-height:1.5; }
+      .rows section { grid-template-columns:1fr; gap:6px; }
+      footer { flex-direction:column; gap:6px; padding-top:48px; }
+    }
+    .m-intro { display:none; }
+  </style>
+  <script defer src="../js/mail-copy.js"></script>
+  <!-- page views, no cookies (GoatCounter); the full address counts -->
+  <script>window.goatcounter = { path: () => location.pathname + location.search };</script>
+  <script data-goatcounter="https://jmelving.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+  <div class="grain"></div>
+
+  <div id="page">
+    <aside class="side ink-text fade-in">
+      <a class="back" href="../">← jmelving.de</a>
+      <h1>Editing &amp;<br>Motion.</h1>
+      <div class="intro"><p>Delivering a story or an explanation through a creative medium, whether it’s a documentary, an explainer or a music video, is just the best.</p><p>My first edit was a little video for my sister when she was born: photos cut together by little me, burned onto a DVD with a custom movie menu. Some time later I got into doing hand-drawn explainers for a friend’s YouTube channel, and that kickstarted both Blender and motion design for me. Now I edit and animate in 2D and 3D for clients. When there’s time, I work on a project of my own to try something new or pick up a different style.</p></div>
+      <p class="reach"><a href="mailto:jonamelvingrobe@gmail.com">jonamelvingrobe@gmail.com</a><a href="tel:+4915207729385">+49 152 07729385</a></p>
+    </aside>
+
+    <main class="fade-in">
+      <div class="m-intro ink-text"><p>Delivering a story or an explanation through a creative medium, whether it’s a documentary, an explainer or a music video, is just the best.</p><p>My first edit was a little video for my sister when she was born: photos cut together by little me, burned onto a DVD with a custom movie menu. Some time later I got into doing hand-drawn explainers for a friend’s YouTube channel, and that kickstarted both Blender and motion design for me. Now I edit and animate in 2D and 3D for clients. When there’s time, I work on a project of my own to try something new or pick up a different style.</p></div>
+
+      <div class="film" id="main-film"></div>
+      <p class="main-cap ink-text" id="main-cap"></p>
+
+      <section class="more">
+        <p class="label ink-text">More work</p>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <div class="rows ink-text">
+        <section><p class="label">Tools</p><p>Premiere Pro, After Effects, DaVinci Resolve, Blender, Houdini · German &amp; English</p></section>
+        <section><p class="label">3D &amp; CG</p><p>For 3D and CG work, see my <a href="../showreel/">showreel</a>.</p></section>
+        <section><p class="label">Contact</p><p><a href="mailto:jonamelvingrobe@gmail.com">jonamelvingrobe@gmail.com</a><br><a href="tel:+4915207729385">+49 152 07729385</a><br><a href="https://linkedin.com/in/jmelving" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.youtube.com/@jmeIving" target="_blank" rel="noopener">YouTube</a></p></section>
+      </div>
+
+      <footer class="ink-text">
+        <span>© 2026 Jona Melvin Grobe</span>
+        <nav><a href="../impressum/">Impressum</a><a href="../privacy/">Privacy</a></nav>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../js/split-field.js?v=20261130"></script>
+  <script>
+  (() => {
+    /* ── the films ──
+       vimeo: the number from the Vimeo link (for an unlisted video also its hash: "123456789/abcdef1234")
+       yt:    a YouTube id     file: a video on this site     poster: the still shown before it plays     page: its project page
+       A film without a link is left out (the main one shows an empty frame until it has one). */
+    const MAIN = {
+      file: './vid/EditingReel_2026.mp4?v=2', poster: './img/Redacted.webp',
+      cap: 'Editing documentary reel 2026',
+      sources: [{ name: 'Massei report, p. 357 f. (Corte d’Assise di Perugia, 2010)' }, { name: '© OpenStreetMap contributors (ODbL)', url: 'https://www.openstreetmap.org/copyright' }, { name: 'Mueller report, vol. I, p. 49 (U.S. DOJ, 2019)', url: 'https://www.justice.gov/archives/sco/file/1373816/dl#page=57' }, { name: 'WHO, Global Health Observatory: road traffic deaths due to alcohol (%)', url: 'https://www.who.int/data/gho/data/indicators/indicator-details/GHO/attribution-of-road-traffic-deaths-to-alcohol-(-)' }, { name: 'Chhabra et al. (2024): The Penicillin Pioneer, Cureus 16(7)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11339718/' }, { name: 'The Independent (15.10.2019): Woman dies after swing chair falls off funfair ride in France', url: 'https://www.independent.co.uk/news/world/europe/fun-fair-ride-accident-france-latest-woman-dead-injuries-firminy-a9156826.html' }],
+    };
+    const MORE = [
+      { title: 'Redacted', file: './vid/Redacted.mp4', poster: './img/Redacted.webp',
+        line: 'Document shot from the Mueller report: passages get blacked out, then one line is highlighted and translated into German. After Effects, Blender and Premiere Pro.',
+        sources: [{ name: 'Mueller report, vol. I, p. 49 (U.S. DOJ, 2019)', url: 'https://www.justice.gov/archives/sco/file/1373816/dl#page=57' }] },
+      { title: 'Footprints', file: './vid/Footprints.mp4', poster: './img/Footprints.webp?v=2',
+        line: 'The shoe prints from the Meredith Kercher case, built in 3D, then the court text on them with the key words highlighted and translated into German.',
+        sources: [{ name: 'Massei report, p. 357 f. (Corte d’Assise di Perugia, 2010)' }] },
+      { title: 'Firminy', file: './vid/FunFare.mp4?v=2', poster: './img/FunFare.webp?v=4',
+        line: 'Opening shot for a story about the funfair accident in Firminy, France, on 14 October 2019, when a seat broke off a swing ride and a young woman died.',
+        sources: [{ name: 'The Independent (15.10.2019): Woman dies after swing chair falls off funfair ride in France', url: 'https://www.independent.co.uk/news/world/europe/fun-fair-ride-accident-france-latest-woman-dead-injuries-firminy-a9156826.html' }] },
+      { title: 'From Storyboard to USD Scene', yt: 'DLdh2kUi4FA', poster: '../projects/StoryboardToUSD/img/Thumbnail.webp',
+        line: 'Documentation video for my master thesis: voice-over, edit and motion graphics.', page: '../projects/StoryboardToUSD/' },
+      { title: 'Puch bei Hallein', file: '../projects/PuchBeiHallein/vid/PuchBeiHallein_Film.mp4', poster: '../projects/PuchBeiHallein/img/Still_0.webp',
+        line: 'An overview of the small town where I studied, bright and stylized for a change from my usually grungy work, but built on real OpenStreetMap data.', page: '../projects/PuchBeiHallein/',
+        sources: [{ name: '© OpenStreetMap contributors (ODbL)', url: 'https://www.openstreetmap.org/copyright' }] },
+      { title: 'Neglect', file: '../projects/Neglect/vid/Neglect_Film.mp4', poster: '../projects/Neglect/img/Thumbnail.webp',
+        line: 'Data visualisation of drink-driving deaths: WHO data drives a Houdini simulation in which cars fill a beer glass.', page: '../projects/Neglect/',
+        sources: [{ name: 'WHO, Global Health Observatory: road traffic deaths due to alcohol (%)', url: 'https://www.who.int/data/gho/data/indicators/indicator-details/GHO/attribution-of-road-traffic-deaths-to-alcohol-(-)' }] },
+      { title: '',  vimeo: '', yt: '', poster: '',      // ← [ÄLTERES 2D-ERKLÄRVIDEO]
+        line: '' },                                     // ← [MEINE ROLLE, z.B. Schnitt und Animation]
+    ];
+
+    const PLAY = '<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>';
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const src = f => f.vimeo ? `https://player.vimeo.com/video/${f.vimeo.replace('/', '?h=')}${f.vimeo.includes('/') ? '&' : '?'}autoplay=1&dnt=1&title=0&byline=0&portrait=0`
+                   : f.yt ? `https://www.youtube-nocookie.com/embed/${f.yt}?autoplay=1&rel=0&playsinline=1` : '';
+    // a still with a play button. The main film then plays in its place, the small ones in the site's large player
+    // (nothing of a video, Vimeo or YouTube loads before the click)
+    const modal = SplitField.modal();
+    const srcItem = x => x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name);
+    const srcList = f => f.sources && f.sources.length ? `<p class="sources ink-text">${f.sources.length > 1 ? 'Sources' : 'Source'}: ${f.sources.map(srcItem).join('; ')}</p>` : '';
+    function fill(box, f, label) {
+      if (!f.file && !src(f)) { box.innerHTML = '<span class="empty">Video coming soon</span>'; return; }
+      const on = f.vimeo ? 'Vimeo' : f.yt ? 'YouTube' : '';
+      box.innerHTML = `<button type="button" aria-label="Play ${esc(label)}">${f.poster ? `<img src="${esc(f.poster)}" alt="">` : ''}${PLAY}${on ? `<span class="note">Plays on ${on}</span>` : ''}</button>`;
+      box.querySelector('button').addEventListener('click', () => {
+        if (f.file) return modal.file(f.file);
+        if (f.yt && box.classList.contains('small')) return modal.youtube(f.yt);
+        box.innerHTML = `<iframe src="${src(f)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(label)}"></iframe>`;
+      });
+    }
+
+    // no main film yet: leave the slot out, the page starts with the grid
+    if (MAIN.file || src(MAIN)) {
+      fill(document.getElementById('main-film'), MAIN, 'the demo');
+      document.getElementById('main-cap').textContent = MAIN.cap;
+      document.getElementById('main-cap').insertAdjacentHTML('afterend',
+        `<details class="main-src ink-text"><summary>Sources</summary><ol>${MAIN.sources.map(x => `<li>${srcItem(x)}</li>`).join('')}</ol></details>`);
+    } else {
+      document.getElementById('main-film').remove(); document.getElementById('main-cap').remove();
+      document.querySelector('.more').style.marginTop = '0';
+    }
+    const grid = document.getElementById('grid');
+    MORE.filter(f => f.title && (f.file || f.vimeo || f.yt)).forEach(f => {
+      const el = document.createElement('article');
+      el.innerHTML = `<div class="film small"></div><h3 class="ink-text">${esc(f.title)}</h3><p class="ink-text">${esc(f.line)}</p>${srcList(f)}${f.page ? `<a class="to ink-text" href="${esc(f.page)}">View project →</a>` : ''}`;
+      fill(el.querySelector('.film'), f, f.title);
+      grid.appendChild(el);
+    });
+
+    const field = SplitField.init({ split: 0.36, splitMobile: 0.3, mobileAxis: 'y', enterFrom: 0.5, lavaOver: true });   // the paper flows over the films
+    // phones: the paper strip starts roomy for the title and narrows once you read on
+    let q = false;
+    const mainEl = document.querySelector('main');
+    const narrow = () => {
+      q = false;
+      if (!PHONE_LAYOUT()) { mainEl.style.paddingTop = ''; return; }
+      mainEl.style.paddingTop = Math.round(innerHeight * 0.3 + 40) + 'px';   // starts just below the paper strip at rest
+      const p = Math.min(1, scrollY / (innerHeight * 0.3));
+      field.setSplitMobile(0.3 - 0.12 * p * p * (3 - 2 * p));
+    };
+    addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(narrow); } }, { passive: true });
+    addEventListener('resize', narrow);
+    narrow();
+  })();
+  </script>
+</body>
+</html>
