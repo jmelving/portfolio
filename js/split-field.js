@@ -29,7 +29,8 @@
   // phones, tablets and anything touch-only get the stacked layout, whatever its width
   window.PHONE_LAYOUT = window.PHONE_LAYOUT || (() => matchMedia('(max-width:1024px), (hover:none) and (pointer:coarse)').matches);
   const PAPER = '#eeebe5', INK = '#0c0c0c';
-  const MAX_BLOBS = 48;
+  const MAX_BLOBS = 1;                // calm: no lava blobs any more (one empty slot keeps the shader simple)
+  const CALM = true;                  // the seam only moves by itself: no lava, no pull toward the cursor
 
   const wave = (s, t) =>
       0.62 * Math.sin(s * 5.2  + t * 0.32)
@@ -315,14 +316,14 @@
       const from = span * o.enterFrom, to = span * restFrac();
       center = from + (to - from) * intro + bias * span * 0.045;
 
-      const pull = Math.max(-1, Math.min(1, (pCross - center) / (span * 0.35))) * span * 0.03 * ptr.k;
+      const pull = CALM ? 0 : Math.max(-1, Math.min(1, (pCross - center) / (span * 0.35))) * span * 0.03 * ptr.k;
       const reach = len * 0.22;
       const ampNow = amp * (hand ? 1 : 0.4 + 0.6 * intro);
       const edgeAt = a => center + ampNow * wave(a / len, tw) + pull * Math.exp(-Math.pow((a - pAlong) / reach, 2));
       state.edgeAt = edgeAt;
       const sideDist = (x, y) => horiz ? y - edgeAt(x) : x - edgeAt(y);
 
-      if (!still && o.lava) {
+      if (!still && o.lava && !CALM) {
         if (ptr.seen) {
           const dx = ptr.x - lastX, dy = ptr.y - lastY, d = Math.hypot(dx, dy);
           lastX = ptr.x; lastY = ptr.y;
@@ -374,7 +375,7 @@
         blobData.fill(0);
         blobData[0] = ptr.hx; blobData[1] = ptr.hy;
         blobData[2] = 58 + Math.min(40, speed * 0.04);
-        blobData[3] = (still || !o.lava) ? 0 : charge * 1.4 * ptr.k;
+        blobData[3] = (still || !o.lava || CALM) ? 0 : charge * 1.4 * ptr.k;
         blobs.forEach((b, i) => {
           const k = (i + 1) * 4, fade = Math.min(1, b.life * 3);
           blobData[k] = b.x; blobData[k + 1] = b.y;
