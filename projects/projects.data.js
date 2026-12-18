@@ -33,10 +33,10 @@ const PROJECTS_DATA = {
      "all" is always the first button and is hardcoded — edit the rest freely.
   ── */
   filters: [
-    { label: "Motion Design & Documentary", value: "motion" },
-    { label: "Short & Music Video",       value: "short" },
-    { label: "Editing & Social Media",    value: "editing" },
-    // switched off for now, to keep it to three tabs (the categories stay on the projects):
+    { label: "Editing & Motion",          value: "editing" },   // (named like the editing page; motion and social media pieces are in here too)
+    { label: "3D & VFX",                  value: "short" },     // (roles, not formats: recruiters look for the role; the films, music videos and ads are in here)
+    // switched off (the categories stay on the projects):
+    // { label: "Motion Design & Documentary", value: "motion" },   (folded into Editing & Motion, 2026-12)
     // { label: "Advertising & Commercial",  value: "ad" },
     // { label: "Realtime & Interactive",    value: "realtime" },
   ],
@@ -65,7 +65,7 @@ const PROJECTS_DATA = {
 
   /* ── Only in their own filter tab: these show under their category (e.g. Editing) and in views that list them,
      but not under All ── */
-  onlyFilter: ["PuchBeiHallein"],
+  onlyFilter: ["PuchBeiHallein", "EditingReel"],
 
   /* the name a view's tab gets (otherwise its name with a capital letter) */
   viewLabels: { vfx: "VFX", dataviz: "Data Viz" },             // (a view named like a filter takes that filter's name and place)
@@ -97,8 +97,9 @@ const PROJECTS_DATA = {
       "Echoes", "ConferenceIntro",
     ],
     editing: [
+      "EditingReel",                 // first: where the eye starts
+      "PuchBeiHallein",              // a picture between the two type tiles
       "StoryboardToUSD",
-      "PuchBeiHallein",
       "Shorts",
       "WebsiteShowoff",
       "MetaHuman",
@@ -114,6 +115,17 @@ const PROJECTS_DATA = {
      pill:     label shown on hover (top-right badge)
   ── */
   projects: [
+    {
+      id:       "EditingReel",   // no project page: the card opens the editing page (only in the Editing & Motion tab)
+      href:     "../editing/",
+      category: "editing",
+      pill:     "Reel",
+      title:    "Editing Reel 2026",
+      desc:     "Documentary editing · Motion",
+      images: [
+        { src: "../editing/img/EditingReel_Card.webp?v=5", depth: "../editing/img/EditingReel_Card_depth.webp?v=3", alt: "Editing Reel 2026" },
+      ],
+    },
     {
       href:     "../projects/DontPushMyButtons/",
       category: "short",
@@ -226,7 +238,7 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/StoryboardToUSD/",
-      category: "motion",
+      category: "motion editing short",
       pill:     "Thesis",
       title:    "From Storyboard to USD Scene",
       desc:     "Master Thesis · Houdini Solaris",
@@ -339,7 +351,7 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/ConferenceIntro/",
-      category: "motion",
+      category: "motion editing",
       pill:     "Intro",
       title:    "Conference Lecture Intro",
       desc:     "Lecture Intro · Salzburg University of Applied Sciences",
@@ -351,7 +363,7 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/PuchBeiHallein/",
-      category: "motion",
+      category: "motion editing",
       pill:     "Motion",
       title:    "Puch bei Hallein",
       desc:     "2.5D Motion Graphics · After Effects",

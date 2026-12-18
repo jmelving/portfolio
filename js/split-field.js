@@ -514,11 +514,44 @@
     const close = () => {
       if (!m.classList.contains('open')) return;
       try { frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*'); frame.contentWindow.postMessage({ method: 'pause' }, '*'); } catch {}
-      m.classList.remove('open'); film.pause();
+      m.classList.remove('open'); ringOut(() => film.pause());
       setTimeout(() => {
         if (m.classList.contains('open') || armed) return;              // (opened again meanwhile: leave the new film alone)
         frame.src = ''; film.removeAttribute('src'); film.load();
       }, 1300);
+    };
+    // a film hosted here plays through a reverb that is silent while watching (as the showreel on the front page):
+    // on closing, the dry sound goes almost at once and what it just played rings on in the room for a couple of
+    // seconds. Built on the first play (a click, so audio may start)
+    let ac = null, dry, wet, ringT = 0;
+    const build = () => {
+      if (ac) return;
+      try {
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        const src = ac.createMediaElementSource(film);
+        dry = ac.createGain(); wet = ac.createGain(); wet.gain.value = 0;
+        const verb = ac.createConvolver(), len = 2.6, rate = ac.sampleRate, ir = ac.createBuffer(2, Math.round(len * rate), rate);
+        for (let c = 0; c < 2; c++) {                     // a room made of noise: dies away over ~2.5 s, a little darker as it goes
+          const d = ir.getChannelData(c); let lp = 0;
+          for (let i = 0; i < d.length; i++) { const t = i / rate; lp += (Math.random() * 2 - 1 - lp) * (0.5 - 0.35 * t / len); d[i] = lp * Math.exp(-6.9 * t / len); }
+        }
+        verb.buffer = ir;
+        src.connect(dry).connect(ac.destination);
+        src.connect(verb).connect(wet).connect(ac.destination);
+      } catch (e) { ac = null; }
+    };
+    film.addEventListener('play', () => {
+      build(); if (!ac) return;
+      ac.resume().catch(() => {});
+      clearTimeout(ringT);
+      const t = ac.currentTime; dry.gain.cancelScheduledValues(t); wet.gain.cancelScheduledValues(t); dry.gain.setValueAtTime(1, t); wet.gain.setValueAtTime(0, t);
+    });
+    const ringOut = stop => {
+      if (!ac || film.hidden || film.paused || film.muted || !film.volume) return stop();
+      const t = ac.currentTime;
+      dry.gain.setTargetAtTime(0, t, 0.05);
+      wet.gain.setTargetAtTime(0.3, t, 0.04);
+      clearTimeout(ringT); ringT = setTimeout(stop, 220);
     };
     m.querySelector('button').addEventListener('click', close);
     m.addEventListener('click', e => { if (e.target === m) close(); });
