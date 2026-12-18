@@ -57,7 +57,7 @@ const PROJECTS_DATA = {
   projectCount: 99,      // (honestly a few more; 99 → 100 when you hover it)
 
   /* ── Featured: the first projects under All (the first six show before "Show all"), the rest follows as listed below ── */
-  featured: ["DontPushMyButtons", "Echoes", "StoryboardToUSD", "PaintingGreys", "WellThatHappened", "DeltaT", "TheUSBParadox"],
+  featured: ["DontPushMyButtons", "PuchBeiHallein", "WellThatHappened", "StoryboardToUSD", "PaintingGreys", "Echoes", "ConferenceIntro", "DeltaT", "TheUSBParadox"],   // brighter pictures first
 
   /* ── Only in views: projects left out of the normal page (All projects and Selected),
      shown only where a view lists them, e.g. Neglect only on ?for=dataviz ── */
@@ -65,7 +65,7 @@ const PROJECTS_DATA = {
 
   /* ── Only in their own filter tab: these show under their category (e.g. Editing) and in views that list them,
      but not under All ── */
-  onlyFilter: ["PuchBeiHallein", "EditingReel"],
+  onlyFilter: ["EditingReel"],
 
   /* the name a view's tab gets (otherwise its name with a capital letter) */
   viewLabels: { vfx: "VFX", dataviz: "Data Viz" },             // (a view named like a filter takes that filter's name and place)
@@ -163,6 +163,18 @@ const PROJECTS_DATA = {
       ],
     },
     {
+      href:     "../projects/NoNeedToRushLife/",
+      category: "short",
+      pill:     "Short",
+      title:    "No Need To Rush Life",
+      desc:     "Bachelor Project 1",
+      images: [
+        { src: "../projects/NoNeedToRushLife/img/NO_NEED_TO_RUSH_LIFE_1.webp", depth: "../projects/NoNeedToRushLife/img/NO_NEED_TO_RUSH_LIFE_1_depth.webp", alt: "NNTRL" },
+        { src: "../projects/NoNeedToRushLife/img/NO_NEED_TO_RUSH_LIFE_3.webp", alt: "NNTRL 2" },
+        { src: "../projects/NoNeedToRushLife/img/NO_NEED_TO_RUSH_LIFE_2.webp", alt: "NNTRL 3" },
+      ],
+    },
+    {
       href:     "../projects/WellThatHappened/",
       category: "short ad",
       pill:     "Short",
@@ -172,6 +184,18 @@ const PROJECTS_DATA = {
         { src: "../projects/WellThatHappened/img/Still_1.webp", depth: "../projects/WellThatHappened/img/Still_1_depth.webp", alt: "Well That Happened 1" },
         { src: "../projects/WellThatHappened/img/Still_2.webp", alt: "Well That Happened 2" },
         { src: "../projects/WellThatHappened/img/Still_0.webp", alt: "Well That Happened 3" },
+      ],
+    },
+    {
+      href:     "../projects/ConferenceIntro/",
+      category: "motion editing short",
+      pill:     "Intro",
+      title:    "Conference Lecture Intro",
+      desc:     "Lecture Intro · Salzburg University of Applied Sciences",
+      images: [
+        { src: "../projects/ConferenceIntro/img/Still_0.webp", depth: "../projects/ConferenceIntro/img/Still_0_depth.webp", alt: "Conference Lecture Intro" },
+        { src: "../projects/ConferenceIntro/img/Still_1.webp", alt: "Conference Lecture Intro 2" },
+        { src: "../projects/ConferenceIntro/img/Still_2.webp", alt: "Conference Lecture Intro 3" },
       ],
     },
     {
@@ -278,18 +302,6 @@ const PROJECTS_DATA = {
       ],
     },
     {
-      href:     "../projects/NoNeedToRushLife/",
-      category: "short",
-      pill:     "Short",
-      title:    "No Need To Rush Life",
-      desc:     "Bachelor Project 1",
-      images: [
-        { src: "../projects/NoNeedToRushLife/img/NO_NEED_TO_RUSH_LIFE_1.webp", depth: "../projects/NoNeedToRushLife/img/NO_NEED_TO_RUSH_LIFE_1_depth.webp", alt: "NNTRL" },
-        { src: "../projects/NoNeedToRushLife/img/NO_NEED_TO_RUSH_LIFE_3.webp", alt: "NNTRL 2" },
-        { src: "../projects/NoNeedToRushLife/img/NO_NEED_TO_RUSH_LIFE_2.webp", alt: "NNTRL 3" },
-      ],
-    },
-    {
       href:     "../projects/Deviant/",
       category: "short",
       pill:     "Music Video",
@@ -347,18 +359,6 @@ const PROJECTS_DATA = {
         { src: "../projects/Storm/img/Still_0.webp", depth: "../projects/Storm/img/Still_0_depth.webp", alt: "STORM" },
         { src: "../projects/Storm/img/Still_1.webp", alt: "STORM 2" },
         { src: "../projects/Storm/img/Still_2.webp", alt: "STORM 3" },
-      ],
-    },
-    {
-      href:     "../projects/ConferenceIntro/",
-      category: "motion editing",
-      pill:     "Intro",
-      title:    "Conference Lecture Intro",
-      desc:     "Lecture Intro · Salzburg University of Applied Sciences",
-      images: [
-        { src: "../projects/ConferenceIntro/img/Still_0.webp", depth: "../projects/ConferenceIntro/img/Still_0_depth.webp", alt: "Conference Lecture Intro" },
-        { src: "../projects/ConferenceIntro/img/Still_1.webp", alt: "Conference Lecture Intro 2" },
-        { src: "../projects/ConferenceIntro/img/Still_2.webp", alt: "Conference Lecture Intro 3" },
       ],
     },
     {
