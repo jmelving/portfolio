@@ -294,6 +294,7 @@
     const slit = { x: 0, y: 0, r: 0, k: 0, th: 0, wob: 1, on: 0, snap: 0 }; let veil = 0;   // set by the page (setSlit / setVeil)
 
     function frame(now) {
+      if (window.smoothScrollPump) smoothScrollPump(now);   // the wheel's glide first, so the field draws where the text is
       FQ.tick(now, resize);
       const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
       const t = still ? 0 : (now - t0) / 1000;

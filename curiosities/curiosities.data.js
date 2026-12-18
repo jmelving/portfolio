@@ -33,10 +33,9 @@ const CURIOSITIES_DATA = {
     titleLine1: "Curio-",
     titleLine2: "sities.",
     desc: `The work that doesn't fit a showreel. Music I make alone at night,
-objects I pull out of a printer at 2am, games I build for the joy of
-building, and frames I collect when
+objects I pull out of a printer at 2am, and frames I collect when
 I forget to leave the camera at home.`,
-    tags: ["Music", "3D Printing", "Game Development", "ComfyUI & AI", "Photography"],
+    tags: ["Music", "3D Printing", "ComfyUI & AI", "Photography"],
     ghostChar: "∞",
   },
 
@@ -59,31 +58,12 @@ I forget to leave the camera at home.`,
    * ─────────────────────────────────────────── */
   sections: [
 
-    /* ══ 01 · MUSIC ═══════════════════════════ */
-    {
-      id:       "music",
-      enabled:  true,
-      navLabel: "Music",
-      num:      "01",
-      titlePlain:  "Music &",
-      titleItalic: "Visuals.",
-      subtitle: "Music Videos · Editing · Sound Design",
-      ghostChar: "♩",
-
-      intro: `I like bringing music and visuals together: cutting to the beat, making the
-image work with the sound. That's what I enjoy most.`,
-
-      /* spotifyEmbedSrc: "",  ← nothing to show yet */
-
-      /* stats: [],  ← nothing to claim yet */
-    },
-
-    /* ══ YOUTUBE · EXPLAINING & SHARING ════════ */
+    /* ══ 01 · EXPLAINING & SHARING ═══════════ */
     {
       id:       "youtube",
       enabled:  true,
       navLabel: "YouTube",
-      num:      "02",
+      num:      "01",
       titlePlain:  "Explaining &",
       titleItalic: "Sharing.",
       subtitle: "Houdini Tutorials · Setup Guides · Shorts",
@@ -98,12 +78,31 @@ looking.`,
       ],
     },
 
-    /* ══ 02 · CRAFTING ════════════════════════ */
+    /* ══ 02 · MUSIC ═══════════════════════════ */
+    {
+      id:       "music",
+      enabled:  true,
+      navLabel: "Music",
+      num:      "02",
+      titlePlain:  "Music &",
+      titleItalic: "Visuals.",
+      subtitle: "Music Videos · Editing · Sound Design",
+      ghostChar: "♩",
+
+      intro: `I like bringing music and visuals together: cutting to the beat, making the
+image work with the sound. That's what I enjoy most.`,
+
+      /* spotifyEmbedSrc: "",  ← nothing to show yet */
+
+      /* stats: [],  ← nothing to claim yet */
+    },
+
+    /* ══ 03 · CRAFTING ════════════════════════ */
     {
       id:       "printing",
       enabled:  true,
       navLabel: "Crafting",
-      num:      "02",
+      num:      "03",
       titlePlain:  "Crafting &",
       titleItalic: "Making.",
       subtitle: "3D Printing · Clay · Wood",
@@ -111,45 +110,6 @@ looking.`,
 
       intro: `I love seeing digital ideas turn into real objects. The downside: more PLA
 than I'll use in a lifetime.`,
-    },
-
-    /* ══ 03 · INTERACTIVE LOGIC SYSTEMS ══════ */
-    {
-      id:       "games",
-      enabled:  true,
-      navLabel: "Games",
-      num:      "03",
-      titlePlain:  "Interactive Logic",
-      titleItalic: "Systems.",
-      subtitle: "VR · Game Dev · Simulations",
-      ghostChar: "▶",
-
-      intro: `I like building a set of rules and then watching people play with it
-in ways I didn't expect, in VR, in games or in playful ways of learning.`,
-
-      /* pullQuote: {
-        text: `"Real-time rendering is the one place where the audience gets to decide the camera."`,
-        cite: "— on why game development is a different kind of interesting",
-      }, */
-
-      /* gameCards: [
-        {
-          imgSrc: "./img/games/vr_game.webp",
-          imgAlt: "VR Game",
-          tag:    "VR · Unreal Engine",
-          title:  "VR Game",
-          desc:   `A virtual reality experience built in Unreal Engine. Focused on spatial storytelling
-and presence -the feeling that the world pushes back when you touch it.`,
-        },
-        {
-          imgSrc: "./img/games/walle_game.webp",
-          imgAlt: "Wall-E Game",
-          tag:    "Fan Project · Game Dev",
-          title:  "Wall&#8209;E",
-          desc:   `A fan-made Wall-E game exploring how cinematic animation and game mechanics can
-coexist. An excuse to model Wall-E and make him roll around a wasteland.`,
-        },
-      ], */
     },
 
     /* ══ 04 · COMFYUI & AI ════════════════════ */

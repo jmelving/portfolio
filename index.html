@@ -1490,21 +1490,17 @@
       <p><b>My curiosities.</b>What I explore on my own time.</p>
       <p class="cur-desc"></p>
     </div>
-    <div class="bit pbit cbit" data-cid="music">
-      <video class="pl" src="./curiosities/vid/Music%26MusicVideosCuriosity.mp4" poster="./curiosities/vid/posters/Music%26MusicVideosCuriosity.webp" muted loop playsinline preload="none"></video>
-      <p>Music &amp; Visuals.<small>Music video, installation, whatever it is:<br>if music and visuals come together, I’m in.</small></p>
-    </div>
     <div class="bit pbit cbit flip" data-cid="youtube">
       <video class="pl" src="./vid/YT_Preview.mp4" poster="./curiosities/vid/posters/YouTube_Curiosity.webp" muted loop playsinline preload="none"></video>
       <p>Explaining &amp; Sharing.<small>When I couldn’t find a solution, I made the tutorial.</small></p>
     </div>
+    <div class="bit pbit cbit" data-cid="music">
+      <video class="pl" src="./curiosities/vid/Music%26MusicVideosCuriosity.mp4" poster="./curiosities/vid/posters/Music%26MusicVideosCuriosity.webp" muted loop playsinline preload="none"></video>
+      <p>Music &amp; Visuals.<small>Music video, installation, whatever it is:<br>if music and visuals come together, I’m in.</small></p>
+    </div>
     <div class="bit pbit cbit" data-cid="ai">
       <video class="pl" src="./curiosities/vid/ComfyUI_AI_Curiosity.mp4#t=0.5" poster="./curiosities/vid/posters/ComfyUI_AI_Curiosity.webp" muted loop playsinline preload="none"></video>
       <p>ComfyUI &amp; AI.<small>Finding out where AI fits, and where it doesn’t.</small></p>
-    </div>
-    <div class="bit pbit cbit flip" data-cid="games">
-      <video class="pl" src="./curiosities/vid/InteractiveLogicSystems%26GamesCuriosity.mp4" poster="./curiosities/vid/posters/InteractiveLogicSystems%26GamesCuriosity.webp" muted loop playsinline preload="none"></video>
-      <p>Interactive Logic Systems.<small>VR, games and small simulations.</small></p>
     </div>
     <div class="bit pbit cbit" data-cid="printing">
       <video class="pl" src="./curiosities/vid/Crafting_Curiosities.mp4" poster="./curiosities/vid/posters/Crafting_Curiosities.webp" muted loop playsinline preload="none"></video>
@@ -2106,10 +2102,11 @@
     let ouchOn = false;
     // the bubble sits at the portrait's top-right, tail pointing at it, and follows it every frame
     // (so it flies along with the knockback)
-    function stickOuch() {
+    function stickOuch(now) {
       if (!ouchOn && !ouch.classList.contains('on')) return;
+      if (now && window.smoothScrollPump) smoothScrollPump(now);   // the wheel's glide first, so it moves with the page in the same frame
       const r = face.getBoundingClientRect();
-      const x = r.right - r.width * 0.14, y = Math.max(8, r.top - ouch.offsetHeight + r.height * 0.06);
+      const x = r.right - r.width * 0.14, y = Math.max(8 - scrollY, r.top - ouch.offsetHeight + r.height * 0.06);
       ouch.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
       requestAnimationFrame(stickOuch);
     }
@@ -3879,7 +3876,7 @@
       document.getElementById('all').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }));
   })();
 </script>
-<script src="./curiosities/curiosities.data.js?v=20261217"></script>
+<script src="./curiosities/curiosities.data.js?v=20261218"></script>
 <script>
   (() => {
     const C = CURIOSITIES_DATA, clean = t => (t || '').replace(/\s+/g, ' ').trim();
