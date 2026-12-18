@@ -696,6 +696,7 @@
   }
   </script>
   <script defer src="./js/mail-copy.js"></script>
+  <script defer src="./js/smooth-scroll.js?v=20261218"></script>
 
   <meta name="robots" content="noindex">
   <style>
@@ -842,6 +843,11 @@
     .filler b i { font-style:normal; display:inline-block; transition:transform .5s cubic-bezier(.2,.8,.2,1); }
     .filler:hover { background:#1b1b1b; }
     .filler:hover b i { transform:translate(4px, 2px); }
+    .filler { position:relative; }
+    .filler::after { content:''; position:absolute; left:50%; top:50%; width:57px; height:57px; margin:-28px 0 0 -28px; pointer-events:none;
+      background:linear-gradient(currentColor, currentColor) center / 1px 44px no-repeat, linear-gradient(currentColor, currentColor) center / 44px 1px no-repeat;
+      opacity:.3; transition:opacity .35s, background-size .5s cubic-bezier(.2,.8,.2,1); }
+    .filler:hover::after { opacity:.85; background-size:1px 56px, 56px 1px; }
     .gallery-item {
       display:block; text-decoration:none; color:var(--paper);
       opacity:0; animation:cardIn .7s cubic-bezier(.16,1,.3,1) forwards;
@@ -939,6 +945,33 @@
     .allp-head { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:5vh; }
     .allp-head h2 { margin:0; }
     .allp .count { margin-top:12px; font-size:14px; opacity:.55; }
+    .allp .ask { margin:0 0 12px; font-size:14px; opacity:.55; }
+    .allp .gallery.moving > * { pointer-events:none; }
+    .allp h2 .total { display:inline-block; font-variant-numeric:tabular-nums; clip-path:inset(-0.05em -0.3em 0 -0.3em); white-space:nowrap; height:1em; vertical-align:baseline; }
+    .allp h2 .total .d { display:inline-block; }
+    .allp h2 .total .d i { font-style:normal; display:inline-block; }
+    .allp h2 .total .d { position:relative; }
+    .allp h2 .total .d.rl { display:inline-grid; justify-items:start; }
+    .allp h2 .total .d.rl i { grid-area:1 / 1; }
+    .allp h2 { position:relative; }
+    .allp-head { overflow-anchor:none; }   /* the changing number must never pull the page along */
+    .allp h2 .add1 { position:absolute; left:100%; top:.1em; margin-left:22px; z-index:2;
+      padding:9px 17px 10px; background:var(--paper); color:var(--ink); text-decoration:none;
+      font-size:14px; font-weight:600; letter-spacing:-0.01em; line-height:1.3; white-space:nowrap;
+      border-radius:24px 30px 22px 28px / 22px 26px 24px 18px;
+      animation:ouch-wobble 1.6s ease-in-out infinite alternate;
+      opacity:0; pointer-events:none; transform:translateX(-8px) rotate(-6deg) scale(.6); transform-origin:0 100%;
+      transition:opacity .18s ease, transform .5s cubic-bezier(.2,1.1,.3,1.35); }
+    .allp h2 .add1::before, .allp h2 .add1::after { content:''; position:absolute; background:inherit; border-radius:50%; }
+    .allp h2 .add1::before { width:11px; height:10px; left:-5px; bottom:3px; border-radius:60% 40% 55% 45%; }
+    .allp h2 .add1::after  { width:6px; height:6px; left:-12px; bottom:-1px; }
+    @media (max-width:700px) {
+      .allp h2 .add1 { left:.1em; top:auto; bottom:100%; margin:0 0 14px; transform-origin:12% 100%; }
+      .allp h2 .add1::before { left:9px; bottom:-5px; } .allp h2 .add1::after { left:2px; bottom:-11px; }
+    }
+    .allp h2.asking .add1 { opacity:1; pointer-events:auto; transform:rotate(-2deg); }
+    .allp h2.asking .add1:hover { text-decoration:underline; text-underline-offset:3px; }
+    @media (prefers-reduced-motion:reduce) { .allp h2 .add1 { transform:none; transition:opacity .2s; animation:none; } }
     .allp .filters { list-style:none; margin:0; padding:0 0 8px; display:flex; gap:clamp(14px, 1.8vw, 30px); flex-wrap:wrap; }
     .allp .filters button { font:inherit; font-size:clamp(15px, 1.1vw, 18px); color:inherit; background:none; border:0; cursor:pointer; padding:0 0 4px;
       opacity:.45; background:linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 1px; transition:opacity .25s, background-size .35s ease; }
@@ -1122,6 +1155,65 @@
     #rp-curname { color:inherit; text-decoration:none; border-bottom:1px solid rgba(238,235,229,.55); padding-bottom:1px; transition:border-color .2s; }
     #rp-curname:hover { border-color:currentColor; }
     #rp-curname.plain { border-bottom:0; cursor:default; }
+    /* the bar: Back on the left, download and sound on the right; nothing else */
+    #reel.own .rp-l, #reel.own #rp-cur, #reel.own #rp-scenes { display:none !important; }   /* (the seek line stays, along the top of the picture) */
+    /* Back: larger, alone at the top left */
+    #reel.own #reel-close { position:absolute; right:auto; z-index:3; transform:translateY(-50%); font-size:clamp(16px, 1.2vw, 19px); font-weight:500; opacity:.8;
+      padding:6px 0; color:var(--paper); background:none; border:0; }
+    /* the picture sits with the same room above and below it */
+    #reel.own #reel-wrap { bottom:66px; }
+    @media (max-width:700px) { #reel.own #reel-wrap { bottom:58px; } }
+    #reel.own #rp-snd { display:none; }
+    #rp-sound { display:none; }
+    #reel.own #rp-sound { display:block; position:absolute; z-index:3; width:34px; color:var(--paper); }
+    #rp-sound button { display:block; width:34px; height:34px; padding:5px; margin:0; background:none; border:0; cursor:pointer; color:inherit; opacity:.9;
+      filter:drop-shadow(0 1px 4px rgba(0,0,0,.55)); }
+    #rp-sound button:hover { opacity:1; }
+    #rp-sound svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+    #rp-sound .spk { fill:currentColor; stroke:none; }
+    #rp-sound .x { display:none; }
+    #rp-sound.muted .w1, #rp-sound.muted .w2 { display:none; }
+    #rp-sound.muted .x { display:inline; }
+    /* the volume, upright above the icon while hovering it */
+    #rp-sound .pop { position:absolute; left:50%; bottom:100%; width:34px; height:116px; margin-left:-17px; padding-bottom:6px;
+      opacity:0; pointer-events:none; transition:opacity .2s; }
+    #rp-sound:hover .pop, #rp-sound:focus-within .pop { opacity:1; pointer-events:auto; }
+    #rp-sound .pop::before { content:''; position:absolute; inset:0 4px 6px; border-radius:17px; background:rgba(12,12,12,.6); }
+    #rp-sound #rp-vol { position:absolute; left:50%; top:50%; width:84px; margin:0; transform:translate(-50%, calc(-50% - 3px)) rotate(-90deg); }
+    #reel.own #reel-close:hover { opacity:1; }
+    #reel.own #reel-opts { display:none !important; }   /* no download link any more */
+    /* the seek line, at the foot of the picture: a clear track, the part played in white, a dot where it is */
+    #reel.own #rp-seek { position:absolute; z-index:3; height:22px; }
+    #reel.own #rp-seek::before, #reel.own #rp-seek .buf, #reel.own #rp-seek .fill { height:3px; bottom:10px; border-radius:3px; }
+    #reel.own #rp-seek::before { background:rgba(238,235,229,.28); box-shadow:0 0 8px rgba(0,0,0,.35); }
+    #reel.own #rp-seek .buf { background:rgba(238,235,229,.42); }
+    #reel.own #rp-seek:hover::before, #reel.own #rp-seek:hover .buf, #reel.own #rp-seek:hover .fill { height:5px; bottom:9px; }
+    #rp-seek .knob { position:absolute; bottom:11.5px; width:11px; height:11px; margin:0 0 -5.5px -5.5px; border-radius:50%; background:var(--paper);
+      box-shadow:0 1px 6px rgba(0,0,0,.5); pointer-events:none; transition:transform .15s; }
+    #rp-seek:hover .knob { transform:scale(1.25); }
+    #reel.own #rp-seek .tip { bottom:24px; }
+    #reel.own.open.idle #rp-seek, #reel.own.open.idle #rp-sound { opacity:0; transition:opacity .8s ease; }
+    #reel.own.open.idle #reel-close { opacity:.4; transition:opacity .8s ease; }   /* (the project and its credits stay as they are) */
+    #reel.own.open.idle, #reel.own.open.idle #reel-vid { cursor:none !important; }
+    #reel.own.open.idle #rp-cursor { opacity:0 !important; }
+    #reel.own #rp-sound { transition:opacity .3s ease; }
+    #reel.own #reel-opts, #reel.own #rp-seek { transition:opacity .3s ease; }
+    /* the credits, over the picture at the bottom left: the project small, what I did large; a click opens it */
+    #rp-cap { display:none; }
+    #reel.own #rp-cap { display:block; position:absolute; left:var(--pad); top:90px; z-index:2; max-width:min(1100px, calc(100% - var(--pad) * 2));
+      color:var(--paper); text-decoration:none; text-shadow:0 1px 14px rgba(0,0,0,.6), 0 0 2px rgba(0,0,0,.4);
+      opacity:0; transition:opacity .6s ease .3s; }
+    #reel.own.open #rp-cap { opacity:1; }
+    #reel.own.open #rp-cap.swap { opacity:0; transition:opacity .15s ease; }
+    /* the project large (that's the link), what I did on it small underneath */
+    #rp-cap small { display:block; width:max-content; max-width:100%; font-size:clamp(22px, 2.1vw, 36px); font-weight:600; letter-spacing:-0.03em; line-height:1.05; }
+    #rp-cap b { display:block; margin-top:8px; font-weight:400; font-size:clamp(13px, .95vw, 15px); letter-spacing:0; line-height:1.4; opacity:.75; }
+    /* the hover line is drawn as a background, not an underline: text-shadow would paint a dark line even when it's hidden */
+    #rp-cap:not(.plain) small { padding-bottom:5px; background:linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0% 2px; transition:background-size .25s ease; }
+    #rp-cap:not(.plain):hover small { background-size:100% 2px; }
+    #rp-cap:not(.plain) small::after { content:' →'; font-weight:400; opacity:0; transition:opacity .2s; }
+    #rp-cap:not(.plain):hover small::after { opacity:1; }
+    #rp-cap.plain { cursor:default; }
     /* the seek line: sits on the lower edge of the top band */
     #rp-seek { position:absolute; left:calc(var(--pad) * -1); right:calc(var(--pad) * -1); top:calc(66px - 18px - 8px); height:16px; cursor:pointer; touch-action:none; outline:none; }
     @media (max-width:700px) { #rp-seek { top:calc(58px - 18px - 8px); } }
@@ -1285,9 +1377,9 @@
     <div class="cell soc-profile">
       <span class="handle">@jmeIving</span>
       <span class="icons">
-        <a class="yt" data-say="Tutorials|Behind the scenes|Breakdowns" data-video="./vid/YT_Preview.mp4" href="https://www.youtube.com/@jmeIving" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-        <a data-say="Behind the scenes|Real-life pics|Work in progress" data-video="./img/lab/Dailies_ColorfulHair_small.mp4" href="https://www.instagram.com/j.melvin.g/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-        <a data-say="Project references|Experience|Let’s connect" data-slides="./projects/TheUSBParadox/img/USB_3.webp|./projects/DecadesAhead/img/Still_2.webp|./projects/TheUSBParadox/img/USB_1.webp|./projects/DecadesAhead/img/Still_1.webp" href="https://www.linkedin.com/in/jmelving/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a class="yt" data-say="Tutorials|Behind the scenes|Breakdowns" href="https://www.youtube.com/@jmeIving" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a data-say="Behind the scenes|Real-life pics|Work in progress" href="https://www.instagram.com/j.melvin.g/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        <a data-say="Project references|Experience|Let’s connect" href="https://www.linkedin.com/in/jmelving/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
         <span class="lab" aria-hidden="true"><span></span></span>
       </span>
     </div>
@@ -1353,8 +1445,10 @@
   <section id="story">
     <div class="allp" id="all">
       <div class="allp-head">
-        <div><h2>All projects</h2><p class="count" id="count"></p></div>
-        <ul class="filters" id="filters"></ul>
+        <div><h2><span class="total" id="count"></span> projects so far. <a class="add1" href="mailto:jonamelvingrobe@gmail.com?subject=Project%20Inquiry">Wanna add one?</a></h2><p class="count" id="snip">Here’s a small selection.</p></div>
+        <div class="need"><p class="ask">What’s your next project?</p>
+          <ul class="filters" id="filters"></ul>
+        </div>
       </div>
       <div class="gallery" id="grid"></div>
     </div>
@@ -1446,6 +1540,7 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="slitClip" clipPathUnits="objectBoundingBox"><path d="M .5 0 Q 1.5 .5 .5 1 Q -.5 .5 .5 0 Z"/></clipPath></svg>
     <a id="rp-slit" href="#" aria-label="Open project"><div class="in"><img alt=""></div><p><small>Open project</small><b></b></p></a>
     <p id="rp-cont" aria-hidden="true">Click anywhere to keep watching</p>
+    <a id="rp-cap" href="#"><small></small><b></b></a>
     <div id="reel-ui">
       <div class="rp-row">
         <div class="rp-l"><button id="rp-play" type="button"><b class="ic"></b><span>Pause</span></button><span id="rp-time">0:00 / 0:00</span></div>
@@ -1457,7 +1552,7 @@
     </div>
   </div>
 
-  <script src="./projects/projects.data.js"></script>
+  <script src="./projects/projects.data.js?v=20261218f"></script>
   <script>
   /* a link like /?for=editing shows only that view's projects. It holds for the whole visit: the page keeps it
      whenever the visitor comes from another page of this site, and the project pages follow its order;
@@ -1538,7 +1633,7 @@
     let winW = 1, winH = 1, winDpr = 1;
     new ResizeObserver(([e]) => {
       winW = e.contentRect.width || 1; winH = e.contentRect.height || 1;
-      winDpr = Math.min(devicePixelRatio || 1, 2);
+      winDpr = Math.min(devicePixelRatio || 1, 1.25);
       reelWin.width = Math.round(winW * winDpr); reelWin.height = Math.round(winH * winDpr);
     }).observe(reelWin);
     function drawWin(cx, cy, r) {
@@ -1646,7 +1741,7 @@
                      + signed metaballs (+ black, - white).
        Thresholded at 0.5, so blobs merge with whatever they touch. */
 
-    const MAX_BLOBS = 56;
+    const MAX_BLOBS = 1;                               // calm: no lava blobs any more (one empty slot keeps the shader simple)
     const cv = document.getElementById('field');
     let vidTex = null, vidTex2 = null;
     const FX = !/[?&]nofx(=|&|$)/.test(location.search) && !PHONE_LAYOUT();   // (phones: too heavy while scrolling)
@@ -1792,7 +1887,7 @@
               if (uMix.x > 0.0) {
                 vec2 uv2 = (pv_ - uVidRect2.xy) / uVidRect2.zw;
                 float inside = step(0.0, uv2.x) * step(uv2.x, 1.0) * step(0.0, uv2.y) * step(uv2.y, 1.0);
-                vec3 r2 = texture2D(uVid2, clamp(uv2, 0.001, 0.999)).rgb * inside;
+                vec3 r2 = mix(vec3((step(uv2.y, 0.0) + step(1.0, uv2.y)) * 0.047), texture2D(uVid2, clamp(uv2, 0.001, 0.999)).rgb, inside);
                 vid = mix(vid, r2, uMix.x);
               }
               vid += uMix.y * (1.0 - vid);
@@ -1858,9 +1953,31 @@
       document.body.appendChild(probe); const h = probe.offsetHeight; probe.remove();
       return Math.max(innerHeight, h || 0);
     };
+    // ── smooth on any device: the page watches its own frame rate. If it stays slow, the field draws with fewer
+    //    pixels (1.25×, then 0.75×). It only ever steps down, and the step is kept for the visit, so the next page
+    //    starts where this one ended. ──
+    const FQ = (() => {
+      const CAPS = [9, 1.25, 0.75];
+      let level = 0; try { level = Math.min(2, +sessionStorage.getItem('fq') || 0); } catch (e) {}
+      let last = 0, sum = 0, n = 0, slow = 0, from = performance.now() + 4000;
+      return {
+        cap: () => CAPS[level],
+        tick(now, onDrop) {
+          const d = now - last; last = now;
+          if (document.hidden || d > 250 || now < from || level >= 2) { sum = n = 0; return; }
+          sum += d;
+          if (++n < 12 || sum < 1000) return;                  // judged once a second
+          slow = sum / n > 28 ? slow + 1 : 0;                  // under ~35 frames a second…
+          sum = n = 0;
+          if (slow < 2) return;                                // …two seconds running
+          slow = 0; level++; try { sessionStorage.setItem('fq', level); } catch (e) {}
+          from = now + 600; onDrop();
+        },
+      };
+    })();
     function resize() {
       measure();
-      dpr = Math.min(devicePixelRatio || 1, 1.25);
+      dpr = Math.min(devicePixelRatio || 1, 2, FQ.cap());
       const phone = PHONE_LAYOUT();
       // phones: only a new width (turning the phone) rebuilds the canvas; the address bar doesn't
       const h = phone ? (innerWidth === fieldW ? Math.max(fieldH, innerHeight) : tallest()) : innerHeight;
@@ -2128,13 +2245,17 @@
     const OPEN_MS = 1500, CLOSE_MS = 800;
     const REEL_BAR = () => innerWidth > 700 ? 66 : 104;   // the player's own band at the top; the picture sits below it   // 0 = slit, 1 = the whole screen is the reel   // the slit at rest, in bubble radii
     const nameEl = document.querySelector('.nl h1'), reelBgEl = document.getElementById('reel-bg');
+    // calm: the seam only moves by itself: no lava, no pull, no lean toward the cursor's side
+    const CALM = window.FLUID_CALM = true;
     function frame(now) {
+      if (window.smoothScrollPump) smoothScrollPump(now);   // the wheel's glide first, so the field draws where the text is
+      FQ.tick(now, () => { fieldW = 0; resize(); });
       const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
       const t = still ? 0 : (now - t0) / 1000;
       const intro = still ? 1 : ease(Math.min(1, Math.max(0, (t - 0.15) / 1.6)));
 
       // the half you're in opens up toward you
-      const biasT = (projectOn ? (vertical ? -2.6 : -0.3) : zone === 'ink' ? -1.1 : zone === 'paper' ? 1.1 : 0) * (document.body.classList.contains('v-d') ? 1 - Math.min(1, turnNow * 1.5) : 1);
+      const biasT = (projectOn ? (vertical ? -2.6 : -0.3) : CALM ? 0 : zone === 'ink' ? -1.1 : zone === 'paper' ? 1.1 : 0) * (document.body.classList.contains('v-d') ? 1 - Math.min(1, turnNow * 1.5) : 1);
       if (swipeBias != null) bias += (swipeBias - bias) * 0.35;   // follows the finger closely
       else bias  += (biasT - bias) * 0.05;
       ptr.k += (ptr.kT - ptr.k) * 0.06;
@@ -2157,8 +2278,9 @@
       // the edge leans toward the cursor a little
       const pAlong = vertical ? ptr.y : ptr.x;
       const pCross = vertical ? ptr.x : ptr.y;
-      const pull   = Math.max(-1, Math.min(1, (pCross - center) / (span * 0.35))) * span * 0.03 * ptr.k;
-      const reach  = len * (vertical ? 0.22 : 0.35);
+      let pull   = Math.max(-1, Math.min(1, (pCross - center) / (span * 0.35))) * span * 0.03 * ptr.k;
+      let reach  = len * (vertical ? 0.22 : 0.35);
+      if (CALM) pull = 0;                               // the cursor leaves the seam alone
       const edgeAt = a => center + amp * wave(a / len, t) * (0.4 + 0.6 * intro)
                         + pull * Math.exp(-Math.pow((a - pAlong) / reach, 2));
       // signed distance to the edge, positive on the black side
@@ -2168,7 +2290,7 @@
       const onBubble = Math.hypot(ptr.x - play.x, ptr.y - play.y) < play.r + 10;
       if (ptr.kT && !ptr.touch && !ptr.overUI && !onBubble && intro > 0.9) setZone(sideDist(ptr.x, ptr.y) > 0 ? 'ink' : 'paper');
       else setZone(null);
-      lens += ((zone === 'ink' ? 0.55 : 0) - lens) * 0.08;
+      lens += ((zone === 'ink' && !CALM ? 0.55 : 0) - lens) * 0.08;
 
       /* cursor hint: starts small, grows the longer you stay on one side,
          and shrinks away again as you get close to text */
@@ -2233,11 +2355,6 @@
             });
           }
 
-          // curiosities side: leave a sketch every so often
-          if (zone === 'paper' && ptr.y < innerHeight) {     // only on the first screen, not further down the page
-            stampDist += d;
-            if (stampDist > 380) { stampDist = 0; stamp(ptr.x - scrollX, ptr.y - scrollY); }
-          }
         }
 
         /* ambient: every few seconds a bubble swells out of the edge */
@@ -2363,6 +2480,7 @@
           blobData[o + 3] = b.s * 1.5 * fade;
         });
 
+        if (CALM) blobData.fill(0);
         gl.uniform2f(U.uView, innerWidth, fieldH);
         gl.uniform1f(U.uDpr, dpr);
         gl.uniform2f(U.uScroll, scrollX, SY());
@@ -2435,9 +2553,10 @@
           gl.uniform3f(U.uZoom, gb.zx, gb.zy, gb.zoom || 1);
           gl.uniform2f(U.uMix, gb.mix || 0, gb.flash || 0);
           if (gb.mix > 0 && !reel.classList.contains('open') && reelVid.readyState >= 2 && reelVid.videoWidth) {
-            const BAR = REEL_BAR(), bh = innerHeight - BAR;
-            const rw = reelVid.videoWidth, rh = reelVid.videoHeight, cs2 = Math.min(innerWidth / rw, bh / rh);
-            gl.uniform4f(U.uVidRect2, (innerWidth - rw * cs2) / 2, BAR + (bh - rh * cs2) / 2, rw * cs2, rh * cs2);
+            const BAR = REEL_BAR(), bh = innerHeight - BAR - (innerWidth > 700 ? 66 : 58);
+            const rw = reelVid.videoWidth, rh = reelVid.videoHeight, cs2 = Math.min((document.documentElement.clientWidth || innerWidth) / rw, bh / rh);
+            const cw2 = document.documentElement.clientWidth || innerWidth, kx2 = innerWidth / cw2;
+            gl.uniform4f(U.uVidRect2, (cw2 - rw * cs2) / 2 * kx2, BAR + (bh - rh * cs2) / 2, rw * cs2 * kx2, rh * cs2);
             gl.activeTexture(gl.TEXTURE1);
             gl.bindTexture(gl.TEXTURE_2D, vidTex2);
             if (reelVid.currentTime !== upVid) { upVid = reelVid.currentTime; try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, reelVid); } catch (e) {} }
@@ -2530,17 +2649,10 @@
       const slidesOf = sel => [...document.querySelectorAll(sel)].flatMap(a => a.dataset.slides.split('|'));
       async function run() {
         for (const s of slidesOf('.work a[data-slides]')) await img(s);
-        if (!PHONE_LAYOUT()) for (const a of document.querySelectorAll('.soc-profile a[data-video]')) await clip(a.dataset.video).catch(() => {});
-        for (const s of slidesOf('.soc-profile a[data-slides]')) await img(s);
-        loadCv();                                       // the CV picture, last
       }
       let started = false;
-      const go = () => { if (started || lean) return; started = true; run().catch(() => {}); };
-      const fullyBuffered = () => { const b = reelBg.buffered; return b.length && reelBg.duration && b.end(b.length - 1) >= reelBg.duration - 0.5; };
-      reelBg.addEventListener('progress', () => { if (fullyBuffered()) go(); });
-      const later = () => setTimeout(go, 6000);         // the browser may stop buffering early: don't wait forever
-      if (!reelBg.paused && reelBg.readyState >= 3) later(); else reelBg.addEventListener('playing', later, { once: true });
-      if (fullyBuffered()) go();
+      const go = () => { if (started || lean || PHONE_LAYOUT()) return; started = true; run().catch(() => {}); };
+      document.querySelector('.tr').addEventListener('pointerenter', go, { once: true });   // the cursor heads for the list: now it's worth it
     }
 
     const projVid = projBg.querySelector('video');
@@ -2791,14 +2903,15 @@
     let REEL_VOL = 0.8; try { const v = parseFloat(localStorage.getItem('reelVol')); if (v >= 0 && v <= 1) REEL_VOL = v; } catch {}
     const VREEL = (window.JMG_VIEW && window.JMG_VIEW.reel && window.JMG_VIEW.reel.yt) ? window.JMG_VIEW.reel : null;   // a view's own film (YouTube)
     {
-      const SCENES = [{"t": 0, "name": "DELTA-T"}, {"t": 0.92, "name": "Storm"}, {"t": 4.6, "name": "Decades Ahead"}, {"t": 9.6, "name": "Don't Push My Buttons"}, {"t": 16.6, "name": "Storyboard to USD"}, {"t": 17.76, "name": "Without You"}, {"t": 18.7, "name": "Deviant"}, {"t": 19.68, "name": "Well That Happened"}, {"t": 20.92, "name": "Showreel Intro 2023"}, {"t": 24.68, "name": "Tinnitus"}, {"t": 26.6, "name": "Showreel Intro 2023"}, {"t": 29.6, "name": "Zoom"}, {"t": 31.24, "name": "Dispersion R&D"}, {"t": 32.44, "name": "Echoes"}, {"t": 33.6, "name": "Storyboard to USD"}, {"t": 36.12, "name": "Painting Greys"}, {"t": 37.72, "name": "No Need To Rush Life"}, {"t": 41.6, "name": "Zoom"}, {"t": 44.44, "name": "Painting Greys"}, {"t": 47.32, "name": "Well That Happened"}];
+      const SCENES = [{"t": 0, "name": "DELTA-T", "roles": "All Aspects"}, {"t": 0.92, "name": "Storm", "roles": "Rain Simulation · Material Setup & FX · Lighting & Rendering · Compositing"}, {"t": 4.6, "name": "Decades Ahead", "roles": "Model Cleanup · Car Materials · Lighting · Rendering & Compositing · Breakdown Animation", "more": [[6.9, "Model Cleanup · Car Materials · Rendering & Compositing"]]}, {"t": 9.6, "name": "Don't Push My Buttons", "roles": "Layout, Animation & Modeling · Materials & Textures · Rendering & Compositing · Breakdown", "more": [[12.7, "Lighting"], [15.3, "Modeling (Sample Pad, Safe, Acoustic Foam Panels) · Layout & Camera · Materials · Compositing"]]}, {"t": 16.6, "name": "Storyboard to USD", "roles": "Documentation Video · All Aspects"}, {"t": 17.76, "name": "Without You", "roles": "Layout & Animation · RBD Simulation · Lighting & Rendering · Compositing"}, {"t": 18.7, "name": "Deviant", "roles": "Layout & Animation · RBD Simulation · Lighting & Rendering · Compositing"}, {"t": 19.68, "name": "Well That Happened", "roles": "All Aspects"}, {"t": 20.92, "name": "Showreel Intro 2023", "roles": "All Aspects"}, {"t": 24.68, "name": "Tinnitus", "roles": "Layout & Animation · Character Mocap Cleanup · Cloth Simulation · Lighting & Rendering · Compositing"}, {"t": 26.6, "name": "Showreel Intro 2023", "roles": "Layout & Animation · Character Animation · Smoke & Cloth Simulation · Lighting & Rendering · Compositing"}, {"t": 29.6, "name": "Zoom", "roles": "Layout & Animation · Character Mocap · Lighting & Rendering · Compositing"}, {"t": 31.24, "name": "Dispersion R&D", "roles": "All Aspects"}, {"t": 32.44, "name": "Echoes", "roles": "All Aspects (except Plants & Quixel Textures)"}, {"t": 33.6, "name": "Storyboard to USD", "roles": "Documentation Video · All Aspects (except Hand Model)"}, {"t": 36.12, "name": "Painting Greys", "roles": "Layout · Lighting & Rendering · Compositing · Rigging & Motion Capture Cleanup"}, {"t": 37.72, "name": "No Need To Rush Life", "roles": "All Aspects"}, {"t": 41.6, "name": "Zoom", "roles": "All Aspects"}, {"t": 44.44, "name": "Painting Greys", "roles": "Layout · Lighting & Rendering · Compositing · Rigging & Motion Capture Cleanup"}, {"t": 47.32, "name": "Well That Happened", "roles": "All Aspects"}];
       const ui = document.getElementById('reel-ui'), strip = document.getElementById('rp-scenes');
       const btnPlay = document.getElementById('rp-play'), btnSnd = document.getElementById('rp-snd');
       const timeEl = document.getElementById('rp-time'), nowEl = document.getElementById('rp-now');
-      document.querySelector('#reel-opts').appendChild(document.getElementById('reel-close'));
+      document.querySelector('#reel-ui .rp-row').prepend(document.getElementById('reel-close'));
+      document.getElementById('reel-close').textContent = '← Back';
       const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
       const dur = () => reelVid.duration || 56.68;
-      const PAGES = {"DELTA-T": "DeltaT", "Decades Ahead": "DecadesAhead", "Don't Push My Buttons": "DontPushMyButtons", "Without You": "WithoutYou", "Deviant": "Deviant", "Well That Happened": "WellThatHappened", "Tinnitus": "Tinnitus", "Zoom": "Zoom", "Echoes": "Echoes", "Painting Greys": "PaintingGreys", "No Need To Rush Life": "NoNeedToRushLife"};
+      const PAGES = {"DELTA-T": "DeltaT", "Decades Ahead": "DecadesAhead", "Don't Push My Buttons": "DontPushMyButtons", "Without You": "WithoutYou", "Deviant": "Deviant", "Well That Happened": "WellThatHappened", "Tinnitus": "Tinnitus", "Zoom": "Zoom", "Echoes": "Echoes", "Painting Greys": "PaintingGreys", "No Need To Rush Life": "NoNeedToRushLife", "Storm": "Storm", "Storyboard to USD": "StoryboardToUSD"};
       const cur = document.getElementById('rp-cursor');
       const center = document.getElementById('rp-center');
       center.addEventListener('click', () => toggleFb());
@@ -2834,6 +2947,94 @@
       slit.addEventListener('click', e => { e.preventDefault(); if (slitFor) dive(slitFor); });
       cont.addEventListener('click', () => reelVid.play().catch(() => {}));
       const sceneAt = t => { let k = 0; SCENES.forEach((sc, i) => { if (t >= sc.t) k = i; }); return k; };
+      const cap = document.getElementById('rp-cap'), capName = cap.querySelector('small'), capRoles = cap.querySelector('b');
+      function caption() {
+        const t = reelVid.currentTime, k = sceneAt(t);
+        let roles = SCENES[k].roles || '', part = 0;
+        (SCENES[k].more || []).forEach((m, i) => { if (t >= m[0]) { roles = m[1]; part = i + 1; } });
+        if (cap.dataset.k === String(k) && cap.dataset.p === String(part)) return;
+        cap.dataset.k = k; cap.dataset.p = part;
+        cap.classList.add('swap');
+        setTimeout(() => {
+          const sc = SCENES[k], page = PAGES[sc.name];
+          capName.textContent = sc.name; capRoles.textContent = roles;
+          if (page) { cap.href = `./projects/${page}/`; cap.classList.remove('plain'); } else { cap.removeAttribute('href'); cap.classList.add('plain'); }
+          cap.classList.remove('swap');
+        }, 160);
+      }
+      ['timeupdate', 'seeked', 'loadedmetadata'].forEach(ev => reelVid.addEventListener(ev, caption));
+      // sits inside the picture's own corner (the video is fitted with bars), where the credits used to be burned in
+      // on the picture itself: the project at its top left, download and sound at its top right, the seek line along its foot
+      const opts = document.getElementById('reel-opts'), seek = document.getElementById('rp-seek'), back = document.getElementById('reel-close');
+      reel.append(opts, seek, back);
+      // sound: an icon right of the seek line; click mutes, hovering it raises the volume line above it
+      const snd = document.createElement('div'); snd.id = 'rp-sound';
+      snd.innerHTML = `<div class="pop"></div><button type="button" aria-label="Sound on or off"><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M17.8 6.6a7.6 7.6 0 0 1 0 10.8"/>
+        <path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>`;
+      snd.querySelector('.pop').appendChild(document.getElementById('rp-vol'));
+      reel.append(snd);
+      const sndShow = () => snd.classList.toggle('muted', reelVid.muted || reelVid.volume === 0);
+      snd.querySelector('button').addEventListener('click', () => {
+        if (reelVid.muted || reelVid.volume === 0) { reelVid.muted = false; if (!reelVid.volume) reelVid.volume = REEL_VOL || 0.8; } else reelVid.muted = true;
+      });
+      reelVid.addEventListener('volumechange', sndShow); sndShow();
+      // the sound runs through a reverb that is silent while watching. On closing, the dry sound fades in a moment
+      // and the reverb carries on by itself for a couple of seconds. Built on the first play (a click, so audio may start).
+      {
+        let ac = null, dry, wet, timer = 0;
+        const build = () => {
+          if (ac) return;
+          try {
+            ac = new (window.AudioContext || window.webkitAudioContext)();
+            const src = ac.createMediaElementSource(reelVid);
+            dry = ac.createGain(); wet = ac.createGain(); wet.gain.value = 0;
+            const verb = ac.createConvolver(), len = 2.6, rate = ac.sampleRate, ir = ac.createBuffer(2, Math.round(len * rate), rate);
+            for (let c = 0; c < 2; c++) {                     // a room made of noise: dies away over ~2.5 s, a little darker as it goes
+              const d = ir.getChannelData(c); let lp = 0;
+              for (let i = 0; i < d.length; i++) { const t = i / rate; lp += (Math.random() * 2 - 1 - lp) * (0.5 - 0.35 * t / len); d[i] = lp * Math.exp(-6.9 * t / len); }
+            }
+            verb.buffer = ir;
+            src.connect(dry).connect(ac.destination);
+            src.connect(verb).connect(wet).connect(ac.destination);
+          } catch (e) { ac = null; }
+        };
+        reelVid.addEventListener('play', () => {
+          build(); if (!ac) return;
+          ac.resume().catch(() => {});
+          clearTimeout(timer);
+          const t = ac.currentTime; dry.gain.cancelScheduledValues(t); wet.gain.cancelScheduledValues(t); dry.gain.setValueAtTime(1, t); wet.gain.setValueAtTime(0, t);
+        });
+        window.reelRingOut = stop => {
+          if (!ac || reelVid.paused || reelVid.muted || !reelVid.volume) return stop();
+          const t = ac.currentTime;
+          dry.gain.setTargetAtTime(0, t, 0.05);              // the picture's own sound goes almost at once…
+          wet.gain.setTargetAtTime(0.85, t, 0.015);          // …while what it just played rings on in the room
+          timer = setTimeout(stop, 220);
+        };
+      }
+      seek.insertAdjacentHTML('beforeend', '<i class="knob"></i>');
+      const knob = seek.querySelector('.knob');
+      const knobAt = () => { knob.style.left = (Math.min(1, reelVid.currentTime / dur()) * 100).toFixed(3) + '%'; };
+      ['timeupdate', 'seeked', 'loadedmetadata'].forEach(ev => reelVid.addEventListener(ev, knobAt));
+      seek.addEventListener('pointermove', () => requestAnimationFrame(knobAt));
+      function capPlace() {
+        const r = reelVid.getBoundingClientRect(), vw = reelVid.videoWidth, vh = reelVid.videoHeight;
+        if (!vw || !r.width) return;
+        const k = Math.min(r.width / vw, r.height / vh), w = vw * k, h = vh * k;
+        const x = r.left + (r.width - w) / 2, top = r.top + (r.height - h) / 2, bottom = innerHeight - (top + h);
+        const m = Math.max(18, w * 0.022);
+        Object.assign(cap.style, { left: (x + m) + 'px', top: (top + m * 0.9) + 'px', bottom: 'auto', maxWidth: (w * 0.6) + 'px' });
+        Object.assign(opts.style, { right: (innerWidth - x - w + m) + 'px', top: (top + m) + 'px' });
+        // the seek line and the sound sit together, centred under the picture, about half its width
+        const barW = Math.min(w * 0.62, 840), x0 = x + (w - barW - 40) / 2;
+        Object.assign(seek.style, { left: x0 + 'px', right: (innerWidth - x0 - barW) + 'px', top: 'auto', bottom: (bottom + m * 0.7) + 'px' });
+        Object.assign(snd.style, { right: (innerWidth - x0 - barW - 40) + 'px', bottom: (bottom + m * 0.7 - 6) + 'px' });
+        Object.assign(back.style, { left: x + 'px', top: (top / 2) + 'px' });   // in the band above the picture, on its left edge
+      }
+      reelVid.addEventListener('loadedmetadata', capPlace); addEventListener('resize', capPlace);
+      new ResizeObserver(capPlace).observe(reelVid);
+      cap.addEventListener('click', e => { e.preventDefault(); const name = SCENES[+cap.dataset.k || 0].name; if (PAGES[name]) dive(name); });
       function paint() {
         const t = reelVid.currentTime, k = sceneAt(t);
         timeEl.textContent = `${fmt(t)} / ${fmt(dur())}`;
@@ -2885,7 +3086,8 @@
       });
       // the bar steps back while you just watch, and comes back when the mouse moves
       let idle;
-      const wake = () => { ui.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => { if (!reelVid.paused && !ui.matches(':hover')) ui.classList.add('idle'); }, 2600); };
+      const wake = () => { ui.classList.remove('idle'); reel.classList.remove('idle'); clearTimeout(idle);
+        idle = setTimeout(() => { if (!reelVid.paused && !reel.querySelector('#reel-ui:hover, #rp-seek:hover, #rp-sound:hover, #reel-opts:hover, #rp-cap:hover, #reel-close:hover')) { ui.classList.add('idle'); reel.classList.add('idle'); } }, 2600); };
       reel.addEventListener('pointermove', wake); reelVid.addEventListener('pause', wake); reelVid.addEventListener('play', wake);
       {   // the seek line
         const bar = document.getElementById('rp-seek'), fill = bar.querySelector('.fill'), buf = bar.querySelector('.buf'), tip = bar.querySelector('.tip');
@@ -2961,7 +3163,7 @@
       document.documentElement.classList.remove('reel-direct');
       history.replaceState(null, '', location.pathname + location.search);
       reel.classList.remove('open');
-      reelVid.pause();
+      (window.reelRingOut || (f => f()))(() => reelVid.pause());
       setTimeout(() => frameEl.src = '', 400);
       clearTimeout(portal.hand); portal.from = portal.now; portal.t = 0; portal.t0 = performance.now();
       document.body.classList.remove('portal');          // and the portal closes back into the slit
@@ -3142,6 +3344,17 @@
     }
     cvLink.addEventListener('click', openCv);
     document.getElementById('cv-close').addEventListener('click', closeCv);
+    {
+      let onScreen = true;
+      const overlay = () => reel.classList.contains('open') || document.body.classList.contains('cv-open');
+      const sync = () => {
+        if (overlay()) return;                                       // those pause and resume it themselves
+        if (onScreen && !document.hidden) { if (reelBg.paused) reelBg.play().catch(() => {}); }
+        else if (!reelBg.paused) reelBg.pause();
+      };
+      new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(document.getElementById('page'));
+      document.addEventListener('visibilitychange', sync);
+    }
     cvBox.addEventListener('click', e => { if (e.target === cvBox) closeCv(); });
     addEventListener('keydown', e => { if (e.key === 'Escape') closeCv(); });
   })();
@@ -3280,10 +3493,76 @@
     /* ── filters ── */
     const cards = [...grid.children];
     const countEl = document.getElementById('count');
-    let current = null, expanded = false;                             // the open tab, and whether "Show all" was pressed
+    let current = null, expanded = false, extra = 0;   // extra: rows added with the button                             // the open tab, and whether "Show all" was pressed
     const setCount = () => {                                          // the whole tab, also the part behind "Show all"
-      const n = current ? cards.filter(c => inF(c, current)).length : cards.filter(c => !c.classList.contains('hide')).length;
-      countEl.textContent = `${n} project${n === 1 ? '' : 's'}`;
+      const n = +D.projectCount || cards.filter(c => inF(c, VIEW ? 'view' : 'all')).length;
+      if (countEl.dataset.n == null) {
+        countEl.dataset.n = n;
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const h2 = countEl.closest('h2'), add1 = h2.querySelector('.add1');
+        const ruler = countEl.cloneNode(); ruler.removeAttribute('id'); ruler.setAttribute('aria-hidden', 'true');
+        ruler.style.cssText = 'position:absolute; visibility:hidden; width:auto; left:0; top:0;';
+        h2.appendChild(ruler);
+        const W = v => { ruler.textContent = v; return ruler.getBoundingClientRect().width + 'px'; };
+        const fitW = () => {};
+        let shown = n, over = false, rollT = 0, raf = 0, hideT = 0;
+        fitW(); document.fonts && document.fonts.ready.then(fitW); addEventListener('resize', fitW);
+        // a counter wheel: only the digits that change roll, the old one out and the new one in together
+        const roll = (from0, to, up, T = 380) => {
+          const t = ++rollT;
+          countEl.getAnimations({ subtree: true }).forEach(an => an.cancel());
+          const was = String(from0), now = String(to), L = Math.max(was.length, now.length);
+          const a = was.padStart(L, ' '), b = now.padStart(L, ' ');
+          if (still) { countEl.textContent = now; return; }
+          countEl.innerHTML = [...a].map(ch => `<span class="d">${ch.trim() || '\u200b'}</span>`).join('');
+          const off = up ? '-0.75em' : '0.75em', from = up ? '0.75em' : '-0.75em';
+          const px = v => parseFloat(W(v)), sum = str => [...str].reduce((q, ch) => q + px(ch.trim()), 0);
+          const fixA = px(was) - sum(a), fixB = px(now) - sum(b);
+          let lastK = -1; [...a].forEach((ch, k) => { if (ch !== b[k]) lastK = k; });
+          [...countEl.children].forEach((d, k) => {
+            if (a[k] === b[k]) return;
+            d.innerHTML = `<i>${a[k].trim() || '\u200b'}</i><i>${b[k].trim() || '\u200b'}</i>`;
+            const [o, nw] = d.children, ease = 'cubic-bezier(.3,.7,.2,1)';
+            d.classList.add('rl');
+            const wa = px(a[k].trim()) + (k === lastK ? fixA : 0), wb = px(b[k].trim()) + (k === lastK ? fixB : 0);
+            d.animate([{ width: Math.max(0, wa) + 'px' }, { width: Math.max(0, wb) + 'px' }], { duration: T, easing: ease, fill: 'forwards' });
+            o.animate([{ transform: 'none', opacity: 1 }, { transform: `translateY(${off})`, opacity: 0 }], { duration: T, easing: ease, fill: 'forwards' });
+            nw.animate([{ transform: `translateY(${from})`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: T, easing: ease })
+              .finished.then(() => { if (t === rollT) countEl.textContent = now; }, () => {});
+          });
+        };
+        const set = v => { ++rollT; countEl.getAnimations({ subtree: true }).forEach(an => an.cancel()); countEl.textContent = v; };
+        // where the scroll puts it: 0 with the heading at the bottom edge, all of them from the middle of the screen up
+        const target = () => {
+          const r = h2.getBoundingClientRect(), y = r.top + r.height / 2;
+          const p = still ? 1 : Math.min(1, Math.max(0, (innerHeight - y) / (innerHeight / 2)));
+          return p >= 1 ? n + (over ? 1 : 0) : Math.round(n * p);
+        };
+        const update = () => { raf = 0; const v = target(); if (v !== shown) { roll(shown, v, v > shown, 220); shown = v; } };
+        addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+        addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(update); });
+        shown = target(); countEl.textContent = shown;
+        document.fonts && document.fonts.ready.then(() => { if (!countEl.children.length) countEl.textContent = shown; });
+        const hover = on => {
+          over = on; h2.classList.toggle('asking', on);
+          const v = target(); if (v !== shown) { roll(shown, v, v > shown); shown = v; }
+        };
+        const ASK = add1.textContent;
+        add1.addEventListener('click', e => {
+          e.preventDefault();                                            // (before mail-copy.js, which would open the mail app)
+          const addr = decodeURIComponent(add1.getAttribute('href').slice(7).split('?')[0]);
+          const done = ok => { add1.textContent = ok ? 'My mail is in your clipboard! Reach out.' : addr; };
+          if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(addr).then(() => done(true), () => done(false));
+          else {
+            try { const t = document.createElement('textarea'); t.value = addr; t.style.cssText = 'position:fixed;opacity:0;';
+                  document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); done(ok); } catch (er) { done(false); }
+          }
+        });
+        h2.addEventListener('transitionend', e => { if (e.target === add1 && !over) add1.textContent = ASK; });
+        h2.addEventListener('mouseenter', () => { clearTimeout(hideT); if (!over) hover(true); });
+        h2.addEventListener('mouseleave', () => { clearTimeout(hideT); hideT = setTimeout(() => hover(false), 250); });   // time to cross over to the bubble
+      }
+      const sn = document.getElementById('snip'); if (sn) sn.style.visibility = (current === 'all' || current === 'view') && !expanded ? '' : 'hidden';
     };
     const filters = document.getElementById('filters');
     const VNAME = window.JMG_VIEW && window.JMG_VIEW.name;
@@ -3324,16 +3603,18 @@
       // first card of every row feeds the blurred bleed in the gap next to the wave
       cards.forEach(c => c.classList.remove('row-start', 'row-top'));
       if (cols > 1) visCards.forEach((c, i) => { if (i % cols === 0) c.classList.add('row-start'); if (i < cols) c.classList.add('row-top'); });
-      const empty = cols < 2 ? 0 : (cols - vis % cols) % cols;
+      const empty = cols < 2 ? 1 : ((cols - vis % cols) % cols || cols);
       fillers.forEach((f, i) => {
         f.classList.toggle('hide', i >= empty);
-        const span = i === fillers.length - 1 ? empty - i : 1;       // the last one takes the rest of the row
+        const span = 1;                                              // a tile like the projects, never stretched over the row
         f.style.gridColumn = span > 1 ? `span ${span}` : '';
-        f.style.aspectRatio = span > 1 ? 'auto' : '';                // (the row's height comes from the projects next to it)
+        f.style.aspectRatio = span > 1 ? 'auto' : '';
+        f.style.minHeight = span >= cols && cols > 1 ? 'clamp(140px, 14vw, 220px)' : '';   // a row of its own: not a sliver                // (the row's height comes from the projects next to it)
       });
     }
     /* six first (All and a link's own tab), the rest comes with "Show all" */
-    const LIMIT = () => 6;
+    const LIMIT = () => 6 + 3 * extra;
+    const MORE = ['Show more', 'Show even more', 'Show even more more', 'Still not enough?'];
     const at = (c, value) => {
       if (!inF(c, value)) return 1e4;
       if (value === 'view') return +c.dataset.vi;
@@ -3342,20 +3623,144 @@
     };
     const showing = value => {
       const set = cards.filter(c => inF(c, value)).sort((a, b) => at(a, value) - at(b, value));
-      return new Set(expanded || (value !== 'all' && value !== 'view') ? set : set.slice(0, LIMIT()));
+      return new Set(value !== 'all' && value !== 'view' || set.length <= LIMIT() ? set : set.slice(0, LIMIT() - 1));
     };
     const more = document.createElement('button');
     more.type = 'button'; more.className = 'more';
     grid.after(more);
-    more.addEventListener('click', () => { expanded = true; switchTo(current, true); });
+    more.addEventListener('click', () => {
+      const total = cards.filter(c => inF(c, current)).length;
+      if (LIMIT() >= total) {                                          // all out: fold back to six, back up to the heading
+        extra = 0; expanded = false; switchTo(current, true);
+        document.getElementById('all').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        return;
+      }
+      extra++; expanded = true; switchTo(current, true);
+    });
     apply(VIEW ? 'view' : 'all');                                    // hides what the open tab leaves out, in its order
 
-    /* ── switching category: a sliding puzzle. Tiles only ever move in straight lines —
-       what goes is pushed out sideways, what stays slides along its row and then up or down into place,
-       what comes drops in from above ── */
+    /* ── the sliding puzzle: every tile is solid. A small planner finds, move by move, a way for each tile across the grid
+       (one cell per step, straight moves only) so that no two tiles are ever in the same cell, never pass through each
+       other, and a tile only moves into a cell that is being left in the same direction (so not even corners overlap).
+       New tiles come in through a lane around the grid (above, below, left or right, whichever fits best); tiles that go
+       leave the same way.
+       Tiles are planned one after another (who has furthest to go first); whoever hasn't been planned yet simply stays
+       where it is. If someone gets stuck, it goes first and everything is planned again; a tile that is boxed in
+       may slip out at the edge and come back in elsewhere, and a new or leaving tile that still finds no way fades in or
+       out in place. If nothing works, planPuzzle gives null and the caller crossfades instead. ── */
+    function planPuzzle(agents, R, C, blocked = [], HOLD = 4, TRIES = 30, ROUND = 0) {
+      const MAXT = 48, OFF = -1;
+      const W = C + 2;                                                  // rows -1 … R and columns -1 … C: the outer ring is the lane
+      const cellOf = (r, c) => (r + 1) * W + c + 1;
+      const rc = k => [Math.floor(k / W) - 1, k % W - 1];
+      const isLane = k => { const [r, c] = rc(k); return r === -1 || r === R || c === -1 || c === C; };
+      const outDir = k => { const [r, c] = rc(k); return r === -1 ? '^' : r === R ? 'v' : c === -1 ? '<' : '>'; };
+      const inDir = k => ({ '^': 'v', 'v': '^', '<': '>', '>': '<' })[outDir(k)];
+      const LANES = []; for (let k = 0; k < (R + 2) * W; k++) if (isLane(k)) LANES.push(k);
+      const dist = (a, b) => { const [r1, c1] = rc(a), [r2, c2] = rc(b); return Math.abs(r1 - r2) + Math.abs(c1 - c2); };
+      const toLane = k => { const [r, c] = rc(k); return Math.max(0, Math.min(r + 1, R - r, c + 1, C - c)); };
+      const prio = agents.map((a, i) => i).sort((i, j) => {
+        const w = a => a.kind === 'stay' && a.start.join() === a.goal.join() ? -1 : a.kind === 'leave' ? 0 : a.kind === 'stay' ? 1 : 2;   // who doesn't move is settled first
+        const A = agents[i], B = agents[j];
+        if (w(A) !== w(B)) return w(A) - w(B);
+        const d = a => a.kind === 'stay' ? dist(cellOf(...a.start), cellOf(...a.goal)) : 0;
+        return d(B) - d(A);
+      });
+      for (let attempt = 0; attempt < TRIES; attempt++) {
+        const occ = new Map(), perm = new Map(), last = new Map(), paths = new Array(agents.length);
+        const K = (k, t) => k + '|' + t;
+        const planned = new Set(), late = [];
+        for (const [r, c] of blocked) { const k = cellOf(r, c); occ.set(K(k, 0), { agent: -2, in: '', out: '*' }); last.set(k, 0); }   // the paper tile fades during the first step
+        let failed = -1;
+        for (const ai of prio) {
+          const A = agents[ai];
+          const blockedPerm = (k, t) => {                              // someone parked there for good (or not planned yet)
+            const p = perm.get(k); if (p && p.agent !== ai && t >= p.from) return true;
+            if (t <= HOLD) for (let j = 0; j < agents.length; j++) {   // whoever isn't planned yet keeps its cell for a few steps
+              if (j === ai || planned.has(j) || !agents[j].start) continue;
+              if (cellOf(...agents[j].start) === k) return true;
+            }
+            return false;
+          };
+          const ok = (p, q, t, d) => {                                 // p at t → q at t+1, d = direction ('' = wait)
+            if (q === OFF) return true;
+            if (blockedPerm(q, t + 1)) return false;
+            const there = occ.get(K(q, t + 1)); if (there && there.agent !== ai) return false;
+            if (p === OFF) return true;
+            if (q !== p) {
+              const b = occ.get(K(q, t));                               // q is being left right now: only in the same direction
+              if (b && b.agent !== ai && b.out !== d) return false;
+              const c = occ.get(K(p, t + 1));                           // p is being entered right now: only from behind
+              if (c && c.agent !== ai && c.in !== d) return false;
+            }
+            return true;
+          };
+          const goalK = A.goal ? cellOf(...A.goal) : null;
+          const h = k => k === OFF ? (A.kind !== 'leave' ? 1 + toLane(goalK) : 0)
+                                   : A.kind === 'leave' ? toLane(k) + 1 : dist(k, goalK);
+          const start = A.kind === 'enter' ? OFF : cellOf(...A.start);
+          const open = [[h(start), 0, start, null]], seen = new Set();
+          let found = null;
+          while (open.length) {
+            let bi = 0; for (let i = 1; i < open.length; i++) if (open[i][0] < open[bi][0] || (open[i][0] === open[bi][0] && open[i][1] > open[bi][1])) bi = i;
+            const node = open[bi]; open[bi] = open[open.length - 1]; open.pop();
+            const [, t, k] = node;
+            if (seen.has(K(k, t))) continue; seen.add(K(k, t));
+            if (A.kind === 'leave' && k === OFF) { found = node; break; }
+            if (A.kind !== 'leave' && k === goalK && (last.get(k) ?? -1) < t && !blockedPerm(k, 1e9)) { found = node; break; }
+            if (t >= MAXT) continue;
+            const next = [];
+            if (k === OFF) {
+              next.push([OFF, '']);
+              if (A.kind !== 'leave') for (const q of LANES) next.push([q, inDir(q)]);
+            } else {
+              const [r, c] = rc(k);
+              next.push([k, '']);
+              if (r > -1) next.push([cellOf(r - 1, c), '^']);
+              if (r < R)  next.push([cellOf(r + 1, c), 'v']);
+              if (c > -1) next.push([cellOf(r, c - 1), '<']);
+              if (c < C)  next.push([cellOf(r, c + 1), '>']);
+              if (isLane(k) && (A.kind === 'leave' || attempt >= ROUND)) next.push([OFF, outDir(k)]);   // a boxed-in tile may go round outside
+            }
+            for (const [q, d] of next) {
+              if (seen.has(K(q, t + 1)) || !ok(k, q, t, d)) continue;
+              const turn = node[3] && d && node[3] !== d ? 0.01 : 0;   // straight lines are a hair cheaper
+              open.push([t + 1 + h(q) + turn, t + 1, q, d, node]);
+            }
+          }
+          if (!found && A.kind === 'enter' && attempt >= TRIES / 2) { late.push(ai); planned.add(ai); continue; }   // no way in: it fades in at the end
+          const kS = A.start ? cellOf(...A.start) : -1;
+          if (!found && A.kind === 'leave' && attempt >= TRIES / 2 && ![0, 1, 2].some(t => { const o = occ.get(K(kS, t)); return o && o.agent !== ai; })) {   // no way out: it fades where it is
+            const k = kS; paths[ai] = [k, k, OFF];
+            occ.set(K(k, 0), { agent: ai, in: '', out: '*' }); occ.set(K(k, 1), { agent: ai, in: '', out: '*' }); last.set(k, Math.max(last.get(k) ?? -1, 1));
+            planned.add(ai); continue;
+          }
+          if (!found) { failed = ai; break; }
+          const seq = []; for (let n = found; n; n = n[4]) seq.unshift(n[2]);
+          paths[ai] = seq;
+          for (let t = 0; t < seq.length; t++) {
+            const k = seq[t]; if (k === OFF) continue;
+            const prev = t > 0 ? seq[t - 1] : k, nxt = t < seq.length - 1 ? seq[t + 1] : k;
+            const dir = (a, b) => { if (a === OFF || b === OFF) return b === OFF ? outDir(a) : inDir(b);
+              if (a === b) return ''; const [r1, c1] = rc(a), [r2, c2] = rc(b); return r2 < r1 ? '^' : r2 > r1 ? 'v' : c2 < c1 ? '<' : '>'; };
+            occ.set(K(k, t), { agent: ai, in: t > 0 ? dir(prev, k) : '', out: t < seq.length - 1 ? dir(k, nxt) : '' });
+            last.set(k, Math.max(last.get(k) ?? -1, t));
+          }
+          if (A.kind !== 'leave') perm.set(goalK, { agent: ai, from: seq.length - 1 });
+          planned.add(ai);
+        }
+        if (failed < 0) {
+          const end = Math.max(1, ...paths.filter(Boolean).map(p => p.length));
+          for (const ai of late) { paths[ai] = new Array(end).fill(OFF); paths[ai].push(cellOf(...agents[ai].goal)); }
+          return paths.map(p => p.map(k => k === OFF ? null : rc(k)));
+        }
+        prio.splice(prio.indexOf(failed), 1); prio.unshift(failed);    // the one that got stuck goes first next time
+        if (attempt > 8) for (let i = prio.length - 1; i > 1; i--) { const j = 1 + Math.floor(Math.random() * i); [prio[i], prio[j]] = [prio[j], prio[i]]; }
+      }
+      return null;
+    }
     const stillMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isShown = t => !t.classList.contains('hide');
-    const SLIDE = 'cubic-bezier(.7,0,.25,1)';                         // a push: starts firm, lands soft
     let switching = 0;
     function apply(value) {
       current = value;
@@ -3364,103 +3769,110 @@
       // the tab's own order: the view's for its tab, the usual one for everything else
       cards.sort((a, b) => at(a, value) - at(b, value));
       const total = cards.filter(c => inF(c, value)).length;
-      more.hidden = expanded || total <= show.size;
-      more.textContent = `Show all ${total} projects`;
+      more.hidden = total <= 6 || (value !== 'all' && value !== 'view');
+      more.textContent = show.size >= total ? 'Show less' : total <= LIMIT() + 3 ? 'Okay, all of it' : MORE[Math.min(extra, MORE.length - 1)];
       cards.forEach(c => grid.insertBefore(c, fillers[0] || null));
       setCount();
       fillRows();
     }
     async function switchTo(value, keep) {
-      if (!keep) expanded = false;                                   // a new tab starts with its three rows again
+      grid.classList.add('moving');
+      const settle = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+        const busy = grid.getAnimations({ subtree: true }).some(an => an.playState === 'running' || an.playState === 'pending');
+        if (busy) settle(); else grid.classList.remove('moving');
+      }));
+      settle();
+      if (!keep) { expanded = false; extra = 0; }                                   // a new tab starts with its three rows again
       grid.classList.add('settled');                                 // the intro's CSS entrance must not replay
       const tiles = [...cards, ...fillers];
       tiles.forEach(t => t.getAnimations().forEach(an => an.cancel()));
-      grid.getAnimations().forEach(an => an.cancel()); grid.style.height = '';
+      grid.getAnimations().forEach(an => an.cancel()); grid.style.height = ''; grid.style.minHeight = ''; grid.style.clipPath = '';
       grid.querySelectorAll(':scope > .ghost').forEach(c => c.remove());
       if (stillMotion) { apply(value); return; }
       const run = ++switching;
       const before = new Map(tiles.filter(isShown).map(t => [t, t.getBoundingClientRect()]));
-      const stays = (show => c => show.has(c))(showing(value));
-      // more projects than before: no waiting for a push-out — what is there moves to its new slot, the rest drops in
-      if (cards.filter(stays).length > cards.filter(isShown).length) return grow(value, run, before);
-      const leaving = tiles.filter(t => isShown(t) && (fillers.includes(t) || !stays(t)));
-      // 1 · pushed out: one tile-width sideways, fading as it goes
-      await Promise.all(leaving.map((t, i) => t.animate(
-        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(60%)' }],
-        { duration: 320, delay: i * 30, easing: 'cubic-bezier(.5,0,.9,.4)', fill: 'forwards' }).finished.catch(() => {})));
-      if (run !== switching) return;
-      const h0 = grid.offsetHeight;
+      const h0 = grid.offsetHeight, g0 = grid.getBoundingClientRect();
+      grid.style.minHeight = h0 + 'px';                              // held from before the re-lay, so the page can't move
       apply(value);
-      leaving.forEach(t => t.getAnimations().forEach(an => an.cancel()));
-      // a shorter grid keeps its old height until every tile has landed — only then does the Lab move up,
-      // so nothing slides across it
-      const h1 = grid.offsetHeight;
-      if (h1 < h0) grid.style.height = h0 + 'px';
-      const moves = [];
-      // 2 · the rest slides into place, one tile after another
-      const T = 380;                                                 // one straight move
-      let k = 0;
-      tiles.filter(isShown).forEach(t => {
-        const was = before.get(t), now = t.getBoundingClientRect();
-        const delay = k++ * 45;
-        if (was && !leaving.includes(t)) {
-          const dx = was.left - now.left, dy = was.top - now.top;
-          if (!dx && !dy) return;
-          // along the row first, then up or down — never diagonally
-          const frames = dx && dy
-            ? [{ transform: `translate(${dx}px, ${dy}px)`, easing: SLIDE }, { transform: `translate(0px, ${dy}px)`, easing: SLIDE, offset: .5 }, { transform: 'none' }]
-            : [{ transform: `translate(${dx}px, ${dy}px)`, easing: SLIDE }, { transform: 'none' }];
-          t.style.zIndex = 2;                                        // sliding tiles pass over the resting ones
-          const an = t.animate(frames, { duration: dx && dy ? T * 2 : T, delay, fill: 'backwards' });
-          an.finished.then(() => { t.style.zIndex = ''; }, () => { t.style.zIndex = ''; });
-          moves.push(an.finished.catch(() => {}));
-        } else {
-          // drops in from above into its slot
-          moves.push(t.animate([{ opacity: 0, transform: 'translateY(-60%)', easing: SLIDE }, { opacity: 1, transform: 'none' }],
-            { duration: T + 120, delay: delay + 120, fill: 'backwards' }).finished.catch(() => {}));
-        }
-      });
-      if (h1 < h0) {
-        await Promise.all(moves);
-        if (run !== switching) return;
-        grid.style.height = h1 + 'px';                                 // (where it ends, so nothing jumps when the animation lets go)
-        await grid.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 450, easing: 'cubic-bezier(.16,1,.3,1)' }).finished.catch(() => {});
-        if (run === switching) grid.style.height = '';
-      }
-    }
-    function grow(value, run, before) {
-      // only "Get in touch" leaves: it fades where it was (a copy of it), the real one gets re-laid
-      const g = grid.getBoundingClientRect();
-      const ghosts = fillers.filter(isShown).map(t => {
-        const r = before.get(t), c = t.cloneNode(true);
-        c.classList.add('ghost'); c.removeAttribute('href'); c.setAttribute('aria-hidden', 'true');
-        Object.assign(c.style, { left: (r.left - g.left) + 'px', top: (r.top - g.top) + 'px', width: r.width + 'px', height: r.height + 'px', gridColumn: '', aspectRatio: '' });
+      const h1 = Math.max(0, ...tiles.filter(isShown).map(t => t.offsetTop + t.offsetHeight));
+      const g = grid.getBoundingClientRect(), cs = getComputedStyle(grid);
+      const cols = cs.gridTemplateColumns.split(' ').length;
+      const probe = cards.find(isShown);
+      const box = probe ? probe.getBoundingClientRect() : null;
+      const PX = box ? box.width + (parseFloat(cs.columnGap) || 0) : 1, PY = box ? box.height + (parseFloat(cs.rowGap) || 0) : 1;
+      const cellOf = (r, o) => [Math.round((r.top - o.top) / PY), Math.round((r.left - o.left) / PX)];
+      const xy = ([r, c]) => [c * PX, r * PY];
+      const moves = [], track = an => { moves.push(an.finished.catch(() => {})); return an; };
+      const ghostOf = (t, r) => {                                    // a stand-in for a tile that is no longer in the grid
+        const c = t.cloneNode(true);
+        c.classList.remove('hide'); c.classList.add('ghost'); c.removeAttribute('href'); c.setAttribute('aria-hidden', 'true');
+        Object.assign(c.style, { left: (r.left - g0.left) + 'px', top: (r.top - g0.top) + 'px', width: r.width + 'px', height: r.height + 'px',
+                                 gridColumn: '', aspectRatio: '', minHeight: '', zIndex: 1 });
         grid.appendChild(c);
         return c;
-      });
-      apply(value);
-      ghosts.forEach(c => c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease', fill: 'forwards' })
-        .finished.then(() => c.remove(), () => c.remove()));
-      const T = 380;
-      let k = 0;
-      [...cards, ...fillers].filter(isShown).forEach(t => {
-        const was = before.get(t), now = t.getBoundingClientRect();
-        if (was && cards.includes(t)) {
-          // a project that was already there moves to its new slot: along the row, then up or down
-          const dx = was.left - now.left, dy = was.top - now.top;
-          if (!dx && !dy) return;
-          const frames = dx && dy
-            ? [{ transform: `translate(${dx}px, ${dy}px)`, easing: SLIDE }, { transform: `translate(0px, ${dy}px)`, easing: SLIDE, offset: .5 }, { transform: 'none' }]
-            : [{ transform: `translate(${dx}px, ${dy}px)`, easing: SLIDE }, { transform: 'none' }];
-          t.style.zIndex = 2;
-          t.animate(frames, { duration: dx && dy ? T * 2 : T, fill: 'backwards' })
-            .finished.then(() => { t.style.zIndex = ''; }, () => { t.style.zIndex = ''; });
-        } else {
-          // everything new drops into its slot from above, one after another
-          t.animate([{ opacity: 0, transform: 'translateY(-60%)', easing: SLIDE }, { opacity: 1, transform: 'none' }],
-            { duration: T + 120, delay: 120 + k++ * 55, fill: 'backwards' });
-        }
-      });
+      };
+      // who is where, before and after ("Get in touch" is a tile like any other)
+      const agents = [];
+      before.forEach((r, t) => agents.push(isShown(t) ? { t, kind: 'stay', start: cellOf(r, g0), goal: cellOf(t.getBoundingClientRect(), g) }
+                                                      : { t, r, kind: 'leave', start: cellOf(r, g0), goal: null }));
+      tiles.filter(t => isShown(t) && !before.has(t)).forEach(t => agents.push({ t, kind: 'enter', start: null, goal: cellOf(t.getBoundingClientRect(), g) }));
+      const R = Math.max(1, ...agents.flatMap(a => [a.start, a.goal]).filter(Boolean).map(p => p[0] + 1));
+      const plan = box && cols > 1 ? planPuzzle(agents, R, cols) : null;
+      if (plan) {
+        const N = Math.max(2, ...plan.map(p => p.length)), steps = N - 1;
+        const STEPMS = Math.max(120, Math.min(170, 1700 / steps)), dur = steps * STEPMS;
+        const E = 'cubic-bezier(.25,.1,.75,.9)';                     // each step: soft, but without stopping dead between cells
+        const ALL = 'cubic-bezier(.45,0,.55,1)';                     // and the whole move eases in and out. Every tile gets the same
+                                                                     // timing, so tiles that follow each other keep their distance
+        grid.style.clipPath = 'inset(0)';                            // the lanes round the grid stay out of sight
+        // where a tile is at step i. Outside the grid it waits one cell beyond the lane it used, invisible; when it goes
+        // round (out at one edge, in at another) it jumps across while it can't be seen
+        const outOf = ([r, c]) => xy(r < 0 ? [r - 1, c] : r >= R ? [r + 1, c] : c < 0 ? [r, c - 1] : [r, c + 1]);
+        const glide = (el, p, home) => {                             // home: the cell the element sits in without a transform
+          const H = xy(home), frames = [];
+          const put = (at, o, i) => frames.push({ transform: `translate(${at[0] - H[0]}px, ${at[1] - H[1]}px)`, opacity: o, offset: i / steps, easing: E });
+          let lastSeen = null;
+          for (let i = 0; i < N; i++) {
+            const q = i < p.length ? p[i] : p[p.length - 1];
+            if (q) { put(xy(q), 1, i); lastSeen = q; continue; }
+            const nx = i + 1 < p.length ? p[i + 1] : null;
+            if (lastSeen) put(outOf(lastSeen), 0, i);
+            if (nx && (!lastSeen || nx[0] !== lastSeen[0] || nx[1] !== lastSeen[1])) put(outOf(nx), 0, i);
+            if (!lastSeen && !nx) { const f = p.find(Boolean); put(outOf(f), 0, i); }
+          }
+          return track(el.animate(frames, { duration: dur, easing: ALL, fill: 'both' }));
+        };
+        agents.forEach((a, i) => {
+          const p = plan[i], last = p[p.length - 1];
+          if (a.kind === 'leave') {
+            const c = ghostOf(a.t, a.r);
+            const fadeHere = p.length === 3 && p[0] && p[1] && !p[2] && p[0][0] === p[1][0] && p[0][1] === p[1][1];  // no way out: it fades where it is
+            const an = fadeHere ? track(c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 2 * STEPMS, easing: 'ease-out', fill: 'forwards' }))
+                                : glide(c, p, a.start);
+            an.finished.then(() => c.remove(), () => c.remove());
+            return;
+          }
+          if (a.kind === 'enter' && p.length > 1 && !p[p.length - 2] && last[0] >= 0 && last[0] < R && last[1] >= 0 && last[1] < cols) {   // no way in: it fades in at the end
+            track(a.t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: dur, easing: 'ease-out', fill: 'backwards' }));
+            return;
+          }
+          if (p.every(q => q && q[0] === p[0][0] && q[1] === p[0][1])) return;   // never moves
+          const an = glide(a.t, p, a.goal);
+          an.finished.then(() => { a.t.style.opacity = ''; }, () => {});
+        });
+      } else {
+        // no tidy way found (or a single column): the old tiles fade out, the new ones fade in
+        before.forEach((r, t) => { const c = ghostOf(t, r); c.style.zIndex = 3;
+          c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-out', fill: 'forwards' }).finished.then(() => c.remove(), () => c.remove()); });
+        tiles.filter(isShown).forEach(t => track(t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: 160, easing: 'ease-out', fill: 'backwards' })));
+      }
+      Promise.all(moves).then(() => { if (run === switching) grid.style.clipPath = ''; });
+      if (h1 < h0 - 1) {
+        await Promise.all(moves);
+        if (run !== switching) return;
+        grid.style.minHeight = '';
+        await grid.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' }).finished.catch(() => {});
+      } else if (run === switching) grid.style.minHeight = '';
     }
     let fr; addEventListener('resize', () => { clearTimeout(fr); fr = setTimeout(() => (current ? apply(current) : fillRows()), 80); });
     document.querySelectorAll('a[href="#all"]').forEach(a => a.addEventListener('click', e => { e.preventDefault();

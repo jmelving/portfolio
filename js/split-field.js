@@ -217,13 +217,35 @@
     const restTarget = () => (mobile && o.splitMobile != null) ? o.splitMobile : o.split;
     let restNow = null, seamYShown = -1;                // eases toward restTarget (setSplitMobile moves it)
     const restFrac = () => restNow ?? restTarget();
+    // ── smooth on any device: the page watches its own frame rate. If it stays slow, the field draws with fewer
+    //    pixels (1.25×, then 0.75×). It only ever steps down, and the step is kept for the visit, so the next page
+    //    starts where this one ended. ──
+    const FQ = (() => {
+      const CAPS = [9, 1.25, 0.75];
+      let level = 0; try { level = Math.min(2, +sessionStorage.getItem('fq') || 0); } catch (e) {}
+      let last = 0, sum = 0, n = 0, slow = 0, from = performance.now() + 4000;
+      return {
+        cap: () => CAPS[level],
+        tick(now, onDrop) {
+          const d = now - last; last = now;
+          if (document.hidden || d > 250 || now < from || level >= 2) { sum = n = 0; return; }
+          sum += d;
+          if (++n < 12 || sum < 1000) return;                  // judged once a second
+          slow = sum / n > 28 ? slow + 1 : 0;                  // under ~35 frames a second…
+          sum = n = 0;
+          if (slow < 2) return;                                // …two seconds running
+          slow = 0; level++; try { sessionStorage.setItem('fq', level); } catch (e) {}
+          from = now + 600; onDrop();
+        },
+      };
+    })();
     function resize() {
       W = innerWidth; H = innerHeight;
       mobile = PHONE_LAYOUT();
       horiz = mobile && o.mobileAxis === 'y';
       document.body.classList.toggle('seam-horizontal', horiz);
       document.documentElement.style.setProperty('--seam-y', horiz ? (restFrac() * 100).toFixed(2) + 'svh' : '0px');
-      dpr = Math.min(devicePixelRatio || 1, 1.25);
+      dpr = Math.min(devicePixelRatio || 1, 2, FQ.cap());
       if (U) layers.forEach(L => {
         L.cv.width = Math.round(W * dpr); L.cv.height = Math.round(H * dpr);
         L.gl.viewport(0, 0, L.cv.width, L.cv.height);
@@ -271,6 +293,7 @@
     const slit = { x: 0, y: 0, r: 0, k: 0, th: 0, wob: 1, on: 0, snap: 0 }; let veil = 0;   // set by the page (setSlit / setVeil)
 
     function frame(now) {
+      FQ.tick(now, resize);
       const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
       const t = still ? 0 : (now - t0) / 1000;
       const tw = still ? 0 : t + waveOff;                // the wave's clock (continues the front page's on a handoff)

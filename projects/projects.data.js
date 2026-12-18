@@ -33,10 +33,12 @@ const PROJECTS_DATA = {
      "all" is always the first button and is hardcoded — edit the rest freely.
   ── */
   filters: [
+    { label: "Motion Design & Documentary", value: "motion" },
     { label: "Short & Music Video",       value: "short" },
-    { label: "Advertising & Commercial",  value: "ad" },
     { label: "Editing & Social Media",    value: "editing" },
-    { label: "Realtime & Interactive",    value: "realtime" },
+    // switched off for now, to keep it to three tabs (the categories stay on the projects):
+    // { label: "Advertising & Commercial",  value: "ad" },
+    // { label: "Realtime & Interactive",    value: "realtime" },
   ],
 
   /* ── Views: a tailored "All projects" for one link ──
@@ -49,12 +51,17 @@ const PROJECTS_DATA = {
      A card without a project page (e.g. a YouTube video) gets an id; views use that id.
      Links to other sites open in a new tab.
   ── */
+  /* ── How many projects so far, all in all (the big number over All projects; the grid shows a selection of them).
+     Finished things count: films, client work, editing pieces, YouTube videos and Shorts, assignments, finished Lab pieces.
+     Leave it out to count the cards in the grid instead. ── */
+  projectCount: 99,      // (honestly a few more; 99 → 100 when you hover it)
+
   /* ── Featured: the first projects under All (the first six show before "Show all"), the rest follows as listed below ── */
-  featured: ["DontPushMyButtons", "Echoes", "PaintingGreys", "TheUSBParadox", "DeltaT", "WellThatHappened"],
+  featured: ["DontPushMyButtons", "Echoes", "StoryboardToUSD", "PaintingGreys", "WellThatHappened", "DeltaT", "TheUSBParadox"],
 
   /* ── Only in views: projects left out of the normal page (All projects and Selected),
      shown only where a view lists them, e.g. Neglect only on ?for=dataviz ── */
-  hidden: ["Neglect"],
+  hidden: ["Neglect", "Vestige"],          // Vestige: realtime, only on ?for=games for now
 
   /* ── Only in their own filter tab: these show under their category (e.g. Editing) and in views that list them,
      but not under All ── */
@@ -157,7 +164,7 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/DecadesAhead/",
-      category: "ad",
+      category: "short ad",
       pill:     "Ad",
       title:    "Decades Ahead",
       desc:     "Short Ad · CrossDot Studio",
@@ -206,7 +213,7 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/TheUSBParadox/",
-      category: "ad",
+      category: "short ad",
       pill:     "Ad",
       title:    "The USB Paradox",
       desc:     "Advertisement",
@@ -219,7 +226,7 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/StoryboardToUSD/",
-      category: "editing",
+      category: "motion",
       pill:     "Thesis",
       title:    "From Storyboard to USD Scene",
       desc:     "Master Thesis · Houdini Solaris",
@@ -332,7 +339,7 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/ConferenceIntro/",
-      category: "editing",
+      category: "motion",
       pill:     "Intro",
       title:    "Conference Lecture Intro",
       desc:     "Lecture Intro · Salzburg University of Applied Sciences",
@@ -344,7 +351,7 @@ const PROJECTS_DATA = {
     },
     {
       href:     "../projects/PuchBeiHallein/",
-      category: "editing",
+      category: "motion",
       pill:     "Motion",
       title:    "Puch bei Hallein",
       desc:     "2.5D Motion Graphics · After Effects",
